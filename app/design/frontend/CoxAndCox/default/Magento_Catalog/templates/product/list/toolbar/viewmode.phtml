@@ -1,0 +1,23 @@
+<?php
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+?>
+<?php
+/**
+ * Product list toolbar
+ *
+ * @var $block \Magento\Catalog\Block\Product\ProductList\Toolbar
+ */
+use Magento\Catalog\Model\Product\ProductList\Toolbar;
+?>
+<div class="modes">
+    <div class="view-modes js-view-modes" data-mage-init='{ "view-switcher": {"gridClass" : "products-grid", "cookieLifetime" : <?php /* @escapeNotVerified */ echo $this->helper('Magento\Cookie\Helper\Cookie')->getCookieRestrictionLifetime()?>}}'>
+        <a href="javascript:void(0)" class="view-mode js-view-mode" data-view-mode-class="view-mode-3col">3</a>
+        <a href="javascript:void(0)" class="view-mode js-view-mode is-active" data-view-mode-class="view-mode-5col">5</a>
+    </div>
+</div>

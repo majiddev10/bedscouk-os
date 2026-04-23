@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="header.container">
+            <referenceBlock name="skip_to_content" remove="true"/>
+
+            <referenceBlock name="header-content">
+                <arguments>
+                    <argument name="show_compare" xsi:type="boolean">false</argument>
+                    <!-- <argument name="show_wishlist" xsi:type="boolean">true</argument> -->
+                </arguments>
+
+                <referenceBlock class="Magento\Theme\Block\Html\Header\Logo" name="logo">
+                    <arguments>
+                        <argument name="logo_width" xsi:type="number">200</argument>
+                        <argument name="logo_height" xsi:type="number">49</argument>
+                    </arguments>
+                </referenceBlock>
+            </referenceBlock>
+        </referenceContainer>
+        <!-- Remove the phtml-based Hyva desktop menu; replaced by CMS mega menu below -->
+        <referenceBlock name="topmenu_desktop" remove="true"/>
+
+        <!-- Promotional top bar: above everything, before the header -->
+        <referenceContainer name="after.body.start">
+            <block class="Magento\Cms\Block\Block"
+                   name="promo.top.bar"
+                   before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">extra-off-main</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <referenceContainer name="page.top">
+            <!-- CMS mega menu: edit block "main-navigation-hyva" in Admin > Content > Blocks -->
+            <block class="Magento\Cms\Block\Block"
+                   name="main.navigation.desktop"
+                   before="-"
+                   ttl="3600">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">main-navigation-hyva</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="beds.usp.bar"
+                   template="Magento_Theme::html/header/usp-bar.phtml"
+                   after="main.navigation.desktop"/>
+        </referenceContainer>
+
+        <referenceBlock name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="beds.alpine.plugins"
+                   template="Magento_Theme::js/alpine-plugins.phtml"
+                   before="-"/>
+        </referenceBlock>
+
+        <referenceBlock name="footer-content">
+            <!-- Remove generic CMS footer block from Hyva default -->
+            <referenceBlock name="footer-cms-content" remove="true"/>
+
+            <!-- Contact Us column -->
+            <block class="Magento\Framework\View\Element\Template"
+                   name="footer-contact"
+                   template="Magento_Theme::html/footer/contact.phtml"
+                   before="-"/>
+
+            <!-- Newsletter signup (formkey added as child for form submission) -->
+            <block class="Magento\Framework\View\Element\Template"
+                   name="footer-newsletter"
+                   template="Magento_Theme::html/footer/newsletter.phtml"
+                   after="footer-static-links">
+                <block class="Magento\Framework\View\Element\FormKey"
+                       name="footer.newsletter.formkey"/>
+            </block>
+
+            <!-- Trustpilot widget -->
+            <block class="Magento\Framework\View\Element\Template"
+                   name="footer-trustpilot"
+                   template="Magento_Theme::html/footer/trustpilot.phtml"
+                   after="footer-newsletter"/>
+
+            <!-- Payment method logos -->
+            <block class="Magento\Framework\View\Element\Template"
+                   name="footer-payment"
+                   template="Magento_Theme::html/footer/payment.phtml"
+                   after="footer-trustpilot"/>
+        </referenceBlock>
+    </body>
+</page>

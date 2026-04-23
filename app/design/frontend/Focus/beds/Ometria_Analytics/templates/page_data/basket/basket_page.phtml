@@ -1,0 +1,49 @@
+<?php
+/**
+ * Hyvä-compatible override of Ometria_Analytics::page_data/basket/basket_page.phtml
+ *
+ * Replaces the vendor's x-magento-init (RequireJS ometriaPageDataTracker widget) with
+ * vanilla-JS polling, following the same pattern used in the existing page.phtml override.
+ *
+ * Note: basket contents are populated separately via the private-content-loaded listener
+ * in head.phtml — this template only signals the page type to Ometria.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Ometria\Analytics\ViewModel\PageData\PageDataResolver;
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var PageDataResolver|null $pageDataResolverViewModel */
+$pageDataResolverViewModel = $block->getPageDataResolverViewModel();
+$pageType = (string) $block->getPageType();
+?>
+<?php if (null !== $pageDataResolverViewModel): ?>
+<script>
+(function () {
+    'use strict';
+
+    const pageType = '<?= $block->escapeJs($pageType) ?>';
+    const storeId  = '<?= $block->escapeJs($pageDataResolverViewModel->getStoreViewCode()) ?>';
+
+    let attempts = 20;
+
+    function initOmetria() {
+        if (typeof window.ometria === 'undefined' || typeof window.ometria.init !== 'function') {
+            if (attempts-- > 0) { setTimeout(initOmetria, 250); }
+            return;
+        }
+        window.ometria.init(pageType, null, storeId);
+    }
+
+    initOmetria();
+}());
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

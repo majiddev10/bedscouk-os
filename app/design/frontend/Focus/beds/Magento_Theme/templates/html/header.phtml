@@ -1,0 +1,156 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\SvgIcons;
+use Hyva\Theme\ViewModel\StoreConfig;
+use Magento\Checkout\Block\Cart\Sidebar as SidebarCart;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+
+/** @var SvgIcons $svgIcons */
+$svgIcons = $viewModels->require(SvgIcons::class);
+
+/** @var StoreConfig $storeConfig */
+$storeConfig = $viewModels->require(StoreConfig::class);
+$showMiniCart = $storeConfig->getStoreConfig(SidebarCart::XML_PATH_CHECKOUT_SIDEBAR_DISPLAY);
+
+$showCompare = $block->getShowCompare() !== null ? (bool)$block->getShowCompare() : true;
+$showWishlist = $block->getShowWishlist() !== null ? (bool)$block->getShowWishlist() : false;
+?>
+<script>
+    function initHeader() {
+        return {
+            cart: {},
+            isCartOpen: false,
+            init() {
+                const search = document.getElementById('header-search');
+                const desktop = document.getElementById('search-slot-desktop');
+                const mobile = document.getElementById('search-slot-mobile');
+                const mq = window.matchMedia('(min-width: 1024px)');
+                const move = () => (mq.matches ? desktop : mobile).appendChild(search);
+                mq.addEventListener('change', move);
+                move();
+                search.classList.remove('hidden');
+            },
+            getData(data) {
+                this.cart = data.cart ?? {};
+            },
+            summaryCount() {
+                return this.cart.summary_count || 0;
+            },
+            cartAriaLabel() {
+                return '<?= $escaper->escapeJs($showMiniCart ? __('Toggle minicart') : __('View cart')) ?>, ' +
+                    (this.isCartEmpty() ? '<?= $escaper->escapeJs(__('Cart is empty')) ?>' : (
+                        Math.abs(this.summaryCount()) > 1 ?
+                            hyva.str('<?= $escaper->escapeJs(__('%1 items')) ?>', this.summaryCount()) :
+                            hyva.str('<?= $escaper->escapeJs(__('%1 item')) ?>', this.summaryCount())
+                    ))
+            },
+            isCartEmpty() {
+                return !this.cart.summary_count;
+            },
+            toggleCart() {
+                this.isCartOpen = this.$event.detail?.isOpen ?? true;
+                this.$dispatch('toggle-cart', {isOpen: this.isCartOpen})
+            }
+        }
+    }
+
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('initHeader', initHeader);
+    }, {once: true})
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<div id="header"
+     class="relative z-30 w-full border-b-0 lg:border-b shadow-none lg:shadow bg-primary-lighter border-gray-100"
+     x-data="initHeader()"
+     @private-content-loaded.window="getData(event.detail.data)"
+>
+    <div class="container-fluid lg:container flex flex-wrap lg:flex-nowrap items-center justify-between px-6 lg:px-2 py-4 lg:py-6 mt-0">
+        <!--Logo-->
+        <div class="order-1 lg:order-0 w-25 md:w-36 lg:w-auto pb-0">
+            <?= $block->getChildHtml('logo'); ?>
+        </div>
+
+        <!-- Desktop search slot -->
+        <div id="search-slot-desktop" class="hidden lg:block w-full max-w-md min-h-15"></div>
+
+        <!--Main Navigation-->
+        <?= $block->getChildHtml('topmenu') ?>
+
+        <div class="flex items-center gap-px md:gap-1 order-1 lg:order-0 md:-mr-1">
+            <?php if ($showCompare): ?>
+                <?= $block->getChildHtml('compare'); ?>
+            <?php endif; ?>
+
+            <?= $block->getChildHtml('additional') ?>
+
+            <?= $block->getChildHtml('customer') ?>
+
+            <?php if ($showWishlist): ?>
+                <?= $block->getChildHtml('wishlist') ?>
+            <?php endif ?>
+
+            <?php if ($showMiniCart): ?>
+            <button
+            <?php else: ?>
+            <a
+            <?php endif ?>
+                id="menu-cart-icon"
+                type="button"
+                class="relative lg:btn lg:bg-transparent lg:hover:bg-transparent lg:active:bg-transparent lg:border-transparent p-1 pr-0 lg:pr-1"
+                x-ref="cartButton"
+                :aria-label="cartAriaLabel"
+                <?php if ($showMiniCart): ?>
+                    @click="toggleCart"
+                    :aria-expanded="isCartOpen"
+                    aria-haspopup="dialog"
+                <?php else: ?>
+                    href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart/index')) ?>"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('View cart')) ?>"
+                <?php endif ?>
+            >
+                <?= $svgIcons->renderHtml('basket', 'w-6 h-6 mt-0.5', 20, 20) ?>
+                <span
+                    x-text="summaryCount"
+                    x-show="summaryCount"
+                    x-cloak
+                    class="absolute -top-1.5 -right-1.5 px-2 py-1 rounded-full bg-secondary-darker text-on-primary text-tiny md:text-xs
+                        font-semibold leading-none text-center uppercase tabular-nums"
+                    aria-hidden="true"
+                ></span>
+                <span class="hidden lg:block uppercase pt-px"><?= $escaper->escapeHtml(__('Basket')) ?></span>
+            <?php if ($showMiniCart): ?>
+            </button>
+            <?php else: ?>
+            </a>
+            <?php endif ?>
+        </div>
+    </div>
+
+    <!-- Mobile search slot -->
+    <div id="search-slot-mobile" class="lg:hidden w-full bg-primary-lighter border-gray-100 min-h-15"></div>
+
+    <!-- Search (rendered once, moved between slots via JS) -->
+    <div id="header-search" class="hidden"><?= $block->getChildHtml('header-search'); ?></div>
+
+    <!--Cart Drawer-->
+    <?= $block->getChildHtml('cart-drawer'); ?>
+
+    <!--Authentication Pop-Up-->
+    <?= $block->getChildHtml('authentication-popup'); ?>
+</div>

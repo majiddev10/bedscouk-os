@@ -1,0 +1,14 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Hyva\Theme\Model\ViewModelRegistry $viewModels */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+?>
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Loqate_ApiIntegration::js/loqate-capture-hyva.js')) ?>"></script>
+<link href="<?= $escaper->escapeUrl($block->getViewFileUrl('Loqate_ApiIntegration::capture.css')) ?>"
+      rel="stylesheet" type="text/css"/>
+<script>
+    const loqateFindUrl = '<?= $escaper->escapeJs($block->getUrl('loqate/capture/find')) ?>';
+    const loqateRetrieveUrl = '<?= $escaper->escapeJs($block->getUrl('loqate/capture/retrieve')) ?>';
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

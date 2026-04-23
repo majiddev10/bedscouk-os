@@ -1,0 +1,45 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove;
+use Magento\Framework\Escaper;
+
+/** @var Remove $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+$item = $block->getItem();
+if ($item->getProductType() === 'configurable') {
+    $productOptions = $item->getProduct()->getTypeInstance()->getOrderOptions($item->getProduct());
+    $productName = $productOptions["simple_name"];
+} else {
+    $productName = $item->getName();
+}
+?>
+<button
+    type="button"
+    class="py-1 mx-2 italic text-secondary-darker font-semibold border-b border-secondary-darker hover:border-b-2 transition-colors"
+    x-data="{}"
+    @click.prevent='
+        hyva.postForm(<?= /* @noEscape */ $block->getDeletePostJson() ?>);
+        $dispatch(
+            "cart-item-removed",
+            [{
+                "product_sku": "<?= $escaper->escapeJs($item->getSku()); ?>",
+                "product_name": "<?= $escaper->escapeJs($item->getName()); ?>",
+                "product_price_value": "<?= $escaper->escapeJs($item->getPrice()); ?>",
+                "quantity": "<?= $escaper->escapeJs($item->getQty()); ?>",
+            }]
+        );
+    '
+    aria-label="<?= $escaper->escapeHtmlAttr(__('Remove %1', $productName)) ?>"
+>
+    <span>Remove item</span>
+</button>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="productalert.stock" template="product/out-of-stock-button.phtml">
+            <action method="setHtmlClass">
+                <argument name="value" xsi:type="string">stock</argument>
+            </action>
+            <action method="setSignupLabel">
+                <argument translate="true" name="value" xsi:type="string">Notify me when back in stock</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

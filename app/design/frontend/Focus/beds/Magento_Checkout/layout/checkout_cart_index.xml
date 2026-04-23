@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="cart.summary.before" htmlTag="div" htmlClass="cart-summary-actions mt-4"/>
+        <referenceContainer name="cart.summary">
+            <container name="checkout.cart.methods.wrapper" htmlTag="div" htmlClass="border-t border-secondary-darker py-4" after="-"/>
+        </referenceContainer>
+        <move element="checkout.cart.methods.bottom" destination="checkout.cart.methods.wrapper"/>
+        <referenceBlock name="checkout.cart.coupon">
+            <arguments>
+                <argument name="show_icon" xsi:type="boolean">false</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.shipping">
+            <arguments>
+                <argument name="show_icon" xsi:type="boolean">false</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="columns.top">
+            <block class="Magento\Checkout\Block\Onepage\Link"
+                   name="checkout.cart.mobile.link"
+                   template="Magento_Checkout::php-cart/onepage-link-mobile.phtml"
+                   after="page.main.title"/>
+        </referenceContainer>
+        <referenceBlock name="page.main.title">
+            <action method="setPageTitle">
+                <argument name="pageTitle" xsi:type="string" translate="true">Secure Shopping Basket</argument>
+            </action>
+            <arguments>
+                <argument name="css_classes" xsi:type="string">text-3xl text-secondary-darker font-medium mb-6 uppercase text-center w-full</argument>
+                <argument name="wrapper_css_classes" xsi:type="string">container flex flex-col md:flex-row flex-wrap justify-center</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

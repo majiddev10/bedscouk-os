@@ -1,0 +1,21 @@
+<?php
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var $block \Magento\Customer\Block\Account\AuthorizationLink */
+?>
+<li class="authorization-link">
+    <?php if ($block->isLoggedIn()): ?>
+        <a href="<?php echo $block->getUrl('customer/account') ?>">
+            <span class="text"><?php echo __('My Account') ?></span>
+        </a>
+    <?php else: ?>
+        <a href="<?php echo $block->getUrl('customer/account') ?>">
+            <span class="text"><?php echo __('Sign In') ?></span>
+        </a>
+    <?php endif; ?>
+</li>

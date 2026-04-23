@@ -1,0 +1,130 @@
+<?php
+/**
+ * USP Bar
+ * - Mobile: scrolls with page, one item at a time with infinite slide-up ticker
+ * - Desktop: sticky below nav, all items in a row
+ */
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\Media;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+
+/** @var Media $mediaViewModel */
+$mediaViewModel = $viewModels->require(Media::class);
+$mediaUrl = $mediaViewModel->getMediaUrl();
+
+$uspItems = [
+    [
+        'image'  => $mediaUrl . 'wysiwyg/Zero_Interest_Credit-01.png',
+        'width'  => 34,
+        'height' => 20,
+        'text'   => '0% Interest Free Credit',
+    ],
+    [
+        'image'  => $mediaUrl . 'wysiwyg/Free_Shipping-01-01.png',
+        'width'  => 40,
+        'height' => 20,
+        'text'   => 'Free Standard Delivery',
+    ],
+    [
+        'image'  => $mediaUrl . 'wysiwyg/Crafted_in_UK-01.png',
+        'width'  => 30,
+        'height' => 20,
+        'text'   => 'Manufactured in the UK',
+    ],
+    [
+        'image'  => $mediaUrl . 'wysiwyg/5_Years_Manufacture_gurrenty-01.png',
+        'width'  => 17,
+        'height' => 20,
+        'text'   => '3 Years Warranty',
+    ],
+];
+
+$totalItems = count($uspItems);
+?>
+<div
+    x-data="uspBar()"
+    :style="`top: ${topOffset}`"
+    class="top-usp-bar lg:sticky z-20 bg-primary-lighter lg:bg-[#f8ded1] shadow-sm"
+>
+    <!-- Mobile: infinite slide-up ticker, one item at a time (not sticky, scrolls with page) -->
+    <div class="lg:hidden relative overflow-hidden h-10">
+        <?php foreach ($uspItems as $i => $item): ?>
+            <div
+                x-show="current === <?= $i ?>"
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="translate-y-full"
+                x-transition:enter-end="translate-y-0"
+                x-transition:leave="transition ease-in duration-300"
+                x-transition:leave-start="translate-y-0"
+                x-transition:leave-end="-translate-y-full"
+                class="absolute inset-0 flex items-center justify-center gap-2"
+                <?php if ($i > 0): ?>x-cloak<?php endif; ?>
+            >
+                <img
+                    src="<?= $escaper->escapeUrl($item['image']) ?>"
+                    alt=""
+                    width="<?= (int)$item['width'] ?>"
+                    height="<?= (int)$item['height'] ?>"
+                    loading="<?= $i === 0 ? 'eager' : 'lazy' ?>"
+                />
+                <span class="text-sm text-secondary-darker font-bold tracking-wide"><?= $escaper->escapeHtml($item['text']) ?></span>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <!-- Desktop: all items in a row -->
+    <div class="hidden container lg:flex justify-between items-center p-4 lg:px-8">
+        <?php foreach ($uspItems as $item): ?>
+            <div class="top-usp-item flex items-center gap-2">
+                <img
+                    src="<?= $escaper->escapeUrl($item['image']) ?>"
+                    alt=""
+                    width="<?= (int)$item['width'] ?>"
+                    height="<?= (int)$item['height'] ?>"
+                />
+                <span class="top-usp-text font-medium lg:font-bold text-sm text-secondary-darker"><?= $escaper->escapeHtml($item['text']) ?></span>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+
+<script>
+    function uspBar() {
+        return {
+            topOffset: '40px',
+            current: 0,
+            total: <?= $totalItems ?>,
+            init() {
+                const mq = window.matchMedia('(min-width: 1024px)');
+                this.updateOffset(mq.matches);
+                mq.addEventListener('change', (e) => this.updateOffset(e.matches));
+                setInterval(() => {
+                    this.current = (this.current + 1) % this.total;
+                }, 3000);
+            },
+            updateOffset(isDesktop) {
+                if (isDesktop) {
+                    const nav = document.querySelector('.navigation');
+                    this.topOffset = (nav?.offsetHeight ?? 40) + 'px';
+                } else {
+                    this.topOffset = '0px';
+                }
+            }
+        }
+    }
+
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('uspBar', uspBar);
+    }, { once: true });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

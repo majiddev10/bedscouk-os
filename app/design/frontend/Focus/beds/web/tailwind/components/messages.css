@@ -1,0 +1,74 @@
+@layer components {
+    .message {
+        position: relative;
+        overflow: hidden;
+        border-radius: 3px;
+        padding: 10px 15px 10px 65px;
+        margin-bottom: 10px;
+        font-size: 1rem;
+        line-height: 1.7;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 50px;
+    }
+
+    /* Icon sidebar — default: info/warning/notice */
+    .message > *:first-child::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50px;
+        height: 100%;
+        background-color: #636B76;
+        background-image: url('../images/info.svg');
+        background-size: 30px 30px;
+        background-repeat: no-repeat;
+        background-position: center center;
+    }
+
+    /* Info / Warning / Notice */
+    .message.info,
+    .message.notice,
+    .message.warning {
+        background-color: #EAEDEF;
+        color: #434D5B;
+    }
+
+    /* Error */
+    .message.error {
+        background-color: #ffd1d1;
+        color: #C92222;
+    }
+    .message.error > *:first-child::before {
+        background-color: #EBB0B0;
+        background-image: url('../images/alert.svg');
+    }
+
+    /* Success */
+    .message.success {
+        background-color: #434D5B;
+        color: #ffffff;
+    }
+    .message.success > *:first-child::before {
+        background-color: rgba(235, 234, 230, 0.3);
+        background-image: url('../images/white-tick.svg');
+    }
+    .message.success a {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    .message a {
+        text-decoration: underline;
+    }
+}
+
+.page.messages {
+    @apply sticky top-0 lg:top-25 z-20;
+
+    .messages section#messages {
+        @apply container-fluid py-1;
+    }
+}

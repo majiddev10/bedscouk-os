@@ -1,0 +1,107 @@
+<?php
+/**
+ * @author Amasty Team / Hyvä JS-compat override — FocusHyva_Blog
+ * @var $escaper Magento\Framework\Escaper
+ * @var $block Amasty\Blog\Block\Sidebar\Search
+ * @var $viewModels Hyva\Theme\Model\ViewModelRegistry
+ */
+
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+?>
+
+<div class="amblog-search"
+     x-data="blogSidebarSearch({
+         minLength: <?= (int) $block->getMinCharactersLength() ?>,
+         liveSearchUrl: '<?= $escaper->escapeJs($block->getLiveSearchUrl()) ?>'
+     })">
+    <div class="amblog-sidebar-heading-container cursor-pointer" @click="toggle()">
+        <h3 class="amblog-title" id="amblog-sidebar-search-title">
+            <?= $escaper->escapeHtml($block->getBlockHeader()); ?>
+        </h3>
+    </div>
+    <div class="amblog-item -search amblog-form-search" x-show="open" x-collapse>
+        <form class="amblog-form-container"
+              action="<?= $escaper->escapeUrl($block->getSearchUrl()); ?>"
+              method="get">
+            <div class="input-box amblog-field">
+                <input type="text"
+                       x-model="query"
+                       @input.debounce.300ms="liveSearch()"
+                       @keydown.escape="suggestions = []"
+                       @blur.debounce.200ms="suggestions = []"
+                       autocomplete="off"
+                       placeholder="<?= $escaper->escapeHtml(__('Find some...')) ?>"
+                       class="input-text required-entry amblog-input"
+                       id="search-blog"
+                       name="query"
+                       role="textbox"
+                       aria-label="<?= $escaper->escapeHtml(__('Search')); ?>"
+                       value="<?= $escaper->escapeHtml($block->getQuery()); ?>"
+                       maxlength="100"
+                />
+                <ul class="amblog-search-suggest"
+                    x-show="suggestions.length > 0"
+                    x-cloak>
+                    <template x-for="item in suggestions" :key="item.url">
+                        <li>
+                            <a :href="item.url" class="amblog-suggest-item">
+                                <img x-show="item.image" :src="item.image" :alt="item.name"
+                                     class="amblog-suggest-image" />
+                                <span x-text="item.name"></span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+            <div class="amblog-loader -search" x-show="loading" x-cloak></div>
+            <button class="amblog-btn"
+                    role="button"
+                    title="<?= $escaper->escapeHtml(__('Search')); ?>"
+                    aria-label="<?= $escaper->escapeHtml(__('Search')); ?>"
+                    type="submit"></button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function blogSidebarSearch({ minLength, liveSearchUrl }) {
+        return {
+            open: false,
+            query: '',
+            suggestions: [],
+            loading: false,
+            init() {
+                const mq = window.matchMedia('(min-width: 768px)');
+                this.open = mq.matches;
+                mq.addEventListener('change', e => { this.open = e.matches; });
+            },
+            toggle() { this.open = !this.open; },
+            async liveSearch() {
+                if (this.query.length < minLength) {
+                    this.suggestions = [];
+                    return;
+                }
+                this.loading = true;
+                try {
+                    const sep = liveSearchUrl.includes('?') ? '&' : '?';
+                    const r = await fetch(liveSearchUrl + sep + 'query=' + encodeURIComponent(this.query), {
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (r.ok) {
+                        const data = await r.json();
+                        this.suggestions = Array.isArray(data) ? data : (data.items || []);
+                    }
+                } catch (e) {
+                    this.suggestions = [];
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }
+    }
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('blogSidebarSearch', blogSidebarSearch);
+    });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

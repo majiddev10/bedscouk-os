@@ -1,0 +1,235 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\SwatchRenderer;
+use Hyva\Theme\ViewModel\SvgIcons;
+use Magento\Framework\Escaper;
+use Magento\Swatches\Block\Product\Renderer\Configurable;
+use Magento\Swatches\ViewModel\Product\Renderer\Configurable as ConfigurableViewModel;
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var Configurable $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ConfigurableViewModel $configurableViewModel */
+$configurableViewModel = $viewModels->require(ConfigurableViewModel::class);
+
+/** @var SwatchRenderer $swatchRendererViewModel */
+$swatchRendererViewModel = $viewModels->require(SwatchRenderer::class);
+
+/** @var SvgIcons $svgIcons */
+$svgIcons = $viewModels->require(SvgIcons::class);
+
+$product = $block->getProduct();
+$productId = $product->getId();
+
+$attributes = $block->decorateArray($block->getAllowAttributes());
+
+$layout = $block->getLayout();
+$swatchItemBlock = $layout->getBlock('product.swatch.item');
+$swatchItemBlock->setData('product_id', $productId);
+
+$tooltipBlockHtml = $block->getBlockHtml('product.swatch.tooltip');
+
+$scrollableSwatches = ['divan_colour'];
+?>
+<?php if ($product->isSaleable() && count($attributes)): ?>
+    <script>
+        function initConfigurableSwatchOptions_<?= (int) $productId ?>() {
+            const configurableOptionsComponent = initConfigurableOptions(
+                '<?= (int) $productId ?>',
+                <?= /* @noEscape */ $block->getJsonConfig() ?>
+            );
+            const swatchOptionsComponent = initSwatchOptions(
+                <?= /* @noEscape */ $block->getJsonSwatchConfig() ?>
+            );
+
+            // Capture originals before Object.assign overwrites them
+            const originalChangeOption = configurableOptionsComponent.changeOption;
+            const originalSwatchChangeOption = swatchOptionsComponent.changeOption;
+            const originalInit = configurableOptionsComponent.init;
+            const originalSwatchInit = swatchOptionsComponent.init;
+
+            return Object.assign(
+                configurableOptionsComponent,
+                swatchOptionsComponent,
+                {
+                    swatchErrors: {},
+
+                    validateSwatchOptions() {
+                        const attrs = this.optionConfig.attributes;
+                        let valid = true;
+                        for (const attrId in attrs) {
+                            if (!this.selectedValues[attrId]) {
+                                const label = attrs[attrId].label || 'option';
+                                this.swatchErrors[attrId] = `Please select ${label}`;
+                                valid = false;
+                            }
+                        }
+                        return valid;
+                    },
+
+                    changeOption(attributeId, value) {
+                        originalChangeOption.call(this, attributeId, value);
+                        if (originalSwatchChangeOption) {
+                            originalSwatchChangeOption.call(this, attributeId, value);
+                        }
+                        if (value) {
+                            delete this.swatchErrors[attributeId];
+                        }
+
+                        // Dispatch event when all configurable options are selected so that
+                        // analytics modules (e.g. Ometria) can track the chosen variant.
+                        const attrIds = Object.keys(this.optionConfig.attributes);
+                        if (attrIds.length && attrIds.every(id => !!this.selectedValues[id])) {
+                            // Compute matching simple product by intersecting each attribute's products.
+                            let matched = null;
+                            for (const atId of attrIds) {
+                                const selected = String(this.selectedValues[atId]);
+                                const opt = this.optionConfig.attributes[atId].options
+                                    .find(o => String(o.id) === selected);
+                                const prods = (opt && opt.products) ? [...opt.products] : [];
+                                matched = matched ? matched.filter(p => prods.includes(p)) : prods;
+                            }
+                            if (matched && matched.length) {
+                                window.dispatchEvent(new CustomEvent('configurable-selection-complete', {
+                                    detail: {
+                                        productId: <?= (int) $productId ?>,
+                                        simpleProductId: matched[0],
+                                        simpleSkus: this.optionConfig.simpleSkus || {},
+                                        selectedValues: { ...this.selectedValues }
+                                    }
+                                }));
+                            }
+                        }
+                    },
+
+                    init() {
+                        if (originalInit) originalInit.call(this);
+                        if (originalSwatchInit) originalSwatchInit.call(this);
+                        window.addEventListener('validate-swatch-options', () => {
+                            const valid = this.validateSwatchOptions();
+                            window.dispatchEvent(new CustomEvent('swatch-validation-result', { detail: { valid } }));
+                            if (!valid) {
+                                const firstErrorAttrId = Object.keys(this.swatchErrors)[0];
+                                if (firstErrorAttrId) {
+                                    const firstErrorEl = this.$el.querySelector(
+                                        `[data-swatch-error="${firstErrorAttrId}"]`
+                                    );
+                                    if (firstErrorEl) {
+                                        firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            );
+        }
+    </script>
+
+    <div x-data="initConfigurableSwatchOptions_<?= (int) $productId ?>()"
+         @private-content-loaded.window="onGetCartData($event.detail.data)"
+         class="relative mb-6"
+         x-defer="intersect"
+    >
+        <div class="swatch-opt">
+            <?php foreach ($attributes as $attribute): ?>
+                <?php $attributeId = $attribute->getAttributeId(); ?>
+                <?php $productAttribute = $attribute->getProductAttribute();  ?>
+                <?php if ($swatchRendererViewModel->isSwatchAttribute($productAttribute)): ?>
+                    <?php
+                        $hasScroll = in_array($productAttribute->getAttributeCode(), $scrollableSwatches);
+                        $imageColorClass = $hasScroll ? 'flex flex-nowrap lg:flex-wrap gap-2' : 'flex flex-wrap gap-2';
+                        $overflowClass = $hasScroll ? 'overflow-x-auto py-1' : 'py-1';
+                    ?>
+                    <div class="swatch-attribute min-h-14
+                            <?= $escaper->escapeHtmlAttr($productAttribute->getAttributeCode()) ?>">
+                        <label
+                            class="w-full text-left text-gray-700 label product-option-label mb-0 mt-2"
+                            id="attribute-label-<?= $escaper->escapeHtmlAttr($productId . '-' . $attributeId) ?>"
+                            aria-hidden="true"
+                        >
+                            <span class="uppercase text-secondary-darker font-medium"><?= $escaper->escapeHtml($productAttribute->getStoreLabel()) ?></span>
+                            <span class="inline-flex items-center gap-1.5 text-secondary ml-1.5">
+                                <span x-show="selectedValues[<?= (int) $attributeId ?>]" x-cloak class="inline-flex items-center">
+                                    <?= /* @noEscape */ $svgIcons->renderHtml('checkmark-blue-gray', '', 13, 10) ?>
+                                </span>
+                                <span x-text="getSwatchText(<?= (int) $attributeId ?>, selectedValues[<?= (int) $attributeId ?>])"></span>
+                            </span>
+                        </label>
+                        <div class="items-center py-4 sm:py-1 w-full border-gray-300">
+                            <div class="w-full text-left text-gray-900 product-option-values">
+                                <div
+                                     class="swatch-attribute-options <?= $escaper->escapeHtmlAttr($overflowClass) ?>"
+                                     :class="{
+                                        'grid gap-2 grid-cols-[repeat(auto-fit,minmax(140px,1fr))]' : getTypeOfFirstOption(<?= (int) $attributeId ?>) === 'text',
+                                        '<?= $escaper->escapeHtmlAttr($imageColorClass) ?>' : getTypeOfFirstOption(<?= (int) $attributeId ?>) === 'image' || getTypeOfFirstOption(<?= (int) $attributeId ?>) === 'color',
+                                     }"
+                                     role="radiogroup"
+                                     aria-label="<?= $escaper->escapeHtmlAttr($productAttribute->getStoreLabel()) ?>"
+                                >
+                                    <template
+                                        x-for="(item, index) in optionConfig.attributes[<?= (int) $attributeId ?>].options"
+                                        :key="item.id"
+                                    >
+                                        <?= /* @noEscape */ $swatchItemBlock->setData('attribute_id', $attributeId)->toHtml(); ?>
+                                    </template>
+                                </div>
+                                <p x-show="swatchErrors[<?= (int) $attributeId ?>]"
+                                   x-cloak
+                                   x-text="swatchErrors[<?= (int) $attributeId ?>]"
+                                   data-swatch-error="<?= (int) $attributeId ?>"
+                                   class="text-red-600 text-sm mt-1 mb-2 pl-1"
+                                ></p>
+                            </div>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <div class="flex flex-col sm:flex-row items-center py-2 w-full border-t border-gray-300 last:border-b">
+                        <label class="w-full sm:w-1/2 text-left text-gray-700 label"
+                               for="attribute<?= $escaper->escapeHtmlAttr($attributeId) ?>"
+                        >
+                            <span>
+                                <?= $escaper->escapeHtml($attribute->getProductAttribute()->getStoreLabel()) ?>
+                            </span>
+                        </label>
+                        <div class="w-full sm:ml-2 sm:w-1/2 text-left text-gray-900">
+                            <select name="super_attribute[<?= $escaper->escapeHtmlAttr($attribute->getAttributeId()) ?>]"
+                                    id="attribute<?= $escaper->escapeHtmlAttr($attributeId) ?>"
+                                    class="form-select super-attribute-select max-w-full"
+                                    x-on:change="changeOption(<?= (int) $attributeId ?>, event.target.value)"
+                                    required>
+                                <option value="">
+                                    <?= $escaper->escapeHtml(__('Choose an Option...')) ?>
+                                </option>
+                                <template
+                                    x-for="(item, index) in getAllAttributeOptions(<?= (int) $attributeId ?>)"
+                                    :key="item.id"
+                                >
+                                    <template x-if="optionIsEnabled(<?= (int) $attributeId ?>, item.id)">
+                                        <option
+                                            :value="item.id"
+                                            x-html="item.label"
+                                            :disabled="!optionIsActive(<?= (int) $attributeId ?>, item.id)"
+                                            :selected="selectedValues[<?= $escaper->escapeHtmlAttr($attributeId) ?>] === item.id">
+                                        </option>
+                                    </template>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+        <?= /* @noEscape */ $tooltipBlockHtml ?>
+    </div>
+
+<?php endif;?>

@@ -1,0 +1,225 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible Google Tag Manager / Google Analytics initialisation.
+ *
+ * Covers both account types exactly as the native ga.phtml does, but replaces
+ * RequireJS text/x-magento-init with inline vanilla JS.
+ *
+ * TYPE_TAG_MANAGER — replicates google-tag-manager.js (google-analytics module):
+ *   - Cookie restriction mode check (reads Magento cookie-status cookie)
+ *   - Initialises window.dataLayer and window.dlCurrencyCode
+ *   - Pushes ordersData purchase events (collected server-side on success page)
+ *   - Loads the GTM container script asynchronously
+ *   - Fires window CustomEvent 'gtm:inited' (Hyvä replacement for jQuery ga:inited)
+ *   - Re-initialises on window 'user-allowed-save-cookie' (Hyvä cookie consent)
+ *
+ * TYPE_UNIVERSAL — replicates google-analytics.js (google-analytics module):
+ *   - Cookie restriction mode check (same pattern)
+ *   - Loads analytics.js
+ *   - Creates GA tracker, sets anonymizeIp if configured
+ *   - If ordersTrackingData: loads ec.js, adds products, sets purchase action, sends pageview
+ *   - Else: sends plain pageview
+ *
+ * Block class: Magento\GoogleTagManager\Block\Ga
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Cookie\Helper\Cookie;
+use Magento\GoogleTagManager\Block\Ga;
+use Magento\GoogleTagManager\Helper\Data;
+
+/** @var Ga $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$accountType  = $block->getConfig(Data::XML_PATH_TYPE);
+$gtmAccountId = $block->getConfig(Data::XML_PATH_CONTAINER_ID);
+$gapAccountId = $block->getConfig(Data::XML_PATH_ACCOUNT);
+
+$isCookieRestrictionMode = (int)$block->isCookieRestrictionModeEnabled();
+$currentWebsite          = (int)$block->getCurrentWebsiteId();
+$cookieName              = Cookie::IS_USER_ALLOWED_SAVE_COOKIE;
+
+switch ($accountType):
+    case Data::TYPE_TAG_MANAGER:
+        if (empty($gtmAccountId)) { return; }
+
+        $storeCurrencyCode = $block->getStoreCurrencyCode();
+        $ordersData        = json_encode(
+            $block->getOrdersDataArray(),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+?>
+<!-- GOOGLE TAG MANAGER -->
+<script>
+(function (config) {
+    'use strict';
+
+    var initialized = false;
+
+    function getCookieValue(name) {
+        var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name.replace(/([.*+?^=!:${}()|[\]/\\])/g, '\\$1') + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function loadGtm() {
+        if (initialized) { return; }
+        initialized = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.dlCurrencyCode = config.storeCurrencyCode;
+
+        if (config.ordersData && config.ordersData.length > 0) {
+            config.ordersData.forEach(function (order) {
+                window.dataLayer.push(order);
+            });
+        }
+
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l !== 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', config.gtmAccountId);
+
+        window.dispatchEvent(new CustomEvent('gtm:inited'));
+    }
+
+    function checkConsent() {
+        if (!config.isCookieRestrictionModeEnabled) {
+            loadGtm();
+            return;
+        }
+        var cookieValue = getCookieValue(config.cookieName);
+        if (cookieValue) {
+            try {
+                var allowedWebsites = JSON.parse(cookieValue);
+                if (allowedWebsites[config.currentWebsite] === 1) {
+                    loadGtm();
+                }
+            } catch (e) {}
+        }
+    }
+
+    checkConsent();
+    window.addEventListener('user-allowed-save-cookie', checkConsent, {once: true});
+
+})({
+    isCookieRestrictionModeEnabled: <?= $isCookieRestrictionMode ?>,
+    currentWebsite: <?= $currentWebsite ?>,
+    cookieName: '<?= $block->escapeJs($cookieName) ?>',
+    gtmAccountId: '<?= $block->escapeJs($gtmAccountId) ?>',
+    storeCurrencyCode: '<?= $block->escapeJs($storeCurrencyCode) ?>',
+    ordersData: <?= /* @noEscape */ $ordersData ?>
+});
+</script>
+<!-- END GOOGLE TAG MANAGER -->
+<?php
+        $hyvaCsp->registerInlineScript();
+        break;
+
+    case Data::TYPE_UNIVERSAL:
+        if (empty($gapAccountId)) { return; }
+
+        $ordersTrackingData = json_encode(
+            $block->getOrdersTrackingData(),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+        $pageTrackingData   = json_encode(
+            $block->getPageTrackingData($gapAccountId),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+?>
+<!-- BEGIN GOOGLE UNIVERSAL ANALYTICS CODE -->
+<script>
+(function (config) {
+    'use strict';
+
+    function getCookieValue(name) {
+        var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name.replace(/([.*+?^=!:${}()|[\]/\\])/g, '\\$1') + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function initUa() {
+        // Load analytics.js — mirrors google-analytics.js IIFE
+        (function (i, s, o, g, r, a, m) {
+            i.GoogleAnalyticsObject = r;
+            i[r] = i[r] || function () { (i[r].q = i[r].q || []).push(arguments); };
+            i[r].l = 1 * new Date();
+            a = s.createElement(o);
+            m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m);
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', config.pageTrackingData.accountId, 'auto');
+
+        if (config.pageTrackingData.isAnonymizedIpActive) {
+            ga('set', 'anonymizeIp', true);
+        }
+
+        if (config.ordersTrackingData.hasOwnProperty('currency')) {
+            ga('require', 'ec', 'ec.js');
+            ga('set', 'currencyCode', config.ordersTrackingData.currency);
+
+            if (config.ordersTrackingData.products) {
+                config.ordersTrackingData.products.forEach(function (product) {
+                    ga('ec:addProduct', product);
+                });
+            }
+
+            if (config.ordersTrackingData.orders) {
+                config.ordersTrackingData.orders.forEach(function (order) {
+                    ga('ec:setAction', 'purchase', order);
+                });
+            }
+
+            ga('send', 'pageview');
+        } else {
+            ga('send', 'pageview' + config.pageTrackingData.optPageUrl);
+        }
+    }
+
+    function checkConsent() {
+        if (!config.isCookieRestrictionModeEnabled) {
+            initUa();
+            return;
+        }
+        var cookieValue = getCookieValue(config.cookieName);
+        if (cookieValue) {
+            try {
+                var allowedWebsites = JSON.parse(cookieValue);
+                if (allowedWebsites[config.currentWebsite] === 1) {
+                    initUa();
+                }
+            } catch (e) {}
+        }
+    }
+
+    checkConsent();
+    window.addEventListener('user-allowed-save-cookie', checkConsent, {once: true});
+
+})({
+    isCookieRestrictionModeEnabled: <?= $isCookieRestrictionMode ?>,
+    currentWebsite: <?= $currentWebsite ?>,
+    cookieName: '<?= $block->escapeJs($cookieName) ?>',
+    ordersTrackingData: <?= /* @noEscape */ $ordersTrackingData ?>,
+    pageTrackingData: <?= /* @noEscape */ $pageTrackingData ?>
+});
+</script>
+<!-- END GOOGLE UNIVERSAL ANALYTICS CODE -->
+<?php
+        $hyvaCsp->registerInlineScript();
+        break;
+
+endswitch;
+?>

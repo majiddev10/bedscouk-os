@@ -1,0 +1,303 @@
+//
+//  Variables
+//  _____________________________________________
+
+$checkout-payment-method-title__border        : $checkout-shipping-method__border;
+$checkout-payment-method-title__padding       : $checkout-shipping-method__padding;
+$checkout-payment-method-title-mobile__padding: 15px;
+
+$checkout-payment-method-content__padding__xl : 22px;
+
+$checkout-billing-address-details__line-height: 27px;
+$checkout-billing-address-details__padding    : 0 0 0 23px;
+$checkout-billing-address-form__max-width     : $checkout-shipping-address__max-width;
+
+//
+//  Common
+//  _____________________________________________
+
+.checkout-payment-method {
+    .step-title {
+        padding: 0 15px;
+        font-weight: 500;
+    }
+
+    .payment-method {
+        &:first-child {
+            .payment-method-title {
+                border-top: 0;
+            }
+        }
+
+        &._active {
+            .payment-method-content {
+                display: block;
+            }
+        }
+    }
+
+    .payment-method-content {
+        & > .actions-toolbar {
+            & > .primary {
+                .action {
+                    &.primary {
+                        @extend .abs-button-l;
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+    }
+
+    .payment-method-title {
+        border-top: $checkout-payment-method-title__border;
+        padding: $checkout-payment-method-title__padding 0;
+        margin: 0!important;
+
+        .payment-icon {
+            display: inline-block;
+            margin-right: $indent__xs;
+            vertical-align: middle;
+            max-width: 53px;
+            height: auto;
+        }
+
+        .action-help {
+            display: inline-block;
+            margin-left: $indent__xs;
+            font-size: 16px;
+        }
+    }
+
+    .payment-method-content {
+        display: none;
+
+        padding: 0 0 $indent__base $checkout-payment-method-content__padding__xl;
+        .fieldset {
+            &:not(:last-child) {
+                margin: 0 0 $indent__base;
+            }
+        }
+    }
+
+    .field-select-billing,
+    .billing-address-form {
+        max-width: $checkout-billing-address-form__max-width;
+    }
+
+    .fieldset > .field.field-select-billing > .label {
+        height: auto;
+        width: auto;
+        position: static;
+        font-weight: 500;
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .billing-address-same-as-shipping-block {
+        margin: 0 0 $indent__s;
+    }
+
+    .payment-method-billing-address {
+        margin: 0 0 $indent__base;
+
+        .primary {
+            .action-update {
+                margin-right: 0;
+            }
+        }
+
+        .action-cancel {
+            @extend .abs-action-button-as-link;
+        }
+
+        .billing-address-details {
+            line-height: $checkout-billing-address-details__line-height;
+            padding: $checkout-billing-address-details__padding;
+
+            .action-edit-address {
+                @extend .abs-action-button-as-link;
+            }
+        }
+    }
+
+    .payment-method-note {
+        & + .payment-method-billing-address {
+            margin-top: $indent__base;
+        }
+    }
+
+    .field-select-billing {
+        & > .label {
+            @extend .abs-visually-hidden;
+        }
+    }
+
+    .payment-method-iframe {
+        background-color: transparent;
+        display: none;
+        width: 100%;
+    }
+
+    .no-payments-block {
+        margin: $indent__base 0;
+    }
+
+    .payments {
+        .legend {
+            @extend .abs-visually-hidden;
+        }
+
+        .fieldset > hr {
+            display: none;
+        }
+    }
+
+    #clearpaypayovertime-method .payment-icon {
+        height: 15px!important;
+    }
+
+    iframe {
+        border: none!important;
+        background: none!important;
+    }
+}
+
+.checkout-billing-address .actions-toolbar {
+    margin-top: 20px;
+    .action-cancel {
+        text-decoration: none!important;
+        span {
+            font-size: 16px;
+            line-height: 30px;
+            font-weight: 600;
+            color: $color-drak-gray;
+            border-bottom: 1px solid $color-drak-blue;
+            padding-bottom: 1px;
+            text-decoration: none;
+            &:hover {
+                border-bottom: 2px solid $color-drak-blue;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+.newsletter-signup-checkout {
+    .newsletter-signup-title {
+        margin: 24px 0 0;
+    }
+
+    .newsletter-signup-input {
+        float: left;
+        margin: 12px 0 0;
+        width: 26px;
+        height: 26px;
+        appearance: none;
+        border-radius: 3px;
+        border: 1px solid #7c8187;
+        background-color: rgba(234,237,239,.5);
+        &:checked {
+            border: 1px solid $color-drak-blue;
+            background-color: $color-drak-blue;
+            background-image: url(../images/white-tick.svg);
+            background-size: 28px 28px;
+            background-position: center center;
+        }
+    }
+
+    .newsletter-signup-text {
+        margin-left: 40px;
+
+        a {
+            text-decoration: underline;
+        }
+    }
+}
+
+//
+//  Mobile
+//  _____________________________________________
+
+@include max-screen($screen__m) {
+    .checkout-payment-method {
+        .payment-methods {
+            margin: 0 (-$checkout-payment-method-title-mobile__padding);
+        }
+
+        .payment-method-title {
+            padding: $checkout-payment-method-title-mobile__padding 23px;
+        }
+
+        .payment-method-content {
+            padding: 0 23px $indent__base;
+        }
+
+        .payment-method-billing-address {
+            .action-cancel {
+                margin-top: $indent__s;
+            }
+        }
+        .step-title {
+            padding: 0 23px;
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .checkout-payment-method {
+        .payment-methods {
+            .actions-toolbar {
+                .primary {
+                    float: right;
+                    margin: 0;
+                }
+            }
+        }
+
+        .fieldset {
+            & > .field-select-billing {
+                & > .control {
+                    float: none;
+                    width: 100%;
+                }
+            }
+        }
+
+        .payment-method-content {
+            .fieldset {
+                & > .field {
+                    margin: 0 0 $indent__base;
+
+                    &.type {
+                        .control {
+                            margin-left: 0;
+                        }
+
+                        &.no-detection {
+                            .control {
+                                margin-left: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .payment-method-billing-address {
+        .action-update {
+            float: right;
+        }
+
+        .actions-toolbar {
+            .action-cancel {
+                margin: 6px $indent__base 0 0;
+            }
+        }
+    }
+}

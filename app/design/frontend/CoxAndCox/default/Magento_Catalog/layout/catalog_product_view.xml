@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <!-- <head>
+        <remove src="mage/gallery/gallery.css"/>
+    </head> -->
+    <body>
+        <referenceBlock name="product.attributes" remove="true" />
+        <referenceBlock name="product.info.review" remove="true" />
+        <referenceBlock name="view.addto.compare" remove="true" />
+        <referenceBlock name="product.info.mailto" remove="true" />
+        <referenceBlock name="reviews.tab" remove="true" />
+        <referenceContainer name="content">
+            <container name="product.info.main.wrapper" htmlTag="div" htmlClass="product-info-main-wrapper" before="-" />
+        </referenceContainer>
+        <move element="product.info.main"
+            destination="product.info.main.wrapper" />
+        <move element="breadcrumbs"
+            destination="product.info.main"
+            before="-" />
+        <move element="page.main.title"
+            destination="product.info.main"
+            after="breadcrumbs"/>
+        <move element="product.price.final"
+            destination="product.info.price"
+            before="product.info.stock.sku" />
+        <move element="product.info.details"
+            destination="product.info.main"
+            after="-" />
+        <move element="product.info.social"
+            destination="content"
+            after="product.info.media" />
+        <move element="alert.urls"
+            destination="product.info.main"
+            after="product.info" />
+        <referenceBlock name="product.info.description">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string">Buyer’s Notes</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.info.details">
+            <block class="Magento\Cms\Block\Block" name="returns.cms.block">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">delivery-and-returns</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+<!--        <referenceBlock name="product.info.addto">-->
+<!--            <block  class="Magento\Framework\View\Element\Template" name="product.pinterest"-->
+<!--                    template="Magento_Catalog::product/view/addto/pinterest.phtml"-->
+<!--                    before="view.addto.wishlist" />-->
+<!--        </referenceBlock>-->
+        <referenceBlock name="product.info.additional">
+            <block  class="Magento\Catalog\Block\Product\View" name="product.yotpo.gallery"
+                    template="Magento_Catalog::product/view/yotpo/gallery.phtml" />
+        </referenceBlock>
+    </body>
+</page>

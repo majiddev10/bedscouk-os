@@ -1,0 +1,52 @@
+@import '../web/fonts/stylesheet';
+@import '../web/icons/scss/icons.svg';
+@import "mixins/media-queries";
+@import 'vendor/magento-ui/lib';
+@import 'variables';
+@include lib-magento-reset();
+@import 'blocks/extends';
+@import 'blocks/typography';
+@import 'blocks/forms';
+@import 'blocks/buttons';
+
+.tracking {
+  box-sizing: border-box;
+  margin: 2em auto auto;
+  max-width: 500px;
+  padding: 0 1em;
+  width: 100%;
+
+  header, section {
+    margin-bottom: 2em;
+  }
+
+  .errors {
+    color: $error__color;
+  }
+
+  form {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  label {
+    font-weight: 400;
+    margin-bottom: 5px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  input[type=text] {
+    margin-bottom: 29px;
+  }
+
+  input[type=submit] {
+    width: 100%;
+  }
+
+  footer {
+    text-align: center;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "gulp": "4.0.2",
+    "gulp-notify": "^4.0.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-sass": "4.0.2",
+    "split-string": "^6.1.0"
+  }
+}

@@ -1,0 +1,69 @@
+<?php /** @var Space48\OmetriaEmails\Block\Widget\OmetriaForm $block */ ?>
+<form class="form"
+      action="https://api.ometria.com/forms/signup"
+      method="post"
+      data-mage-init='{"Space48_OmetriaEmails/js/ometria-form": {"success_message": "<?= $block->getSuccessMessage() ?>"}, "validation": {}}'>
+    <input type="hidden" name="__form_id" value="21814c53073001fda88b23d7f08788c3" />
+    <input type="hidden" name="email" value="" autocomplete="off" />
+    <div style="display:none !important">
+        <input name="__email" type="email" value="" autocomplete="off" />
+    </div>
+    <input name="@account" type="hidden" value="a712f519f143364c" />
+    <input name="@return_url" type="hidden" value="<?= $block->getReturnUrl() ?>" />
+    <input name="@subscription_status" type="hidden" value="SUBSCRIBED" />
+    <input name="@add_to_lists[]" type="hidden" value="404"/>
+
+    <input type="hidden" name="properties.form_submit_date" value="<?= date('Y/m/d') ?>"/>
+    <input type="hidden" name="properties.source" value="Email sign up"/>
+
+    <div class="fieldset fieldset-fluid">
+        <div class="field required">
+            <label class="label" for="om-email"><span>Email Address</span></label>
+            <div class="control">
+                <input type="email" id="om-email" name="ue" title="Email Address" value="" data-validate="{required: true, 'validate-email': true}"/>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label" for="om-firstname"><span>First Name</span></label>
+            <div class="control">
+                <input type="text" id="om-firstname" name="firstname" title="First Name" value=""/>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label" for="om-lastname"><span>Last Name</span></label>
+            <div class="control">
+                <input type="text" id="om-lastname" name="lastname" title="Last Name" value=""/>
+            </div>
+        </div>
+        <div class="field required">
+            <label class="label" for="om-dob"><span>Date of Birth</span></label>
+            <div class="control">
+            <input type="text" id="om-dob" name="date_of_birth" title="Date of Birth" value="" data-validate="{required: true}" pattern="([0-9]{4})\/([0-9]{2})\/([0-9]{2})" placeholder="YY/MM/DD" data-show-calendar/>
+                <script type="text/javascript">
+                    require(["jquery", "mage/calendar"], function($){
+                        $("#om-dob").calendar({
+                            showsTime: false,
+                            dateFormat: "y/MM/dd",
+                            yearRange: "-120y:c+nn",
+                            buttonText: "Select Date", 
+                            maxDate: "-1d", 
+                            changeMonth: true, 
+                            changeYear: true, 
+                            showOn: "both"
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+        <p>We respect your privacy and will not share your email address with any third party. Your personal data will be collected and handled in accordance with our <a href="<?= $block->getBaseUrl() ?>security-and-privacy">Privacy Policy</a></p>
+        <p>By providing us with your email address, we will keep you up to date with our latest news and offers. You can unsubscribe from marketing emails from us at any time.</p>
+    </div>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" title="Submit" class="action submit primary">
+                <span>Submit Form</span>
+            </button>
+        </div>
+    </div>
+</form>
+

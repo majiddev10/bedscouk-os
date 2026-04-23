@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+/**
+ * GTM noscript fallback for the GA4 config path.
+ *
+ * Outputs the <noscript> iframe immediately after <body> open for browsers
+ * with JavaScript disabled. No RequireJS involved — this template is safe
+ * in Hyvä as-is, but overridden here for consistency.
+ *
+ * Block class: Magento\Framework\View\Element\Template
+ * ViewModel:   Magento\GoogleTagManager\ViewModel\TagManagerConfig (via view_model argument)
+ */
+
+use Magento\GoogleTagManager\Model\Config\TagManagerConfig;
+use Magento\GoogleTagManager\ViewModel\TagManagerConfig as TagManagerConfigViewModel;
+
+/** @var \Magento\Framework\View\Element\Template $block */
+
+/** @var TagManagerConfigViewModel $gtmConfig */
+$gtmConfig    = $block->getData('view_model');
+$accountType  = $gtmConfig->getAccountType();
+$gtmAccountId = $gtmConfig->getContainerId();
+?>
+<?php if ($accountType === TagManagerConfig::TYPE_TAG_MANAGER && $gtmAccountId): ?>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= $block->escapeHtmlAttr($gtmAccountId) ?>"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<?php endif; ?>

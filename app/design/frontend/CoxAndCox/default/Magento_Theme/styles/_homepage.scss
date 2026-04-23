@@ -1,0 +1,262 @@
+.cms-index-index {
+    .page-title {
+        @extend .abs-visually-hidden;
+    }
+}
+
+.top-slider {
+    margin: 0 0 30px;
+
+    .slider-slide {
+        position: relative;
+
+        .panel-left,
+        .panel-right {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+
+            h2,
+            p {
+                color: $color-white;
+            }
+
+            h2 {
+                font-size: 25px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            p {
+                font-size: 16px;
+                font-style: italic;
+                letter-spacing: 1px;
+            }
+
+            .slider-button {
+                @include lib-link-as-button();
+                @extend .action.primary;
+                margin-top: $indent__l;
+            }
+        }
+    }
+
+    .slick-slider.slick-dotted {
+        margin-bottom: 0;
+    }
+
+    .slick-dots {
+        margin: -38px 0 0;
+
+        li {
+            background: rgba(255, 255, 255, 0.4);
+
+            button {
+                position: relative;
+                top: -8px;
+            }
+
+            &:first-child {
+                padding-left: 27px;
+                border-top-left-radius: 5px;
+            }
+
+            &:last-child {
+                padding-right: 27px;
+                border-top-right-radius: 5px;
+            }
+        }
+    }
+}
+
+.slick-slider {
+    > div {
+        display: none;
+    }
+
+    > div:first-child {
+        display: block;
+    }
+}
+
+.slick-dots {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+
+    li {
+        display: inline-block;
+        margin: 0;
+        height: 13px;
+        padding: 15px 10px 10px;
+    }
+
+    button {
+        display: block;
+        width: 13px;
+        height: 13px;
+        padding: 0;
+        text-indent: -9999em;
+        background: transparent;
+        border-radius: 13px;
+        border: 3px solid $slider-dots;
+    }
+
+    .slick-active button {
+        background: $slider-dots;
+    }
+}
+
+.featured {
+    &__title {
+        clear: both;
+        text-align: center;
+        margin: 0 0 15px;
+        padding-top: 20px;
+    }
+
+    &__list {
+        @extend .abs-add-clearfix;
+        margin: 0;
+        padding: 0;
+        margin: 0 0 $indent__l;
+    }
+
+    &__link:hover {
+        text-decoration: none;
+    }
+
+    &__item {
+        float: left;
+        width: 18%;
+        padding: 0 $indent__s;
+    }
+
+    &__media {
+        position: relative;
+        padding-bottom: 125%;
+        margin-bottom: $indent__s;
+    }
+
+    &__img {
+        position: absolute;
+        bottom: 0;
+        display: block;
+        height: auto;
+        left: 0;
+        margin: auto;
+        max-width: 100%;
+        right: 0;
+        top: 0;
+    }
+
+    &__name {
+        font-weight: $font-weight__regular;
+        text-align: center;
+        display: block;
+        font-size: 20px;
+        margin: 0 0 $indent__s;
+    }
+
+    &__price,
+    &__old-price,
+    &__special-price {
+        font-family: $font-family__serif;
+        text-align: center;
+        display: block;
+        font-size: 20px;
+    }
+
+    &__old-price,
+    &__special-price {
+        float: left;
+        width: 50%;
+    }
+
+    &__old-price {
+        color: $color-gray65;
+        text-decoration: line-through;
+    }
+}
+
+@include min-screen($screen__m) {
+    .featured {
+        &__item {
+            &:nth-of-type(1n+6) {
+                /* Hide 6th item and upwards before JS loads */
+                display: none;
+
+                .slick-track & {
+                    /* Reset when slick is present */
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+@include max-screen($screen__m) {
+    .featured {
+        &__item {
+            float: left;
+            width: 50%;
+            box-sizing: border-box;
+            padding: 0 10px;
+
+            &:nth-of-type(1n+3) {
+                /* Hide 3rd item and upwards before JS loads */
+                display: none;
+
+                .slick-track & {
+                    /* Reset when slick is present */
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .top-container > div {
+        margin: 0;
+    }
+}
+
+@include min-screen($screen__m) {
+    .top-slider {
+        .slider-slide {
+            .panel-left,
+            .panel-right {
+                position: absolute;
+                top: 0;
+                width: 335px;
+                text-align: center;
+
+                h2,
+                p {
+                    color: $color-white;
+                }
+
+                h2 {
+                    font-size: 45px;
+                }
+
+                p {
+                    font-size: 26px;
+                }
+            }
+
+            .panel-right {
+                right: 10%;
+                left: auto;
+            }
+
+            .panel-left {
+                left: 10%;
+                right: auto;
+            }
+        }
+    }
+}

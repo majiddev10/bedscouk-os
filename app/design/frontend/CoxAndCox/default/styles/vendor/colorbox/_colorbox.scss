@@ -1,0 +1,23 @@
+body {
+    #cboxClose {
+        top: 20px;
+        right: 20px;
+        bottom: auto;
+        background: transparent;
+        border: 1px solid $color-gray98;
+        height: 28px;
+        width: 28px;
+        border-radius: 14px;
+
+        &:after {
+            content: 'X';
+            font-size: 12px;
+            position: absolute;
+            top: -2px;
+            right: 3px;
+            height: 20px;
+            width: 20px;
+            text-indent: 0;
+        }
+    }
+}

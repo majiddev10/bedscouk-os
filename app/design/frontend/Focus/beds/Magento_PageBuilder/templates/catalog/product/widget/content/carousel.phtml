@@ -1,0 +1,101 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Hyva\Theme\ViewModel\ProductListItem;
+use Magento\Catalog\Block\Product\ListProduct;
+use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Framework\Escaper;
+
+/** @var ListProduct $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+$sliderName = $block->getSliderName() ?: str_replace(['.', '/', '\\'], '_', $block->getNameInLayout());
+$cssClasses = $block->getCssClasses() ?: 'widget-product-carousel';
+
+// There is is sadly no clean option to display a A11Y title for the section.
+// So the generic one has to do, until fixed in M2 Core
+$title = 'Page Builder Products';
+
+$type = 'widget-product-carousel';
+$mode = 'grid';
+$image = 'new_products_content_widget_grid';
+$templateType = ReviewRendererInterface::SHORT_VIEW;
+$description = false;
+
+$productListItemViewModel = $viewModels->require(ProductListItem::class);
+$lucideIcons = $viewModels->require(LucideIcons::class);
+?>
+
+<?php $productCollection = $block->getProductCollection(); ?>
+<?php if ($productCollection && $productCollection->getSize()): ?>
+    <?php $items = array_values($productCollection->getItems()); ?>
+
+    <section
+        id="<?= $escaper->escapeHtmlAttr($sliderName) ?>"
+        class="<?= $escaper->escapeHtmlAttr($cssClasses) ?>"
+        data-slider-type="<?= $escaper->escapeHtmlAttr($type) ?>"
+        data-marker-class="snap-marker snap-marker--line"
+    >
+        <a
+            href="#<?= $escaper->escapeHtmlAttr($sliderName) ?>-slider-end"
+            class="sr-only focus:not-sr-only focus:absolute focus:p-2 focus:bg-white"
+        ><?= $escaper->escapeHtml(__('Press to skip carousel')) ?></a>
+
+        <div class="snap-track [--snap-cols:2] md:[--snap-cols:3] lg:[--snap-cols:4]" data-track>
+            <?php foreach ($items as $i => $item): ?>
+                <div id="<?= $escaper->escapeHtmlAttr($sliderName) ?>-item-<?= (int)($i + 1) ?>" class="flex flex-col">
+                    <?= $productListItemViewModel->getItemHtml($item, $block, $mode, $templateType, $image, $description) ?>
+                </div>
+            <?php endforeach ?>
+        </div>
+
+        <?php
+        /*
+         * Lines-nav: no data-page-builder-slider-nav wrapper so widgets/carousel.phtml
+         * never removes the arrows, regardless of the PageBuilder "Show Arrows" setting.
+         *
+         * The pager is pre-populated in PHP (data-pager, already active) with one line
+         * marker per slide, each linked by data-target-id. This means lines appear even
+         * when the PageBuilder "Show Dots" setting is off (autoPager=false), because
+         * SnapSlider's setupPager() wires existing markers rather than creating new ones.
+         */
+        ?>
+        <div class="flex justify-center items-center gap-2">
+            <button
+                class="btn btn-secondary p-2"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Previous Slide')) ?>"
+                data-prev
+                disabled
+            ><?= $lucideIcons->arrowLeftHtml('rtl:-rotate-180', 18, 18, ['aria-hidden' => 'true']) ?></button>
+
+            <nav class="snap-pager snap-pager--lines grow max-w-sm" data-pager role="tablist">
+                <?php foreach (array_keys($items) as $i): ?>
+                    <button
+                        class="snap-marker snap-marker--line"
+                        data-target-id="<?= $escaper->escapeHtmlAttr($sliderName) ?>-item-<?= (int)($i + 1) ?>"
+                        role="tab"
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Slide %1', $i + 1)) ?>"
+                    ></button>
+                <?php endforeach ?>
+            </nav>
+
+            <button
+                class="btn btn-secondary p-2"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Next Slide')) ?>"
+                data-next
+                disabled
+            ><?= $lucideIcons->arrowRightHtml('rtl:-rotate-180', 18, 18, ['aria-hidden' => 'true']) ?></button>
+        </div>
+
+        <span id="<?= $escaper->escapeHtmlAttr($sliderName) ?>-slider-end" tabindex="-1"></span>
+    </section>
+<?php endif ?>

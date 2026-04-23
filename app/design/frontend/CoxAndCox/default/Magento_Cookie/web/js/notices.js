@@ -1,0 +1,30 @@
+
+define([
+    "jquery",
+    "jquery/ui",
+    "mage/cookies"
+], function($){
+    "use strict";
+
+    $.widget('mage.cookieNotices', {
+        _create: function() {
+            if ($.mage.cookies.get(this.options.cookieName)) {
+                this.element.hide();
+            } else {
+                this.element.show();
+            }
+            var cookieExpires = new Date(new Date().getTime() + this.options.cookieLifetime * 1000);
+            $.mage.cookies.set(this.options.cookieName, this.options.cookieValue, {expires: cookieExpires});
+
+            $(this.options.cookieAllowButtonSelector).on('click', $.proxy(function() {
+                if ($.mage.cookies.get(this.options.cookieName)) {
+                    this.element.hide();
+                } else {
+                    window.location.href = this.options.noCookiesUrl;
+                }
+            }, this));
+        }
+    });
+
+    return $.mage.cookieNotices;
+});

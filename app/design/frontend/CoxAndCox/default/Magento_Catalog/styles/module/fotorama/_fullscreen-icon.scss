@@ -1,0 +1,84 @@
+.fotorama__fullscreen-icon {
+    @extend .fotorama-no-select;
+    @extend .fotorama-no-tap;
+    position: absolute;
+    display: none;
+    top: 0;
+    right: 0;
+    width: $size-fotorama-block;
+    height: $size-fotorama-block;
+    background-position: 0 0;
+    cursor: pointer;
+    z-index: $z-index-10;
+
+    &:after {
+        @extend .icon;
+        content: 'X';
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        height: 20px;
+        width: 20px;
+        font-size: 25px;
+        color: $color-blue-grey1;
+    }
+
+    &:before {
+        content: attr(data-label);
+        font-size: 18px;
+        text-transform: uppercase;
+        top: 28px;
+        position: absolute;
+        right: 60px;
+    }
+
+    .fotorama--fullscreen-icons & {
+        display: none;
+    }
+
+    .fotorama--fullscreen & {
+        display: inline-block;
+        background-position: (-$size-fotorama-block) 0;
+    }
+
+    .fotorama__wrap--no-controls.fotorama__wrap--toggle-arrows & {
+        opacity: 0;
+
+        &:focus {
+            opacity: 1;
+        }
+    }
+
+    .fotorama__wrap--video & {
+        opacity: 0 !important;
+    }
+
+    .fotorama__wrap--css2.fotorama__wrap--no-controls.fotorama__wrap--toggle-arrows & {
+        display: none;
+
+        &:focus {
+            display: block;
+        }
+    }
+
+    .fotorama__wrap--css2.fotorama__wrap--video & {
+        display: none !important;
+    }
+
+    .fotorama__wrap--css3.fotorama__wrap--no-controls.fotorama__wrap--slide.fotorama__wrap--toggle-arrows &:not(:focus) {
+        transform: translate3d($fotorama-arw-size, -$fotorama-arw-size, 0);
+    }
+
+    .fotorama__wrap--css3.fotorama__wrap--video & {
+        transform: translate3d($fotorama-arw-size, -$fotorama-arw-size, 0) !important;
+    }
+
+    .fotorama__wrap--css3 &:not(:focus) {
+        transition-duration: $fotorama-duration-time;
+        transition-property: transform, opacity, background-color;
+    }
+
+    .fotorama__wrap:not(.fotorama__wrap--toggle-arrows) & {
+        @include fotorama-button-background();
+    }
+}

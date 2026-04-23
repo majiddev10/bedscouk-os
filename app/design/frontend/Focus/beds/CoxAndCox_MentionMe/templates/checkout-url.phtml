@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+
+/** @var \CoxAndCox\MentionMe\Block\Order\MentionMe $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+?>
+<?php if ($block->isEnabled()): ?>
+<script>
+    window.mentionMeRefereeUrl = '<?= $escaper->escapeJs($block->getMentionMeRefereeUrl()) ?>';
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

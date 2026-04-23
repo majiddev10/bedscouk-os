@@ -1,0 +1,32 @@
+.checkout-payment-method .ccard .field-year.year {
+    padding-left: 5px;
+}
+.checkout-payment-method .ccard .field-date._required > .label:after,
+.checkout-payment-method .ccard .field-date.required > .label:after,
+.checkout-payment-method .ccard .fields > .field-date._required > .label:after,
+.checkout-payment-method .ccard .fields > .field-date.required > .label:after {
+    content: '*';
+    color: inherit;
+    font-family: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    font-size: 16.8px;
+    text-transform: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0 0 0 5px;
+}
+.checkout-payment-method .ccard .fieldset > .field-date,
+.fieldset > .fields > .field-date {
+    border: none;
+    margin: 0 0 20px;
+}
+.checkout-payment-method .ccard .field-date > .label,
+.checkout-payment-method .ccard .fields > .field-date > .label,
+.checkout-payment-method .ccard .fieldset > .fields > .field-date > .label {
+    margin: 0 0 5px;
+    padding: inherit;
+    text-align: inherit;
+    display: block;
+}

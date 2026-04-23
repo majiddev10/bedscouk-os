@@ -1,0 +1,78 @@
+<?php
+/**
+ * @author Amasty Team / Hyvä JS-compat override — FocusHyva_Blog
+ * @var $block Amasty\Blog\Block\Content\Post\Helpful
+ * @var $escaper Magento\Framework\Escaper
+ * @var $viewModels Hyva\Theme\Model\ViewModelRegistry
+ */
+
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+
+$postId = (int) $block->getPost()->getId();
+?>
+<div class="amblog-helpful-wrap"
+     x-data="blogHelpful({
+         postId: <?= /* @noEscape */ $postId ?>,
+         plusCount: <?= (int) $block->getPlusReview() ?>,
+         minusCount: <?= (int) $block->getMinusReview() ?>,
+         plusVoted: <?= $block->isPlusVoted() ? 'true' : 'false' ?>,
+         minusVoted: <?= $block->isMinusVoted() ? 'true' : 'false' ?>,
+         voteUrl: '<?= $escaper->escapeJs($block->getUrl('amblog/ajax/vote')) ?>',
+         formKey: '<?= $escaper->escapeJs($block->getFormKey()) ?>'
+     })">
+    <span class="amblog-helpful">
+        <?= $escaper->escapeHtml(__('Did you like this post?')) ?>
+    </span>
+    <div class="amblog-options">
+        <div class="amblog-plus" :class="plusVoted ? '-voted' : ''" @click="vote('plus')"
+             class="cursor-pointer">
+            <span class="amblog-icon"></span>
+            <span class="amblog-count" x-text="plusCount"><?= (int) $block->getPlusReview() ?></span>
+        </div>
+        <div class="amblog-minus" :class="minusVoted ? '-voted' : ''" @click="vote('minus')"
+             class="cursor-pointer">
+            <span class="amblog-icon"></span>
+            <span class="amblog-count" x-text="minusCount"><?= (int) $block->getMinusReview() ?></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function blogHelpful({ postId, plusCount, minusCount, plusVoted, minusVoted, voteUrl, formKey }) {
+        return {
+            postId, plusCount, minusCount, plusVoted, minusVoted,
+            async vote(type) {
+                if (this.plusVoted || this.minusVoted) return;
+                try {
+                    const body = new URLSearchParams({
+                        post_id: this.postId,
+                        type: type,
+                        form_key: formKey
+                    });
+                    const r = await fetch(voteUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: body.toString()
+                    });
+                    if (r.ok) {
+                        const d = await r.json();
+                        if (d) {
+                            if (d.plus !== undefined) this.plusCount = d.plus;
+                            if (d.minus !== undefined) this.minusCount = d.minus;
+                        }
+                        if (type === 'plus') this.plusVoted = true;
+                        else this.minusVoted = true;
+                    }
+                } catch (e) {}
+            }
+        }
+    }
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('blogHelpful', blogHelpful);
+    });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

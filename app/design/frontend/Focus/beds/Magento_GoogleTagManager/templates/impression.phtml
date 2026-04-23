@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible product impression tracking.
+ *
+ * Replicates the output of GoogleAnalyticsUniversal.updateImpressions() without RequireJS.
+ * The native method merges staticImpressions and updatedImpressions then pushes one
+ * productImpression event with this schema per impression:
+ *   { id, name, category, list, position }
+ * Note: 'type' and 'listPosition' are used internally for click binding only —
+ * they are NOT included in the dataLayer push.
+ *
+ * Block class: Magento\GoogleTagManager\Block\ListJson
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\GoogleTagManager\Block\ListJson;
+
+/** @var ListJson $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$productCollection = $block->getLoadedProductCollection();
+$block->checkCartItems();
+?>
+<?php if ($productCollection && count($productCollection) > 0): ?>
+<?php
+    if (is_object($productCollection) && $productCollection->getCurPage() > 0) {
+        $position = ($productCollection->getCurPage() - 1) * $productCollection->getPageSize() + 1;
+    } else {
+        $position = 1;
+    }
+
+    $impressions = [];
+    foreach ($productCollection as $product) {
+        // Only push the 5 fields that updateImpressions() sends to dataLayer.
+        $impressions[] = [
+            'id'       => $product->getSku(),
+            'name'     => $product->getName(),
+            'category' => $block->getCurrentCategoryName(),
+            'list'     => $block->getCurrentListName(),
+            'position' => $position,
+        ];
+        $position++;
+    }
+?>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'productImpression',
+    ecommerce: {
+        impressions: <?= /* @noEscape */ json_encode($impressions, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>
+    }
+});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

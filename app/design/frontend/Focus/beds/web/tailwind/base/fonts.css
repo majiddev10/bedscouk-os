@@ -1,0 +1,84 @@
+/* Gill Sans Nova - Light */
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-Light.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-LightItalic.woff") format("woff");
+}
+
+/* Gill Sans Nova - Book (Regular) */
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-Book.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-BookItalic.woff") format("woff");
+}
+
+/* Gill Sans Nova - Medium */
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-Medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-MediumItalic.woff") format("woff");
+}
+
+/* Gill Sans Nova - SemiBold */
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-SemiBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-SemiBoldItalic.woff") format("woff");
+}
+
+/* Gill Sans Nova - Bold */
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Gill Sans Nova';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/GillSansNova/GillSansNova-BoldItalic.woff") format("woff");
+}

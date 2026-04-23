@@ -1,0 +1,60 @@
+<?php
+/**
+ * @author Amasty Team / Hyvä JS-compat override — FocusHyva_Blog
+ * @var \Amasty\Blog\Block\Sidebar\Recentcomments $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$collection = $block->getCommentsCollection();
+?>
+<?php if (!$block->isAlreadyWrapped()): ?>
+    <div class="amblog-element-block">
+<?php endif; ?>
+
+<?php if (count($collection)): ?>
+    <div class="amblog-widget-container -comments"
+         x-data="blogAccordion()">
+        <div class="amblog-sidebar-heading-container cursor-pointer" @click="toggle()">
+            <h3 class="amblog-title" id="amblog-sidebar-recent-comments-title">
+                <?= $escaper->escapeHtml($block->getBlockHeader()); ?>
+            </h3>
+        </div>
+        <div class="amblog-list-wrapper" x-show="open" x-collapse>
+            <ul class="amblog-list">
+                <?php foreach ($collection as $comment): ?>
+                    <li class="amblog-item -comment amblog-recent-comment-<?= $escaper->escapeHtml((int)$comment->getId()); ?>">
+                        <a class="amblog-headline"
+                           href="<?= $escaper->escapeUrl($comment->getUrl()); ?>"
+                           aria-label="<?= $escaper->escapeHtmlAttr($comment->getPostTitle()); ?>">
+                            <?= $escaper->escapeHtml($comment->getPostTitle()); ?>
+                        </a>
+                        <?php if ($block->needShowThesis()): ?>
+                            <div class="amblog-comment">
+                                <?= $escaper->escapeHtml($block->getStrippedContent($comment->getMessage())); ?>
+                            </div>
+                        <?php endif; ?>
+                        <div class="amblog-footer-block">
+                            <div class="amblog-author">
+                                <svg class="amblog-svg user <?= $escaper->escapeHtml($block->getColorClass()); ?>">
+                                    <use xlink:href="<?= $escaper->escapeUrl($block->getViewFileUrl('Amasty_Blog::images/sprite.svg')); ?>#user"></use>
+                                </svg>
+                                <?= $escaper->escapeHtml($comment->getName() ?: __('Guest')); ?>
+                            </div>
+                            <?php if ($block->needShowDate()): ?>
+                                <div class="amblog-date -comment">
+                                    <?= $escaper->escapeHtml($block->renderDate($comment->getCreatedAt())) ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
+<?php else: ?>
+    <div class="amblog-empty"><?= $escaper->escapeHtml(__('Comments were not found')); ?></div>
+<?php endif; ?>
+
+<?php if (!$block->isAlreadyWrapped()): ?>
+    </div>
+<?php endif; ?>

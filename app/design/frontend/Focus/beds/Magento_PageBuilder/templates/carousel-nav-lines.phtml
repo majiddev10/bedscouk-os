@@ -1,0 +1,42 @@
+<?php
+/**
+ * Lines-nav variant for PageBuilder carousels.
+ *
+ * Differences from the default carousel-nav.phtml:
+ *  - No `data-page-builder-slider-nav` on the wrapper → the widgets/carousel.phtml
+ *    removal script never finds this element, so arrows are always preserved
+ *    regardless of the PageBuilder "Show Arrows" setting.
+ *  - For JS-driven contexts (autoPager): add data-marker-class="snap-marker snap-marker--line"
+ *    to the section element in the calling template so SnapSlider creates line markers.
+ *  - For PHP-iterable contexts: pre-populate the pager inline (see carousel.phtml).
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+$lucideIcons = $viewModels->require(LucideIcons::class);
+?>
+
+<div class="flex justify-between items-center gap-2">
+    <button
+        class="btn btn-secondary p-2"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Previous Slide')) ?>"
+        data-prev
+        disabled
+    ><?= $lucideIcons->arrowLeftHtml('rtl:-rotate-180', 18, 18, ['aria-hidden' => 'true']) ?></button>
+    <div class="snap-pager" data-init-pager></div>
+    <button
+        class="btn btn-secondary p-2"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Next Slide')) ?>"
+        data-next
+        disabled
+    ><?= $lucideIcons->arrowRightHtml('rtl:-rotate-180', 18, 18, ['aria-hidden' => 'true']) ?></button>
+</div>

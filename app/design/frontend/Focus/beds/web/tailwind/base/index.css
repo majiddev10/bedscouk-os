@@ -1,0 +1,28 @@
+@import "./fonts.css";
+@import "./preflight.css";
+@import "./print.css";
+
+@layer base {
+    @view-transition {
+        navigation: auto;
+    }
+
+    :root {
+        /*scrollbar-color: var(--scrollthumb-color, var(--color-primary))*/
+        /*    var(--scrolltrack-color, #0000);*/
+        accent-color: var(--color-primary);
+        caret-color: var(--color-primary);
+        interpolate-size: allow-keywords;
+    }
+
+    body {
+        background: var(--color-bg);
+        color: var(--color-fg);
+        font-family: var(--font-gillsansnova), sans-serif;
+    }
+}
+
+/* For AlpineJS */
+[x-cloak] {
+    display: none !important;
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+    Hyvä theme layout for Magento_GoogleTagManager on category pages.
+
+    The native module's product_list_impression block (added to before.body.end in the
+    native catalog_category_view.xml) does not appear in the merged layout on Hyvä —
+    likely because category.products.list is replaced by Focus\ProductSearch\Block\Product\CustomListing
+    via di.xml preference, which affects layout block registry.
+
+    Fix: Explicitly add the impression block with a unique name so it always renders.
+    Reads product collection from category.products.list (the CustomListing block)
+    and pushes productImpression to dataLayer.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\GoogleTagManager\Block\ListJson"
+                   name="focus_beds_product_list_impression"
+                   template="Magento_GoogleTagManager::impression.phtml">
+                <arguments>
+                    <argument name="list_type" xsi:type="string">catalog</argument>
+                    <argument name="block_name" xsi:type="string">category.products.list</argument>
+                    <argument name="show_category" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

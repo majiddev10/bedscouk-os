@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+    Hyvä theme layout for Magento_GoogleTagManager on PDP pages.
+
+    The native module's related_products_impression, upsell_products_impression and
+    product_view_detail blocks (added to before.body.end in the native
+    catalog_product_view.xml) do not appear in the merged layout on Hyvä.
+
+    Root cause for impression blocks: Hyvä removes the content.aside container
+    where native Magento adds catalog.product.related and product.info.upsell. Hyvä
+    uses its own 'related' / 'upsell' blocks (Magento\Catalog\Block\Product\View +
+    ProductList ViewModel). ListJson cannot find the native blocks at all.
+
+    Fix: Add all three GTM blocks explicitly with unique names.
+    - Related/upsell impressions use impression_pdp_linked.phtml which sources
+      products via the Hyvä ProductList ViewModel getLinkedItems().
+    - productDetail uses our existing Hyvä-compatible detailproduct.phtml.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <!-- Related products impression (Hyvä-specific: uses ProductList ViewModel) -->
+            <block class="Magento\GoogleTagManager\Block\ListJson"
+                   name="focus_beds_related_products_impression"
+                   template="Magento_GoogleTagManager::impression_pdp_linked.phtml">
+                <arguments>
+                    <argument name="link_type" xsi:type="string">related</argument>
+                    <argument name="list_name" xsi:type="string">Related Products</argument>
+                </arguments>
+            </block>
+
+            <!-- Upsell products impression (Hyvä-specific: uses ProductList ViewModel) -->
+            <block class="Magento\GoogleTagManager\Block\ListJson"
+                   name="focus_beds_upsell_products_impression"
+                   template="Magento_GoogleTagManager::impression_pdp_linked.phtml">
+                <arguments>
+                    <argument name="link_type" xsi:type="string">upsell</argument>
+                    <argument name="list_name" xsi:type="string">Up-sell Products</argument>
+                </arguments>
+            </block>
+
+            <!-- Product detail view event (productDetail push) -->
+            <block class="Magento\GoogleTagManager\Block\ListJson"
+                   name="focus_beds_product_view_detail"
+                   template="Magento_GoogleTagManager::detailproduct.phtml">
+                <arguments>
+                    <argument name="show_category" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

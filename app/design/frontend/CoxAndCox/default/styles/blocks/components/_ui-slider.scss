@@ -1,0 +1,21 @@
+.ui-slider-horizontal {
+    background: #dde0e2;
+    border: 1px solid #c7cbcc;
+    height: 6px;
+
+    .ui-slider-range {
+        position: absolute;
+        top: -1px;
+        height: 8px;
+        background: $color-drak-blue;
+    }
+
+    .ui-slider-handle {
+        background: #fff;
+        height: 16px;
+        width: 16px;
+        border: 1px solid #7A7F85;
+        margin-left: -8px;
+        margin-top: -6px;
+    }
+}

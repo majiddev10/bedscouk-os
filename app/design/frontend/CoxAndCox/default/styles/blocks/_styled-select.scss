@@ -1,0 +1,49 @@
+select {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    text-indent: 1px;
+    text-overflow: '';
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+select::-ms-expand {
+    display: none;
+}
+
+.select-wrap {
+    position: relative;
+    display: inline;
+
+    &:before {
+        @extend .icon.icon-dropdown-arrow;
+        background-repeat: no-repeat;
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        z-index: 2;
+        display: block;
+        top: 50%;
+        margin-top: 0;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        transform: translateY(-50%);
+        background-size: 30px 30px;
+    }
+
+    &:after {
+        background: $color-white;
+        background-repeat: no-repeat;
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        z-index: 1;
+        display: block;
+        top: 15%;
+        right: 1px;
+        width: 23px;
+        height: 70%;
+    }
+}

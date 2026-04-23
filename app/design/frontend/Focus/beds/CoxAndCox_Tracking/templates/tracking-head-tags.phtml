@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+?>
+<!-- Google Marketing Platform / DoubleClick -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=DC-10578453"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'DC-10578453');
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<script async src="https://ad.doubleclick.net/ddm/adj/N4249.197812NSO.CODESRV/B25487736.296894205;sz=1x2;ord=<?= (int) rand() ?>;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=?"></script>

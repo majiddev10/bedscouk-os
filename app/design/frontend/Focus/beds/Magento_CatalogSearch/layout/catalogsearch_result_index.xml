@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Remove breadcrumbs -->
+        <referenceBlock name="breadcrumbs" remove="true"/>
+
+        <!-- Remove layered navigation filter -->
+        <referenceBlock name="catalogsearch.leftnav" remove="true"/>
+
+        <!-- Hide sidebar (keeps its _prepareLayout from running filters unnecessarily) -->
+        <referenceContainer name="sidebar.main" htmlTag="div" htmlClass="hidden"/>
+
+        <!-- Remove pagination -->
+        <referenceBlock name="product_list_toolbar_pager" remove="true"/>
+
+        <!-- Center the search results title -->
+        <referenceBlock name="page.main.title">
+            <arguments>
+                <argument name="css_classes" xsi:type="string">text-2xl lg:text-3xl font-semibold text-secondary-darker uppercase text-center</argument>
+                <argument name="wrapper_css_classes" xsi:type="string">container flex flex-col md:flex-row flex-wrap justify-center</argument>
+            </arguments>
+        </referenceBlock>
+
+        <!-- Remove toolbar entirely -->
+        <referenceBlock name="product_list_toolbar" remove="true"/>
+    </body>
+</page>

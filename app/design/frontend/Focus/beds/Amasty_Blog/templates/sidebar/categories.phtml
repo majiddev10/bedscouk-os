@@ -1,0 +1,33 @@
+<?php
+/**
+ * @author Amasty Team / Hyvä JS-compat override — FocusHyva_Blog
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$treeHtml = $block->renderCategoriesTreeHtml();
+?>
+<?php if (!$block->isAlreadyWrapped()): ?>
+<div class="amblog-element-block">
+<?php endif; ?>
+    <?php if (!empty(trim($treeHtml))): ?>
+        <div class="amblog-widget-container -categories"
+             x-data="blogAccordion()">
+            <div class="amblog-sidebar-heading-container cursor-pointer" @click="toggle()">
+                <h3 class="amblog-title" id="amblog-sidebar-categories-title">
+                    <?= $escaper->escapeHtml($block->getBlockHeader()); ?>
+                </h3>
+            </div>
+            <div class="amblog-list" x-show="open" x-collapse>
+                <ul class="amblog-categories -level<?= $escaper->escapeHtml($block->getDefaultLevel()); ?>">
+                    <?= /* @noEscape */ $treeHtml; ?>
+                </ul>
+            </div>
+        </div>
+    <?php else: ?>
+        <div class="amblog-empty"><?= $escaper->escapeHtml(__('Categories were not found')); ?></div>
+    <?php endif; ?>
+
+<?php if (!$block->isAlreadyWrapped()): ?>
+</div>
+<?php endif; ?>

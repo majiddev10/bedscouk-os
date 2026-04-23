@@ -1,0 +1,35 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Magento\Checkout\Block\Cart;
+use Magento\Framework\Escaper;
+
+/** @var Cart $block */
+/** @var Escaper $escaper */
+?>
+
+<div class="flex flex-col lg:flex-row-reverse lg:items-start gap-8">
+    <div class="border rounded-none bg-transparent border-secondary-darker lg:w-80 2xl:w-96 lg:sticky lg:top-4 order-1">
+        <h2 class="mx-4 xs:mx-8 lg:mx-6 py-4 text-xl font-medium text-secondary-darker border-b border-secondary-darker uppercase tracking-wider"><?= $escaper->escapeHtml(__('Summary')) ?></h2>
+        <div class="mx-4 xs:mx-8 lg:mx-6">
+            <?= $block->getChildHtml('cart.summary') ?>
+        </div>
+    </div>
+    <div class="lg:flex-1 lg:order-2">
+        <?= $block->getChildHtml('form_before') ?>
+        <div class="hidden lg:grid lg:grid-cols-[1fr_auto_auto_auto] gap-6 px-0 pb-3 border-b border-secondary-darker text-xs font-semibold uppercase text-secondary-darker tracking-wider mb-4">
+            <span><?= $escaper->escapeHtml(__('Item')) ?></span>
+            <span class="text-center"><?= $escaper->escapeHtml(__('Unit Price')) ?></span>
+            <span class="text-center"><?= $escaper->escapeHtml(__('Quantity')) ?></span>
+            <span class="text-right"><?= $escaper->escapeHtml(__('Price')) ?></span>
+        </div>
+        <?= $block->getChildHtml('cart-items') ?>
+        <?= $block->getChildHtml('checkout_cart_widget') ?>
+    </div>
+</div>

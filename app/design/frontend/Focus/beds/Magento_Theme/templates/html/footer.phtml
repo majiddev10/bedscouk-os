@@ -1,0 +1,52 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+// Capture once — rendered in two places (mobile/tablet top + desktop 5th column)
+$newsletterHtml  = $block->getChildHtml('footer-newsletter');
+$trustpilotHtml  = $block->getChildHtml('footer-trustpilot');
+?>
+<footer class="bg-secondary-darker px-3.5 pt-14 pb-6 text-white" aria-label="<?= $escaper->escapeHtmlAttr(__('Footer')) ?>">
+
+
+    <div class="grid md:grid-cols-8 container-fluid lg:container mx-auto p-0">
+        <div class="col-span-8 lg:col-span-3 lg:order-1">
+            <?= $newsletterHtml ?>
+        </div>
+
+        <div class="w-fit pt-6 md:p-0 col-span-8 md:order-2 md:col-span-2">
+            <?= $trustpilotHtml ?>
+        </div>
+
+        <div class="col-span-8 lg:col-span-5  px-0 py-8 lg:pt-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <!-- Col 1 — Contact Us (hidden on mobile) -->
+                <div class="hidden md:block">
+                    <?= $block->getChildHtml('footer-contact') ?>
+                </div>
+
+                <!-- Cols 2-4 — Link accordion columns (Customers / Help / Beds.co.uk)
+                     Each section rendered as a direct grid cell by links.phtml -->
+                <div class="col-span-full md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-8">
+                    <?= $block->getChildHtml('footer-static-links') ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-fit order-3 col-span-8 md:col-span-6 px-4 py-6 mt-auto mx-auto md:mx-0 max-w-full">
+            <?= $block->getChildHtml('footer-payment') ?>
+        </div>
+    </div>
+</footer>

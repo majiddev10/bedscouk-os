@@ -1,0 +1,259 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+
+<script async src="https://cdn.salesfire.co.uk/code/6cebb524-d8be-4192-851b-79bfea75736e.js"></script>
+
+<script>
+require(['jquery'], function ($) {
+    $(document).on('click', '.catalog-product-view .tocart', function () {
+        if ($(window).width() < 501) {
+            var $swatchOpt = $('.catalog-product-view .swatch-opt');
+            var $errorFields = $swatchOpt.find('.error-message:visible');
+            if ($errorFields.length > 0) {
+                $('html, body').animate({
+                    scrollTop: $swatchOpt.offset().top
+                }, 500);
+            }
+        }
+    });
+});
+</script>
+
+
+<style>
+
+.addons-image-wrapper-with-label:not(:has(.storage-addon-most-popular)) .storage-addon-image-wrapper {
+    border-bottom: 2px solid #838383 !important;
+}
+
+
+
+/** Start Mini cart coupon code css */
+
+.quickcart-bottom-container .message-error {
+    color: red;
+    font-size: 12px;
+    text-transform: none;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.quickcart-bottom-container .message-success {
+    color: green;
+    font-size: 12px;
+    text-transform: none;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/** End Mini cart coupon code css */
+
+
+
+@media only screen and (max-width: 767px) {
+    #opc-sidebar-mobile .opc-block-summary .title::after {
+        top: 24px;
+        right: 2px;
+    }
+
+    .checkout-index-index .opc > #opc-sidebar-mobile .opc-block-summary .items-in-cart > .title {
+        padding: 10px 16px 12px 0;
+    }
+  .page-header .header.links{
+        z-index: 1;
+  }
+}
+
+
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-list {
+    flex-direction: column-reverse;
+}
+
+/*top-bar-slider*/
+
+.slider-container {
+    background-color: #36454F !important;
+}
+
+.slider-container .slider-item.extra-off-text {
+    background-color: #36454F !important;
+}
+
+.catalog-product-view .columns .column.main .tabs-container #new-description p:first-of-type {
+   font-weight: normal !important;
+}
+
+.product-nordic-mid-sleeper-white-cabin-bed-with-chest-desk .product-options-bottom .addon-btn-popup-modal {
+    display: none;
+}
+
+.catalog-product-view .columns .column.main .tabs button[data-tab="mattress"] {
+    display: none !important;
+}
+
+.catalog-product-view[class*="product-arabella-bedside-table"] .fieldset {
+    flex-wrap: wrap;
+}
+
+.catalog-product-view .product-add-form .swatch-opt .swatch-attribute {
+    border: none;
+    padding: unset;
+    margin-bottom: 20px;
+}
+
+@media screen and (max-width: 500px) {
+  .catalog-product-view .carousel-container .product-name a {
+      height: 30px !important;
+  }
+}
+
+@media screen and (max-width:991px){
+    .catalog-product-view .swatch-opt .swatch-attribute.divan_colour .swatch-attribute-options{
+        flex-wrap: nowrap;
+        overflow: auto;
+    }
+
+    .catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-options .swatch-option{
+        min-width: 57px !important;
+    }
+
+.mattress-addon-image-wrapper img {
+    height: unset !important;
+}
+
+.mattress-addon-most-popular {
+    font-size: 12px !important;
+}
+
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-product-image {
+    width: 260px !important;
+}
+
+
+
+@media screen and (max-width: 480px) {
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item p {
+        bottom: 56% !important;
+        left: 37% !important;
+    }
+}
+
+
+@media only screen and (min-width: 1200px) {
+    .block-search .action.search, .block-search .cart-container .col--one .gift-item-block .search.title, .cart-container .col--one .gift-item-block .block-search .search.title {
+        right: 6px;
+        top: 0px;
+        margin-top: 5px;
+        width: 40px;
+        height: 40px;
+    }
+}
+.block.newsletter .newsletter__title {
+    text-transform: capitalize;
+    color: #59666e;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: .5px;
+    margin: 0;
+    font-weight: 400;
+   }
+
+
+/* Mattress-addon-price-alignment start */
+@media screen and (max-width: 480px) {
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details p {
+        position: unset !important;
+        margin-bottom: -1rem !important;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details {
+        padding-bottom : 1.5rem;
+    }
+
+    .catalog-product-view .mattress-addon-image-wrapper .mattress-addon-product-price > span {
+        position: absolute;
+        top: 1.25rem;
+        left: 0.35rem;
+    }
+}
+
+/* Mattress-addon-price-alignment end */
+
+.product-chesterfield-matching-headboard-footboard-divan-set-with-souffle-breeze-pocket-sprung-mattress .addon-btn-popup-modal,
+.product-lisbon-headboard-divan-set-with-souffle-breeze-pocket-sprung-mattress .addon-btn-popup-modal {
+    display: none !important;
+}
+
+
+
+/*dividebuy*/
+
+.modals-wrapper.dividebuy-tooltip-modal div#dividebuy_modal {
+    max-width: 592px !important;
+}
+
+.modals-wrapper.dividebuy-tooltip-modal div#dividebuy_modal .dividebuy-tooltip {
+    max-width: 100% !important;
+}
+
+.dividebuy-modal.custom-modal.modal-popup #close-dividebuy-modal::before,
+.dividebuy-modal.custom-modal.modal-popup #close-dividebuy-modal::after {
+   display: none !important;
+   color: transparent !important;
+}
+
+.dividebuy-modal.custom-modal.modal-popup #close-dividebuy-modal {
+    font-size: 2rem !important;
+    font-family: "Gill Sans Nova";
+    font-weight: 500;
+    margin-top: 0;
+    color: #002f6d !important;
+    width: fit-content;
+    height: auto;
+}
+
+.dividebuy-modal.custom-modal.modal-popup.soft-search #close-dividebuy-modal {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    font-family: "Gill Sans Nova" !important;
+}
+
+
+@media screen and (max-width: 767px) {
+    .modals-wrapper.dividebuy-tooltip-modal div#dividebuy_modal {
+        max-width: 592px !important;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/*dividebuy*/
+
+.checkout-index-index .opc-summary-wrapper .action-close:before, .modal-popup .action-close:before, .modal-slide .action-close:before {
+    height: 27px;
+    width: 27px;
+    display: block;
+    -webkit-font-smoothing: antialiased;
+    font-size: 17px;
+    line-height: 32px;
+    color: #8f8f8f;
+    content: '';
+    margin: 0;
+    display: inline-block;
+    font-weight: normal;
+    overflow: hidden;
+    speak: none;
+    text-align: center;
+    vertical-align: top;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f00d";
+}
+
+</style>

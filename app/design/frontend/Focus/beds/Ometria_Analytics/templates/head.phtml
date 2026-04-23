@@ -1,0 +1,168 @@
+<?php
+/**
+ * Hyvä-compatible override of Ometria_Analytics::head.phtml
+ *
+ * Differences from vendor template:
+ * - No RequireJS/jQuery check: Hyvä does not load RequireJS, so the else-branch is taken directly.
+ * - Uses $hyvaCsp->registerInlineScript() for CSP compliance.
+ * - Removes dead x-magento-init for ometriaMiniCart jQuery widget.
+ *   Basket tracking is handled entirely by the private-content-loaded listener below.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Ometria\Analytics\ViewModel\JsTracker;
+use Ometria\Analytics\ViewModel\DataViewModel;
+use Ometria\Analytics\ViewModel\PageData\PageDataResolver;
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var JsTracker|null $viewModel */
+$viewModel = $block->getJsTrackerViewModel();
+
+/** @var DataViewModel $dataViewModel */
+$dataViewModel = $block->getData('data_view_model');
+
+/** @var PageDataResolver|null $pageDataResolverViewModel */
+$pageDataResolverViewModel = $block->getPageDataResolverViewModel();
+$helper = $dataViewModel->getOmetriaHelper();
+?>
+<?php if (null !== $viewModel && $viewModel->isEnabled()): ?>
+<?php
+$template          = $escaper->escapeJs((string) ($helper->getCurrentPageName() ?? ''));
+$product_id        = $helper->getCurrentProductId() ?? 'null';
+$search_count      = $helper->getNumberOfSearchResults() ?? 'null';
+$search_terms      = $escaper->escapeJs((string) ($helper->getCurrentSearchString() ?? ''));
+$collection_id     = $helper->getCurrentCategoryId() ?? 'null';
+$collection_count  = $helper->getNumberOfCategoryProducts() ?? 'null';
+$collection_handle = $escaper->escapeJs($helper->getCollectionName());
+$current_page      = $helper->getCurrentPage() ?? 'null';
+$shop_currency     = $escaper->escapeJs((string) ($helper->getCurrencyCode() ?? ''));
+$customer_email    = $escaper->escapeJs((string) ($helper->getCustomerEmail() ?? ''));
+$om_order          = $escaper->escapeJs((string) ($helper->getLastOrderId() ?? 'null'));
+$site              = $escaper->escapeJs((string) ($helper->getStoreCode() ?? 'null'));
+$omNamespace       = $escaper->escapeJs((string) $pageDataResolverViewModel->getGlobalNamespace());
+$hyvaNameSpace     = $omNamespace ? $omNamespace . ':' : '';
+$productIdType     = $escaper->escapeJs((string) $pageDataResolverViewModel->getProductIdType());
+?>
+<script>
+(function () {
+    'use strict';
+
+    if (typeof window.ometria === 'undefined') {
+        window.ometria = {};
+    }
+
+    window.ometria.raw_data = {
+        template: '<?= /* @noEscape */ $template ?>',
+        product_id: '<?= /* @noEscape */ $product_id ?>',
+        search_count: <?= /* @noEscape */ $search_count ?>,
+        search_terms: '<?= /* @noEscape */ $search_terms ?>',
+        cart: [],
+        collection_id: <?= /* @noEscape */ $collection_id ?>,
+        collection_count: <?= /* @noEscape */ $collection_count ?>,
+        collection_handle: '<?= /* @noEscape */ $collection_handle ?>',
+        current_page: <?= /* @noEscape */ $current_page ?>,
+        shop_currency: '<?= /* @noEscape */ $shop_currency ?>',
+        customer_email: '<?= /* @noEscape */ $customer_email ?>',
+        namespace: '<?= /* @noEscape */ $hyvaNameSpace ?>',
+        order: '<?= /* @noEscape */ $om_order ?>',
+        site: '<?= /* @noEscape */ $site ?>',
+        productIdType: '<?= /* @noEscape */ $productIdType ?>',
+    };
+
+    var callbackAttempts = 10;
+
+    function initOmetriaBasket(event) {
+        if (typeof window.ometria.Basket !== 'function') {
+            if (callbackAttempts > 0) {
+                callbackAttempts--;
+                setTimeout(initOmetriaBasket, 500, event);
+                console.log('Ometria Basket class not found, retrying... Attempts left: ' + callbackAttempts);
+                return;
+            } else {
+                console.warn('Ometria Basket class not found. Please ensure the Ometria JS library is loaded.');
+                return;
+            }
+        }
+
+        var sectionData = event.detail.data;
+        if (!sectionData) { return; }
+        var cart = sectionData.cart;
+        if (!cart) { return; }
+
+        window.ometria.raw_data.cart_count  = cart.summary_count;
+        window.ometria.raw_data.cart_total  = cart.subtotalAmount;
+        window.ometria.raw_data.basket_id   = cart.data_id;
+        window.ometria.raw_data.cart = [];
+
+        var bundleSkuReg = /-.*$/;
+        var basket = new window.ometria.Basket();
+
+        if (Array.isArray(cart.items) && cart.items.length > 0) {
+            for (var i = 0; i < cart.items.length; i++) {
+                var cartItem   = cart.items[i];
+                var productSku = cartItem.product_sku;
+                var pid = '';
+                var vid = '';
+
+                if (cartItem.product_type === 'bundle' && bundleSkuReg.test(cartItem.product_sku)) {
+                    productSku = productSku.replace(bundleSkuReg, '');
+                }
+
+                if (window.ometria.raw_data.productIdType === 'sku') {
+                    pid = cartItem.parent_sku ? cartItem.parent_sku : productSku;
+                    vid = productSku;
+                } else {
+                    pid = cartItem.product_id;
+                    vid = cartItem.variant_id ? cartItem.variant_id : cartItem.product_id;
+                }
+
+                window.ometria.raw_data.cart.push([
+                    pid,
+                    vid,
+                    cartItem.qty,
+                    parseFloat(cartItem.product_price_value),
+                ]);
+
+                if (window.ometria.raw_data.namespace !== '') {
+                    pid = window.ometria.raw_data.namespace + pid;
+                }
+
+                if (vid) {
+                    if (window.ometria.raw_data.namespace !== '') {
+                        vid = window.ometria.raw_data.namespace + vid;
+                    }
+                    basket.addLineItem(pid, cartItem.qty, parseFloat(cartItem.product_price_value), vid);
+                } else {
+                    basket.addLineItem(pid, cartItem.qty, parseFloat(cartItem.product_price_value));
+                }
+
+            }
+        }
+
+        if (window.ometria.raw_data.cart.length) {
+            basket.setId(window.ometria.raw_data.basket_id);
+            basket.setTotal(parseFloat(window.ometria.raw_data.cart_total), window.ometria.raw_data.shop_currency);
+            fetch('/omcart/cartlink/url?basket_id=' + encodeURIComponent(window.ometria.raw_data.basket_id))
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    if (data && data.cart_url) {
+                        window.ometria.raw_data.cartUrl = data.cart_url;
+                        basket.setUrl(data.cart_url);
+                        window.ometria.setBasket(basket);
+                    }
+                });
+        }
+    }
+
+    window.addEventListener('private-content-loaded', initOmetriaBasket);
+}());
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

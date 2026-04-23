@@ -1,0 +1,71 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible PDP linked-product impression tracking (related / upsell).
+ *
+ * On Hyvä, the native catalog.product.related and product.info.upsell blocks do not
+ * exist (they are added to content.aside which Hyvä removes). Hyvä instead uses its
+ * own ProductList ViewModel with getLinkedItems($type, $product) to load related and
+ * upsell products via the same slider template.
+ *
+ * This template replicates what impression.phtml does but sources the product
+ * collection from the Hyvä ProductList ViewModel instead of from a ListJson block.
+ *
+ * Block class: Magento\GoogleTagManager\Block\ListJson  (for getCurrentProduct())
+ * Required argument:
+ *   - link_type  (string): 'related' or 'upsell'
+ *   - list_name  (string): human-readable list label, e.g. 'Related Products'
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\ProductList;
+use Magento\GoogleTagManager\Block\ListJson;
+
+/** @var ListJson $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$currentProduct = $block->getCurrentProduct();
+if (!$currentProduct || !$currentProduct->getId()) {
+    return;
+}
+
+$linkType = $block->getData('link_type') ?: 'related';
+$listName = $block->getData('list_name') ?: ucfirst($linkType) . ' Products';
+
+/** @var ProductList $productListViewModel */
+$productListViewModel = $viewModels->require(ProductList::class);
+$linkedItems = $productListViewModel->getLinkedItems($linkType, $currentProduct);
+
+if (empty($linkedItems)) {
+    return;
+}
+
+$impressions = [];
+$position = 1;
+foreach ($linkedItems as $product) {
+    $impressions[] = [
+        'id'       => $product->getSku(),
+        'name'     => $product->getName(),
+        'category' => '',
+        'list'     => $listName,
+        'position' => $position,
+    ];
+    $position++;
+}
+
+$impressionsJson = json_encode($impressions, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+?>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'productImpression',
+    ecommerce: {
+        impressions: <?= /* @noEscape */ $impressionsJson ?>
+    }
+});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

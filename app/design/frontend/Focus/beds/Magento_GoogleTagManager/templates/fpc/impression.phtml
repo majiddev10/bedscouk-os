@@ -1,0 +1,48 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible FPC product impression tracking.
+ *
+ * The native fpc/impression.phtml appends to an updatedImpressions JS array
+ * that is consumed by google-analytics-universal.js (RequireJS) — that chain
+ * never runs in Hyvä.
+ *
+ * In Hyvä, full-page-cache block AJAX rendering works differently from Luma,
+ * so this FPC-specific impression mechanism is generally not triggered.
+ * We push directly to window.dataLayer if a valid item is present, otherwise
+ * output nothing to avoid JS errors.
+ *
+ * Block class: Magento\GoogleTagManager\Block\ListJson
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\GoogleTagManager\Block\ListJson;
+
+/** @var ListJson $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$fpcBlock = $block->getFpcBlock();
+$item     = $fpcBlock ? $fpcBlock->getItem() : null;
+?>
+<?php if (is_object($item)): ?>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'productImpression',
+    ecommerce: {
+        impressions: [{
+            id:       <?= /* @noEscape */ json_encode($item->getSku()) ?>,
+            name:     <?= /* @noEscape */ json_encode($item->getName()) ?>,
+            category: <?= /* @noEscape */ json_encode($block->getCurrentCategoryName()) ?>,
+            list:     <?= /* @noEscape */ json_encode($block->getCurrentListName()) ?>,
+            position: 1
+        }]
+    }
+});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

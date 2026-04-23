@@ -1,0 +1,186 @@
+<?php
+declare(strict_types=1);
+
+use CoxAndCox\Tracking\Block\Success;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\LucideIcons;
+
+/** @var Success $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$lucideIcons = $viewModels->require(LucideIcons::class);
+
+$order           = $block->getOrder();
+$grandTotal      = $order->getGrandTotal();
+$productSubTotal = $order->getSubtotal();
+$products        = $order->getAllVisibleItems();
+
+$shippingAddress = $order->getShippingAddress();
+$shippingPostcode = $shippingAddress->getPostcode();
+$shippingStreet   = implode(', ', $shippingAddress->getStreet());
+$shippingCity     = $shippingAddress->getCity();
+
+$billingAddress = $order->getBillingAddress();
+$billingPostcode = $billingAddress->getPostcode();
+$billingStreet   = implode(', ', $billingAddress->getStreet());
+$billingCity     = $billingAddress->getCity();
+
+$payment     = $order->getPayment();
+$methodTitle = $payment->getMethodInstance()->getTitle();
+?>
+
+<div class="custom-success-page max-w-[1400px] mx-auto px-5 text-secondary-darker">
+
+    <h1 class="text-secondary-darker text-center uppercase font-bold text-4xl my-6">
+        <?= $lucideIcons->circleCheckHtml('block mx-auto mb-3 text-black', 56, 56) ?>
+        <?= $escaper->escapeHtml(__('Thank you for your Purchase')) ?>
+    </h1>
+
+    <p class="text-center">
+        <?= $escaper->escapeHtml(__('Your order number is: ')) ?>
+        <strong><?= $escaper->escapeHtml($order->getIncrementId()) ?></strong>
+    </p>
+    <p class="text-center">
+        <?= $escaper->escapeHtml(__("We'll email you an order confirmation with details and tracking info")) ?>
+    </p>
+    <p class="text-center">
+        <?= $escaper->escapeHtml(__('Payment method: ')) ?>
+        <strong><?= $escaper->escapeHtml($methodTitle) ?></strong>
+    </p>
+
+    <div class="flex justify-center py-3">
+        <?php $premierDeliveriesUrl = $order->getData('premier_deliveries_url_code'); ?>
+        <?php if ($premierDeliveriesUrl): ?>
+            <a href="<?= $escaper->escapeUrl($premierDeliveriesUrl) ?>"
+               target="_blank"
+               class="btn btn-primary uppercase">
+                <?= $escaper->escapeHtml(__('Select Delivery Options')) ?>
+            </a>
+        <?php else: ?>
+            <button class="btn btn-primary opacity-70 cursor-not-allowed uppercase"
+                    disabled
+                    aria-disabled="true">
+                <?= $escaper->escapeHtml(__('Select Delivery Options')) ?>
+            </button>
+        <?php endif; ?>
+    </div>
+
+    <div class="customer-info my-6">
+        <h3 class="text-center text-secondary-darker uppercase font-bold my-4"><?= $escaper->escapeHtml(__('Customer Information')) ?></h3>
+        <table class="w-auto mx-auto border-collapse">
+            <tr>
+                <th class="text-secondary-darker px-6 py-3 text-right font-bold border-0"><?= $escaper->escapeHtml(__('Billing Address')) ?></th>
+                <th class="text-secondary-darker px-6 py-3 text-left font-bold border-0"><?= $escaper->escapeHtml(__('Shipping Address')) ?></th>
+            </tr>
+            <tr>
+                <td class="px-6 py-2 text-right border-0">
+                    <?= $escaper->escapeHtml($billingPostcode) ?><br />
+                    <?= $escaper->escapeHtml($billingStreet) ?><br />
+                    <?= $escaper->escapeHtml($billingCity) ?>
+                </td>
+                <td class="px-6 py-2 text-left border-0">
+                    <?= $escaper->escapeHtml($shippingPostcode) ?><br />
+                    <?= $escaper->escapeHtml($shippingStreet) ?><br />
+                    <?= $escaper->escapeHtml($shippingCity) ?>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <h3 class="text-secondary-darker text-center uppercase font-bold my-4"><?= $escaper->escapeHtml(__('Order Details')) ?></h3>
+    <table class="w-full border-collapse">
+        <thead>
+            <tr>
+                <th class="text-secondary-darker px-3 py-3 text-left font-bold border border-gray-200"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                <th class="text-secondary-darker px-3 py-3 text-left font-bold border border-gray-200 w-px whitespace-nowrap"><?= $escaper->escapeHtml(__('Total')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($products as $item): ?>
+            <?php if ($item->getParentItem()) continue; ?>
+            <?php $productOptions = $item->getProductOptions(); ?>
+            <tr>
+                <td class="px-3 py-3 border border-gray-200">
+                    <?= $escaper->escapeHtml($item->getName()) ?>
+                    <strong>X</strong>
+                    <strong><?= (int)$item->getQtyOrdered() ?></strong>
+
+                    <?php if ($item->getProductType() === 'configurable' && isset($productOptions['attributes_info'])): ?>
+                        <ul class="list-disc list-inside mt-1 text-sm text-secondary-darker">
+                            <?php foreach ($productOptions['attributes_info'] as $attribute): ?>
+                                <li>
+                                    <strong><?= $escaper->escapeHtml($attribute['label']) ?>:</strong>
+                                    <?= $escaper->escapeHtml($attribute['value']) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+
+                    <?php
+                    $infoBuyRequest = $productOptions['info_buyRequest'] ?? [];
+                    $additionalOpts = $infoBuyRequest['additional_options'] ?? [];
+                    foreach ($additionalOpts as $option):
+                        if (isset($option['mattress_addon_productId'])):
+                            $addonProduct = $block->getProduct($option['mattress_addon_productId']);
+                    ?>
+                        <ul class="list-disc list-inside mt-1 text-sm text-secondary-darker">
+                            <li>
+                                <strong><?= $escaper->escapeHtml(__('Addon Mattress')) ?>:</strong>
+                                <?= $escaper->escapeHtml($addonProduct->getName()) ?>
+                            </li>
+                        </ul>
+                    <?php
+                        endif;
+                    endforeach;
+                    ?>
+
+                    <?php if (isset($productOptions['options']) && is_array($productOptions['options'])): ?>
+                        <ul class="list-disc list-inside mt-1 text-sm text-secondary-darker">
+                            <?php foreach ($productOptions['options'] as $option): ?>
+                                <li>
+                                    <strong><?= $escaper->escapeHtml($option['label'] ?? '') ?>:</strong>
+                                    <?= $escaper->escapeHtml($option['value'] ?? '') ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </td>
+                <td class="px-3 py-3 border border-gray-200 w-px whitespace-nowrap">
+                    <?= number_format((float)$item->getRowTotal(), 2, '.', '') ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th class="px-3 py-3 text-left font-bold border border-gray-200"><?= $escaper->escapeHtml(__('Subtotal:')) ?></th>
+                <td class="px-3 py-3 border border-gray-200 w-px whitespace-nowrap"><?= number_format((float)$productSubTotal, 2, '.', '') ?></td>
+            </tr>
+            <tr>
+                <th class="px-3 py-3 text-left font-bold border border-gray-200"><?= $escaper->escapeHtml(__('Shipping:')) ?></th>
+                <td class="px-3 py-3 border border-gray-200 w-px whitespace-nowrap"><?= $escaper->escapeHtml($order->getShippingDescription()) ?></td>
+            </tr>
+            <tr>
+                <th class="px-3 py-3 text-left font-bold border border-gray-200"><?= $escaper->escapeHtml(__('Payment Method:')) ?></th>
+                <td class="px-3 py-3 border border-gray-200 w-px whitespace-nowrap"><?= $escaper->escapeHtml($methodTitle) ?></td>
+            </tr>
+            <tr>
+                <th class="px-3 py-3 text-left font-bold border border-gray-200"><?= $escaper->escapeHtml(__('Total:')) ?></th>
+                <td class="px-3 py-3 border border-gray-200 w-px whitespace-nowrap"><?= number_format((float)$grandTotal, 2, '.', '') ?></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    gtag('event', 'purchase', {
+        'allow_custom_scripts': true,
+        'value': '<?= $escaper->escapeJs(number_format((float)($grandTotal ?? 0), 2)) ?>',
+        'transaction_id': '<?= $escaper->escapeJs($order->getIncrementId()) ?>',
+        'customer_email': '<?= $escaper->escapeJs($order->getCustomerEmail()) ?>',
+    });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

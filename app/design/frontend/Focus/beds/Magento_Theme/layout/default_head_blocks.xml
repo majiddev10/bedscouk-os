@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <link rel="preload" as="font"
+              src="fonts/GillSansNova/GillSansNova-Book.woff"
+              type="font/woff2" crossorigin="anonymous"/>
+
+        <link rel="preload" as="font"
+              src="fonts/GillSansNova/GillSansNova-Bold.woff"
+              type="font/woff2" crossorigin="anonymous"/>
+
+        <link rel="preload" as="font"
+              src="fonts/GillSansNova/GillSansNova-Light.woff"
+              type="font/woff2" crossorigin="anonymous"/>
+
+        <link rel="preload" as="font"
+              src="fonts/GillSansNova/GillSansNova-Medium.woff"
+              type="font/woff2" crossorigin="anonymous"/>
+    </head>
+</page>

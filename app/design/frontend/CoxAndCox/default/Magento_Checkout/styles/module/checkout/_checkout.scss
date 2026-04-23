@@ -1,0 +1,225 @@
+//
+//  Variables
+//  _____________________________________________
+
+$checkout-wrapper__margin             : $indent__base;
+$checkout-wrapper__columns            : 8;
+
+$checkout-step-title__border          : $border-width__base solid $color-gray80;
+$checkout-step-title__font-size       : 26px;
+$checkout-step-title__font-weight     : $font-weight__light;
+$checkout-step-title__padding         : $indent__s;
+
+$checkout-step-title-mobile__font-size: 18px;
+
+//
+//  Common
+//  _____________________________________________
+
+.checkout-index-index,
+.checkout-onepage-success {
+    .page-title-wrapper {
+        @extend .abs-visually-hidden;
+    }
+}
+
+.checkout-container {
+    @extend .abs-add-clearfix;
+    margin: 0;
+}
+
+.opc-wrapper {
+    margin: 0;
+
+    .opc {
+        @extend .abs-reset-list;
+    }
+
+    .step-title {
+        @extend .abs-checkout-title;
+        font-weight: 500;
+    }
+
+    .step-content {
+        margin: 0;
+    }
+}
+
+.checkout-index-index {
+    .nav-sections,
+    .nav-toggle {
+        display: none;
+    }
+
+    .logo {
+        margin-left: 0;
+    }
+
+    .modal-title {
+        font-weight: 500!important;
+    }
+}
+
+.checkout-success {
+    text-align: center;
+
+    .actions-toolbar {
+        padding: $indent__base 0 0;
+    }
+}
+
+.form-login .field .control._with-tooltip {
+    input {
+        width: calc(100% - (21px + 10px + 5px))!important;
+    }
+    .field-tooltip {
+        top: 3px;
+    }
+}
+.validator.validator-email .feedback {
+    width: 30px!important;
+    height: 30px!important;
+    background-size: 20px 20px!important;
+    top: 10px!important;
+    right: -5px!important;
+    transform: none!important;
+}
+
+.checkout-payment-method .payment-method-title > .label {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+}
+
+.field._required[name*="telephone"]>.label span:after {
+    display: none;
+}
+
+//
+//  Mobile
+//  _____________________________________________
+
+@include max-screen($screen__s) {
+    .opc-wrapper {
+        .step-title {
+            font-size: $checkout-step-title-mobile__font-size;
+            border-bottom: 0;
+            padding-bottom: 0;
+            margin-bottom: $indent__base;
+        }
+    }
+}
+
+.checkout-index-index {
+    .authentication-wrapper {
+        .action-auth-toggle {
+            &:after {
+                @extend .icon.icon-profile-light;
+            }
+        }
+    }
+}
+
+#registration {
+    .action {
+        margin-top: $indent__base;
+        width: 100%;
+    }
+}
+
+.checkout-index-index > iframe {
+    visibility: hidden;
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .checkout-index-index {
+        .authentication-wrapper {
+            margin-top: -115px;
+
+            .action-auth-toggle {
+                background: $color-drak-blue;
+                color: $color-white;
+                padding: 12px 12px 10px 40px;
+                border-radius: 3px;
+                position: relative;
+
+                &:hover {
+                    text-decoration: none;
+                    background: #444444;
+                }
+
+                &:after {
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    content: '';
+                    position: absolute;
+                    top: 14px;
+                    left: 13px;
+                    height: 16px;
+                    width: 16px;
+                }
+            }
+        }
+        .page-header {
+            height: 150px;
+            margin-bottom: 0;
+        }
+
+        .header.content {
+            padding-top: 20px;
+        }
+
+        .logo {
+            float: left;
+            max-width: 35%;
+
+            img {
+                max-height: inherit;
+                max-width: 100%;
+            }
+        }
+    }
+
+    .opc-wrapper {
+        @extend .abs-add-box-sizing-desktop-m;
+        @include lib-layout-column(2, 1, $checkout-wrapper__columns);
+        padding-right: $indent__l;
+        padding-top: 22px;
+        .validator.validator-email {
+            width: calc(100% - 40px)!important;
+        }
+    }
+
+    .checkout-success,
+    #registration {
+        padding: $indent__base;
+        text-align: left;
+
+        .actions-toolbar {
+            padding-top: 100px;
+        }
+    }
+
+    #registration {
+        padding-top: 0;
+
+        .action {
+            width: auto;
+        }
+    }
+}
+
+.block.discount {
+    .input-text {
+        border: 1px solid $color-gray-darken2;
+        color: $color-drak-gray;
+    }
+}
+
+.modal-popup .modal-footer .action-primary {
+    margin-top: 10px;
+}

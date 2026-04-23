@@ -1,0 +1,33 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Magento\Customer\Block\Form\Login\Info;
+use Magento\Framework\Escaper;
+
+/** @var Info $block */
+/** @var Escaper $escaper */
+?>
+<?php if ($block->getRegistration()->isAllowed()): ?>
+    <div>
+        <h2 id="block-new-customer-heading" class="text-lg sm:text-xl md:text-2xl text-secondary-darker font-medium title-font uppercase tracking-wide">
+            <?= $escaper->escapeHtml(__("Don't have any beds account?")) ?>
+        </h2>
+        <div aria-labelledby="block-new-customer-heading">
+            <p class="mb-8 mt-5 text-secondary md:text-lg">
+                <?= $escaper->escapeHtml(__('Creating an account has many benefits: check out faster, keep more than one address, track orders and more.')) ?>
+            </p>
+            <div class="actions-toolbar flex-row justify-start pt-6 pb-2">
+                <a href="<?= $escaper->escapeUrl($block->getCreateAccountUrl()) ?>"
+                   class="btn btn-secondary rounded w-full md:w-auto uppercase px-6 md:px-13 py-3 font-medium tracking-wide">
+                    <span><?= $escaper->escapeHtml(__('Create an Account')) ?></span>
+                </a>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

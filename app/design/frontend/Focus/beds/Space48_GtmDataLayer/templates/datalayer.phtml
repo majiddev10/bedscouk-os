@@ -1,0 +1,48 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Hyva\Theme\Model\ViewModelRegistry $viewModels */
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+?>
+<!-- GTM Data Layer -->
+<script>
+    var dataLayer = dataLayer || [];
+    <?= $block->getChildHtml() ?>
+
+    (function () {
+        function getCookie(name) {
+            var cookie = " " + document.cookie;
+            var search = " " + name + "=";
+            var setStr = null;
+            var offset = 0;
+            var end = 0;
+            if (cookie.length > 0) {
+                offset = cookie.indexOf(search);
+                if (offset !== -1) {
+                    offset += search.length;
+                    end = cookie.indexOf(";", offset);
+                    if (end === -1) end = cookie.length;
+                    setStr = decodeURI(cookie.substring(offset, end));
+                }
+            }
+            return setStr;
+        }
+
+        function parseJson(json) {
+            json = decodeURIComponent(json.replace(/\+/g, ' '));
+            return JSON.parse(json);
+        }
+
+        function delCookie(name) {
+            document.cookie = name + "=; path=/; expires=" + new Date(0).toUTCString();
+        }
+
+        var customerSession = getCookie("customerSession");
+        if (customerSession !== null && typeof dataLayer !== 'undefined') {
+            dataLayer.push(parseJson(customerSession));
+            delCookie("customerSession");
+        }
+    })();
+</script>
+<!-- End GTM Data Layer -->
+<?php $hyvaCsp->registerInlineScript() ?>

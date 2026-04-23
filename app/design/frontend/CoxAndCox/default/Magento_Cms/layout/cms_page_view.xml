@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="breadcrumbs" remove="true" />
+        <referenceContainer name="page.wrapper">
+            <!-- Block acts as 'wrapper' for container -->
+            <block class="Magento\Framework\View\Element\Template"
+                name="cms.top.block"
+                template="Magento_Theme::cms/top.phtml"
+                before="main.content">
+                <!-- Add container to top of page for CMS blocks -->
+                <!-- Used container instead of block because referenceBlock cannot be used in CMS layout updates -->
+                <container name="cms.top.container" />
+            </block>
+        </referenceContainer>
+    </body>
+</page>
+

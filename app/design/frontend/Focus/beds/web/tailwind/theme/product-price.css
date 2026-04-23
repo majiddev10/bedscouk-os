@@ -1,0 +1,95 @@
+.price-box {
+    & .price {
+        font-size: var(--price-font-size, var(--text-base));
+        font-weight: var(--price-font-weight, bolder);
+    }
+
+    & .old-price,
+    & .normal-price,
+    & .special-price {
+        display: block;
+
+        & .price-label {
+            @apply sr-only;
+        }
+    }
+
+    & .final-price, & .special-price {
+        & .price-label {
+            @apply text-primary font-semibold;
+        }
+
+        & .price {
+            @apply text-primary;
+        }
+    }
+
+    & .normal-price {
+        & .price-label {
+            @apply text-primary font-semibold;
+        }
+
+        & .price {
+            @apply text-primary font-semibold;
+        }
+    }
+
+    & .old-price {
+        --price-font-size: 0.875em;
+        --price-font-weight: 600;
+
+        & .price-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0; right: 0;
+                top: 57%;
+                transform: translateY(-50%);
+                height: 1px;
+                opacity: 0.7;
+                @apply bg-secondary-darker;
+            }
+
+            & span {
+                position: relative;
+                padding: 0 4px 0 0;
+            }
+        }
+
+        & .price-label {
+            opacity: 0.7;
+            @apply text-secondary-darker;
+        }
+
+        .price {
+            opacity: 0.7;
+            @apply text-secondary-darker;
+        }
+    }
+
+    & .price-excluding-tax {
+        display: block;
+
+        &::after {
+            content: " " attr(data-label);
+            font-size: var(--price-font-size-label, 0.875rem);
+            font-weight: var(--price-font-weight, normal);
+        }
+    }
+
+    & .price-tax-label {
+        font-size: var(--price-font-size-label, 0.875rem);
+    }
+}
+
+.price-including-tax + .price-excluding-tax {
+    --price-font-size: 1rem;
+}
+
+.cms-home .price-box.price-final_price {
+    margin-top: 0 !important;
+}

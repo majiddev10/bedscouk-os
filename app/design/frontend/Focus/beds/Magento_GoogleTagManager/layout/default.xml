@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+    Hyvä theme layout adjustments for Magento_GoogleTagManager.
+
+    Hyvä base theme (Hyva/default) adds google_analyticsuniversal WITHOUT a block class
+    (defaults to Magento\Framework\View\Element\Template). Its ga.phtml delegates to
+    a child block google_tagmanager_analytics whose template explicitly says
+    "Google Tag Manager is not supported".
+
+    Our Focus/beds theme overrides ga.phtml with a file that calls GTM-specific block
+    methods (isCookieRestrictionModeEnabled, getStoreCurrencyCode, getOrdersDataArray
+    etc.) which only exist on Magento\GoogleTagManager\Block\Ga.
+
+    Fix: remove the Hyvä stub block entirely, add our own with a unique name and the
+    correct block class.
+
+    google_gtag_analyticsgtm is also removed — google/gtag/analytics4/active is not
+    set on this store (TYPE_TAG_MANAGER is used), so it would be a no-op anyway and
+    we don't want Hyvä's stub rendering.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Remove Hyvä's stub blocks that use the wrong class or are unused -->
+        <referenceBlock name="google_analyticsuniversal" remove="true"/>
+        <referenceBlock name="google_gtag_analyticsgtm" remove="true"/>
+
+        <!--
+            Add GTM initialisation block with the correct class.
+            Uses a unique name (focus_beds_gtm_analytics) so Magento does not
+            treat it as a duplicate of the removed block above.
+        -->
+        <referenceContainer name="before.body.end">
+            <block class="Magento\GoogleTagManager\Block\Ga"
+                   name="focus_beds_gtm_analytics"
+                   template="Magento_GoogleTagManager::ga.phtml"/>
+        </referenceContainer>
+
+        <!--
+            Cart cookie tracking block (addToCart / removeFromCart events).
+            Hyvä does not add this at all — add it ourselves.
+        -->
+        <referenceContainer name="after.body.start">
+            <block class="Magento\GoogleTagManager\Block\Ga"
+                   name="focus_beds_gtm_js"
+                   template="Magento_GoogleTagManager::js.phtml"
+                   ifconfig="google/analytics/active"/>
+        </referenceContainer>
+    </body>
+</page>

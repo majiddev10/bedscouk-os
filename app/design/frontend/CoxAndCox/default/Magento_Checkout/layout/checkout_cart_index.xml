@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="minicart" destination="header.panel.wrapper"/>
+        <move element="checkout.cart.form" destination="checkout.cart.container" before="cart.summary"/>
+        <move element="checkout.cart.methods.onepage.bottom" destination="checkout.cart.methods"
+              after="checkout.cart.shortcut.buttons"/>
+        <referenceBlock name="header.usp" remove="true"/>
+        <move element="checkout.cart.giftcardaccount"
+              destination="cart.summary"
+              after="checkout.cart.coupon"/>
+    </body>
+</page>

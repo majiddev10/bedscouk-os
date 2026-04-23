@@ -1,0 +1,85 @@
+{
+  "notice": [
+    "This is a complementary config file for Tailwind v4 and is not a replacement for the Tailwind v3 config file.",
+    "For usage, see the docs: https://docs.hyva.io/hyva-themes/working-with-tailwindcss/using-hyva-modules/"
+  ],
+  "tailwind": {
+    "include": [
+      {
+        "comment": "Path For Vendor theme template",
+        "src": "vendor/hyva-themes/magento2-default-theme"
+      }
+    ],
+    "exclude": []
+  },
+  "tokens": {
+    "values": {
+      "color": {
+        "primary": {
+          "50": "oklch(0.9754 0.0059 59.65)",
+          "100": "oklch(0.95 0.010 48.33)",
+          "200": "oklch(0.92 0.020 48.33)",
+          "300": "oklch(0.87 0.030 48.33)",
+          "400": "oklch(0.78 0.055 40.00)",
+          "500": "oklch(0.54 0.1861 12.98)",
+          "600": "oklch(0.58 0.170 13.20)",
+          "700": "oklch(0.55 0.183 13.10)",
+          "800": "oklch(0.48 0.180 13.50)",
+          "900": "oklch(0.40 0.160 14.00)",
+          "950": "oklch(0.30 0.130 14.50)",
+          "lighter": "oklch(0.9375 0.0161 58.63)",
+          "light": "oklch(0.9184 0.0338 48.33)",
+          "DEFAULT": "oklch(0.5225 0.1834 13.72)",
+          "darker": "oklch(0.40 0.160 14.00)"
+        },
+        "secondary": {
+          "50":       "oklch(0.97 0.005 256.81)",
+          "100":      "oklch(0.93 0.010 250.00)",
+          "200":      "oklch(0.86 0.016 245.00)",
+          "300":      "oklch(0.76 0.020 242.00)",
+          "400":      "oklch(0.64 0.022 240.00)",
+          "500":      "oklch(0.54 0.024 238.50)",
+          "600":      "oklch(0.4919 0.0215 238.15)",
+          "700":      "oklch(0.4169 0.0268 256.81)",
+          "800":      "oklch(0.3867 0 0)",
+          "900":      "oklch(0.30 0 0)",
+          "950":      "oklch(0.22 0 0)",
+          "lighter":  "oklch(0.4919 0.0215 238.15)",
+          "DEFAULT":  "oklch(0.4169 0.0268 256.81)",
+          "darker":   "oklch(0.3867 0 0)"
+        },
+        "bg": "oklch(0.9754 0.0059 59.65)",
+        "on": {
+          "primary": "#fff",
+          "secondary": "#fff"
+        }
+      },
+      "text": {
+        "tiny": "0.625rem"
+      },
+      "spacing": {
+        "25": "6.25rem"
+      },
+      "font": {
+        "gillsansnova": "\"Gill Sans Nova\", Arial"
+      },
+      "breakpoint": {
+        "xs": "376px",
+        "xxl": "87.5rem",
+        "3xl": "1920px"
+      },
+      "radius": {
+        "lg-plus": "0.625rem",
+        "2xl-plus": "1.25rem"
+      },
+      "form": {
+        "radius": "var(--radius-sm)",
+        "stroke": "var(--color-secondary)",
+        "active-color": "var(--color-secondary-darker)"
+      },
+      "z": {
+        "60": "60"
+      }
+    }
+  }
+}

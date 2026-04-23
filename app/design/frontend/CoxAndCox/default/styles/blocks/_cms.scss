@@ -1,0 +1,197 @@
+@import "../vendor/jeet/index";
+
+$block-margin-bottom: 30px;
+
+.pagecontent {
+    h2 {
+        margin-top: 35px;
+    }
+}
+
+.cms-grid {
+    clear: both;
+
+    @for $i from 1 through 12 {
+        .col-#{$i} {
+            margin-bottom: $block-margin-bottom;
+        }
+    }
+
+    // Added 10-column grid to account for 5 column layout
+    // requested on returns page.
+    @for $i from 1 through 10 {
+        .col-#{$i}-of-10 {
+            margin-bottom: $block-margin-bottom;
+        }
+    }
+
+    .col-half {
+        margin-bottom: $block-margin-bottom;
+    }
+
+    img {
+        width: 100%;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+.cms-block {
+    clear: both;
+    position: relative;
+
+    .positioned {
+        position: absolute;
+        left: 0;
+        width: 100%;
+    }
+
+    .breadcrumbs,
+    .title,
+    .subtitle,
+    p {
+        color: $color-white;
+        text-align: center;
+
+        &.dark {
+            color: #575756;
+        }
+    }
+
+    .breadcrumbs {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            a,
+            &:after {
+                color: $color-white;
+            }
+
+            &:after {
+                @extend .icon.icon-arrow-right-white;
+                content: ' ';
+                display: inline-block;
+                background-repeat: no-repeat;
+                height: 8px;
+                width: 5px;
+                margin: 0 5px 1px;
+            }
+        }
+
+        &.dark {
+            li {
+                a {
+                    color: #575756;
+                }
+
+                &:after {
+                    @extend .icon.icon-arrow-right;
+                }
+            }
+        }
+    }
+
+    .title {
+        font-size: 26px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        width: 80%;
+        padding: 0 10%;
+        margin-bottom: 8px;
+    }
+
+    p,
+    p.positioned {
+        font-size: 24px;
+        font-style: italic;
+        letter-spacing: 1px;
+        width: 80%;
+        padding: 0 10%;
+    }
+
+    .cms-top-inner & {
+        margin: 0 0 $block-margin-bottom;
+
+        p {
+            width: 60%;
+            padding: 0 20%;
+            letter-spacing: 0;
+            line-height: 1.6;
+        }
+    }
+}
+
+@include min-screen($screen__m) {
+    .cms-grid {
+        @for $i from 1 through 12 {
+            .col-#{$i} {
+                @include column($i / 12);
+                margin-bottom: $block-margin-bottom;
+            }
+        }
+
+        // Added 10-column grid to account for 5 column layout
+        // requested on returns page.
+        @for $i from 1 through 10 {
+            .col-#{$i}-of-10 {
+                @include column($i / 10);
+                margin-bottom: $block-margin-bottom;
+            }
+        }
+
+        .col-half {
+            @include column(1 / 2, $gutter: 4.5);
+            margin-bottom: $block-margin-bottom;
+
+            &:nth-child(2n) {
+                margin-right: 0;
+            }
+        }
+    }
+
+    .cms-block {
+        .title {
+            &--large {
+                font-size: 47px;
+            }
+        }
+
+        .positioned {
+            &.offset-left-desktop,
+            &.offset-right-desktop {
+                width: 50%;
+            }
+
+            &.offset-right-desktop {
+                left: 48%;
+            }
+        }
+    }
+}
+
+@include max-screen($screen__l - 1px) {
+    .hide-mobile {
+        // Utility class for hiding content on mobile
+        display: none;
+    }
+
+    .cms-block {
+        .positioned {
+            @for $i from 0 through 20 {
+                $m: $i * 5;
+                &.mobile-top-#{$m} {
+                    top: 1% * $m !important;
+                }
+            }
+        }
+    }
+}
+
+@include min-screen($screen__l) {
+    .hide-desktop {
+        // Utility class for hiding content on desktop
+        display: none;
+    }
+}

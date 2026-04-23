@@ -1,0 +1,33 @@
+.actions-toolbar {
+    > .primary,
+    > .secondary {
+        .action {
+            @extend .abs-button-responsive;
+            margin-bottom: $indent__s;
+            min-width: 150px;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        margin-bottom: $indent__s;
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+//
+//  Desktop
+//  _____________________________________________
+@include min-screen($screen__m) {
+    .actions-toolbar {
+        @include lib-actions-toolbar();
+        > .secondary,
+        > .primary {
+            margin-bottom: 0;
+            .action {
+                margin-bottom: 0;
+                width: auto;
+            }
+        }
+    }
+}

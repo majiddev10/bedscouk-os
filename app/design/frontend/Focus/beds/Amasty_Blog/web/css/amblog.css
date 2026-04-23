@@ -1,0 +1,308 @@
+/* Body background colour matching the live Luma theme (from Focus_CoxAndCoxTheme) */
+.amblog-index-index,
+.amblog-index-post,
+.amblog-index-category,
+.amblog-index-tag,
+.amblog-index-author,
+.amblog-index-search {
+    background-color: #F3E8E0 !important;
+}
+
+/* Heading styles matching the live theme (uppercase + correct sizes) */
+.amblog-index-index .column.main h1,
+.amblog-index-post .column.main h1,
+.amblog-index-category .column.main h1,
+.amblog-index-tag .column.main h1,
+.amblog-index-author .column.main h1,
+.amblog-index-search .column.main h1 {
+    font-size: 28px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.amblog-index-index .column.main h2,
+.amblog-index-post .column.main h2,
+.amblog-index-category .column.main h2,
+.amblog-index-tag .column.main h2,
+.amblog-index-author .column.main h2,
+.amblog-index-search .column.main h2 {
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.amblog-index-index .column.main h3,
+.amblog-index-post .column.main h3,
+.amblog-index-category .column.main h3,
+.amblog-index-tag .column.main h3,
+.amblog-index-author .column.main h3,
+.amblog-index-search .column.main h3 {
+    font-size: 21px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.amblog-index-index .column.main h4,
+.amblog-index-post .column.main h4,
+.amblog-index-category .column.main h4,
+.amblog-index-tag .column.main h4,
+.amblog-index-author .column.main h4,
+.amblog-index-search .column.main h4 {
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+@media only screen and (min-width: 768px) {
+    .amblog-index-index .column.main h1,
+    .amblog-index-post .column.main h1,
+    .amblog-index-category .column.main h1,
+    .amblog-index-tag .column.main h1,
+    .amblog-index-author .column.main h1,
+    .amblog-index-search .column.main h1 {
+        font-size: 40px;
+    }
+
+    .amblog-index-index .column.main h2,
+    .amblog-index-post .column.main h2,
+    .amblog-index-category .column.main h2,
+    .amblog-index-tag .column.main h2,
+    .amblog-index-author .column.main h2,
+    .amblog-index-search .column.main h2 {
+        font-size: 35px;
+    }
+}
+
+.amblog-index-index .page-main,
+.amblog-index-post .page-main,
+.amblog-index-category .page-main,
+.amblog-index-tag .page-main,
+.amblog-index-author .page-main,
+.amblog-index-search .page-main {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.amblog-index-index .amblog-post-title a,
+.amblog-index-post .amblog-post-title a {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 40px;
+    letter-spacing: 1px;
+    color: #000;
+}
+
+.amblog-index-index .amblog-shot p,
+.amblog-index-post .amblog-shot p {
+    font-family: 'Gill Sans Nova';
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.amblog-index-index .amblog-footer,
+.amblog-index-post .amblog-footer {
+    position: relative;
+}
+
+.amblog-index-index .amblog-footer::before,
+.amblog-index-post .amblog-footer::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #0a08082e;
+}
+
+.amblog-index-index .amblog-footer .amblog-read,
+.amblog-index-post .amblog-footer .amblog-read {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    background: #bb2649;
+    padding: 1px 6px;
+    color: white;
+    font-weight: 600;
+    font-family: 'Gill Sans Nova';
+    font-size: 13px;
+    border-radius: 2px;
+}
+
+.amblog-index-index .amblog-post-container .amblog-content,
+.amblog-index-post .amblog-post-container .amblog-content {
+    margin: 0 0 20px;
+}
+
+.amblog-index-index .amblog-post-title a:hover,
+.amblog-index-post .amblog-post-title a:hover {
+    text-decoration: none;
+    color: #bb2649 !important;
+}
+
+.amblog-index-index .amblog-post-container,
+.amblog-index-post .amblog-post-container {
+    margin-block: 15px 50px;
+}
+
+.amblog-index-index .amblog-post-container .amblog-content p,
+.amblog-index-post .amblog-post-container .amblog-content p,
+.amblog-index-index .amblog-post-container .amblog-content a,
+.amblog-index-post .amblog-post-container .amblog-content a {
+    font-family: 'Gill Sans Nova';
+    color: #000;
+}
+
+.amblog-index-index .amblog-post-container .amblog-content p,
+.amblog-index-post .amblog-post-container .amblog-content p {
+    margin: 0 0 20px;
+}
+
+.amblog-index-index .amblog-post-title,
+.amblog-index-post .amblog-post-title {
+    margin: 0 0 10px;
+}
+
+.amblog-index-index .amblog-footer .amblog-read:hover,
+.amblog-index-post .amblog-footer .amblog-read:hover {
+    background: #97213d;
+    text-decoration: none;
+}
+
+/*button design*/
+.amblog-index-index .amblog-date,
+.amblog-index-post .amblog-date {
+    position: relative;
+    color: #fff;
+    padding: 0 5px;
+    text-align: center;
+    width: 100%;
+    display: block;
+    max-width: 40px;
+    box-sizing: border-box;
+    line-height: 2.05;
+    font-family: 'Gill Sans Nova';
+    font-weight: 500;
+}
+
+.amblog-index-index .amblog-content,
+.amblog-index-post .amblog-content {
+    padding-left: 60px;
+    position: relative;
+    padding-block: 35px 0;
+}
+
+.amblog-index-index .amblog-dates,
+.amblog-index-post .amblog-dates {
+    position: absolute;
+    left: 0;
+    max-width: 40px;
+}
+
+.amblog-index-index .amblog-date::before,
+.amblog-index-post .amblog-date::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    content: '';
+    z-index: -1;
+}
+
+.amblog-index-index .amblog-date::after,
+.amblog-index-post .amblog-date::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 27px;
+    background-color: #bb2649;
+    content: '';
+    z-index: -1;
+}
+
+
+.amblog-index-index .page-title-wrapper,
+.amblog-index-post .page-title-wrapper {
+    display: none;
+}
+
+
+.amblog-index-index .amblog-date::first-line,
+.amblog-index-post .amblog-date::first-line {
+    color: #bb2649 !important;
+    font-weight: 600;
+}
+
+.amblog-index-index .breadcrumbs,
+.amblog-index-post .breadcrumbs {
+    display: none;
+}
+
+/* amblog media query */
+@media screen and (max-width: 600px) {
+
+    .amblog-index-index .amblog-date,
+    .amblog-index-post .amblog-date {
+        line-height: 1.64;
+    }
+
+    .amblog-index-index .amblog-date:after,
+    .amblog-index-post .amblog-date:after {
+        height: 24px;
+    }
+
+    .amblog-index-index .amblog-content,
+    .amblog-index-post .amblog-content {
+        padding-left: 0;
+    }
+
+    .amblog-index-index .amblog-post-title,
+    .amblog-index-post .amblog-post-title {
+        margin-left: 55px;
+    }
+
+    .amblog-index-index .amblog-shot,
+    .amblog-index-post .amblog-shot {
+        margin-top: 1rem;
+    }
+
+    .amblog-index-index .amblog-post-container .amblog-content,
+    .amblog-index-post .amblog-post-container .amblog-content {
+        padding-top: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .amblog-index-index .amblog-post-title,
+    .amblog-index-post .amblog-post-title,
+    .amblog-index-index .amblog-post-title a,
+    .amblog-index-post .amblog-post-title a {
+        font-size: 1.35rem;
+        line-height: normal;
+        width: calc(100% - 60px);
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+
+    .amblog-index-index .amblog-dates,
+    .amblog-index-post .amblog-dates {
+        position: unset;
+        max-width: 50px;
+        height: fit-content;
+        margin-right: 15px;
+    }
+}
+
+
+ul.amblog-tabs-block {
+    list-style: unset;
+}

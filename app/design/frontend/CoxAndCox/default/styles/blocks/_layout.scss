@@ -1,0 +1,171 @@
+$layout-column-main__sidebar-offset: 2%;
+$layout-column__additional-sidebar-offset: $layout-column-main__sidebar-offset;
+
+//
+//  Common
+//  _____________________________________________
+
+.columns {
+    @include lib-layout-columns();
+
+    .column.main {
+        @extend .abs-add-box-sizing;
+        padding: 0 0 $indent__xl;
+        flex-basis: 100%;
+        flex-grow: 1;
+        order: 1;
+        max-width: 100%;
+    }
+
+    .sidebar-main {
+        @extend .abs-add-box-sizing;
+        flex-grow: 1;
+        flex-basis: 100%;
+        order: 1;
+    }
+
+    .sidebar-additional {
+        @extend .abs-add-box-sizing;
+        flex-grow: 1;
+        flex-basis: 100%;
+        order: 2;
+    }
+}
+
+.page.messages > div {
+    margin: 0 15px;
+}
+
+//
+//  Mobile
+//  _____________________________________________
+
+@include max-screen($screen__m) {
+    .breadcrumbs,
+    .page-header .header.panel,
+    .header.content,
+    .footer.content,
+    .page-main,
+    .page-wrapper > .widget,
+    .page-wrapper > .page-bottom,
+    .block.category.event,
+    .top-container {
+        padding-left: $layout__width-xs-indent;
+        padding-right: $layout__width-xs-indent;
+    }
+
+    .breadcrumbs {
+        margin: 30px auto 20px;
+    }
+
+    .page-main {
+        .account &,
+        .cms-privacy-policy & {
+            padding-top: 41px;
+            position: relative;
+        }
+
+        .account & {
+            padding-top: 90px;
+        }
+    }
+}
+
+/* Mobile header on medium desktop screens */
+@include max-screen($screen__desktop - 1) {
+    .page-header .header.panel,
+    .header.content {
+        padding-left: $layout__width-xs-indent;
+        padding-right: $layout__width-xs-indent;
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .breadcrumbs,
+    .header.content,
+    .footer.content,
+    .page-wrapper > .widget,
+    .page-wrapper > .page-bottom,
+    .block.category.event,
+    .top-slider .slick-slider,
+    .cms-top-wrapper .cms-top-inner,
+    .top-container,
+    .page-main {
+        box-sizing: border-box;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: $layout__max-width;
+        width: auto;
+    }
+
+    .footer.content,
+    .page-main {
+        padding-left: $layout__width-xs-indent;
+        padding-right: $layout__width-xs-indent;
+    }
+
+    .top-slider .slick-slider {
+        padding: 0;
+    }
+
+    .top-slider .slick-slider,
+    .cms-top-wrapper .cms-top-inner {
+        max-width: 1700px;
+    }
+
+    .page.messages {
+        max-width: 1400px;
+        width: 100%;
+        margin: 20px auto 0;
+    }
+
+    .page-main {
+        width: 100%;
+        flex-grow: 1;
+        flex-shrink: 0;
+        flex-basis: auto;
+        .ie9 & {
+            width: auto;
+        }
+    }
+
+    .columns {
+        display: block;
+    }
+
+    .column.main {
+        @extend .abs-add-box-sizing-desktop;
+        @include lib-layout-columns__main();
+    }
+
+    .sidebar-main {
+        @extend .abs-add-box-sizing-desktop;
+        @include lib-layout-columns__left();
+        padding-right: $layout-column-main__sidebar-offset;
+    }
+
+    .page-layout-2columns-right .sidebar-main {
+        padding-left: $layout-column-main__sidebar-offset;
+        padding-right: 0;
+    }
+
+    .sidebar-additional {
+        @extend .abs-add-box-sizing-desktop;
+        @include lib-layout-columns__right();
+        clear: right;
+        padding-left: $layout-column__additional-sidebar-offset;
+    }
+
+    .page-layout-2columns-left {
+        .sidebar-additional {
+            clear: left;
+            float: left;
+            padding-left: 0;
+            padding-right: $layout-column__additional-sidebar-offset;
+        }
+    }
+}

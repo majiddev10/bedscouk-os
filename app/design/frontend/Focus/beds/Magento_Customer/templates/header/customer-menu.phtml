@@ -1,0 +1,48 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\SvgIcons;
+use Magento\Customer\Block\Account\Customer;
+use Magento\Customer\Model\Account\Redirect;
+use Magento\Framework\Escaper;
+
+/** @var Customer $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var SvgIcons $svgIcons */
+$svgIcons = $viewModels->require(SvgIcons::class);
+?>
+
+<?php if ($block->customerLoggedIn()): ?>
+    <a
+        href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>"
+        class="lg:btn lg:bg-transparent lg:hover:bg-transparent lg:active:bg-transparent lg:border-transparent p-1"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('My Account')) ?>"
+    >
+        <?= $svgIcons->renderHtml('profile', 'mt-0.5 w-6 h-6', 20, 20) ?>
+        <span class="hidden lg:block pt-px"><?= $escaper->escapeHtml(__('My Account')) ?></span>
+    </a>
+<?php else: ?>
+    <a
+        href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"
+        onclick="hyva.setCookie && hyva.setCookie(
+            '<?= $escaper->escapeJs(Redirect::LOGIN_REDIRECT_URL) ?>',
+            window.location.href,
+            1
+        )"
+        rel="nofollow"
+        class="lg:btn lg:bg-transparent lg:hover:bg-transparent lg:active:bg-transparent lg:border-transparent lg:p-1"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Sign In')) ?>"
+    >
+        <?= $svgIcons->renderHtml('profile', 'w-6 h-6 mt-0.5', 20, 20) ?>
+        <span class="hidden lg:block pt-px"><?= $escaper->escapeHtml(__('Sign In')) ?></span>
+    </a>
+<?php endif; ?>

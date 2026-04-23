@@ -1,0 +1,120 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible Awin advertiser checkout tracking (order success page).
+ *
+ * Functionally identical to the native awin_checkout.phtml; the only change is
+ * adding HyvaCsp::registerInlineScript() after the inline <script> block so that
+ * Hyvä's CSP nonce mechanism covers it (prevents CSP violations on Hyvä pages).
+ *
+ * $secureRenderer->renderTag() is used for the <img> pixel (unchanged from original).
+ * The AWIN JS object is output via $secureRenderer->renderTag('script', ...) and then
+ * registered with HyvaCsp so both Magento-core CSP and Hyvä CSP are satisfied.
+ *
+ * Block class: Awin\AdvertiserTracking\Block\Success
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+
+/** @var \Awin\AdvertiserTracking\Block\Success $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$helper       = $this->helper(\Awin\AdvertiserTracking\Helper\Data::class);
+$advertiserId = $helper->getAdvertiserId();
+
+if ($advertiserId > 0):
+
+    $order    = $block->getOrderItemsDetails();
+
+    $couponCode = $order->getCouponCode();
+    if ($couponCode == null || $couponCode == '') {
+        $couponCode = $order->getDiscountDescription();
+    }
+
+    $orderId      = $order->getRealOrderId();
+    $grandTotal   = $order->getGrandTotal();
+    $taxTotal     = $order->getTaxAmount();
+    $shippingCost = $order->getShippingAmount();
+    $totalAmount  = $grandTotal - $shippingCost - $taxTotal;
+    $channel      = $block->getChannelParameterValue();
+
+    $voucher = '';
+    if ($couponCode) {
+        $voucher = urlencode($couponCode);
+    }
+
+    $customerFirstOrder  = $block->isFirstOrder();
+    $customerAcquisition = $customerFirstOrder ? 'NEW' : 'RETURNING';
+
+    $currency = $order->getGlobalCurrencyCode();
+    $p1       = 'magento2Module_1.3.3';
+
+    $bds   = [];
+    $items = $order->getAllItems();
+
+    foreach ($items as $item) {
+        if ($item->getProductType() !== 'configurable') {
+            $itemSku         = $item->getSku();
+            $itemProductId   = urlencode($item->getProductId());
+            $itemProductName = urlencode($item->getName() . ' ' . $item->getProductType());
+            $category        = $block->getProductCategories($item->getProductId());
+            $itemCategory    = $category ? urlencode($category) : '';
+            $itemQuantity    = $item->getQtyOrdered();
+            $itemPrice       = $item->getProduct()->getFinalPrice($itemQuantity, $item->getProduct()->getPrice());
+
+            $bds[] = "AW:P|{$advertiserId}|{$orderId}|{$itemProductId}|{$itemProductName}|{$itemPrice}|{$itemQuantity}|{$itemSku}|DEFAULT|{$itemCategory}";
+        }
+    }
+
+    $fallback_url = "https://www.awin1.com/sread.img?tt=ns&tv=2&merchant= {$advertiserId}&amount={$totalAmount}&ch={$channel}&cr={$currency}&parts=DEFAULT:{$totalAmount}&ref={$orderId}&vc={$voucher}&p1={$p1}&testmode=0";
+
+    foreach ($bds as $key => $value) {
+        $fallback_url .= "&bd[{$key}]={$value}";
+    }
+
+    echo $secureRenderer->renderTag(
+        'img',
+        [
+            'src'    => $fallback_url,
+            'border' => '0',
+            'height' => '0',
+            'style'  => 'display: none;',
+            'width'  => '0',
+        ],
+        '',
+        false
+    );
+?>
+<form style="display: none;" name="aw_basket_form">
+<textarea wrap="physical" id="aw_basket"><?php
+    foreach ($bds as $bd) {
+        echo $bd . "\n";
+    }
+?></textarea>
+</form>
+<?php
+    $awinScript = "
+var AWIN = {};
+AWIN.Tracking = {};
+AWIN.Tracking.Sale = {};
+AWIN.Tracking.Sale.amount = '$totalAmount';
+AWIN.Tracking.Sale.channel = '$channel';
+AWIN.Tracking.Sale.currency = '$currency';
+AWIN.Tracking.Sale.orderRef = '$orderId';
+AWIN.Tracking.Sale.parts = 'DEFAULT:$totalAmount';
+AWIN.Tracking.Sale.voucher = '$voucher';
+AWIN.Tracking.Sale.custom = ['$p1'];
+AWIN.Tracking.Sale.test = '0';
+AWIN.Tracking.Sale.customerAcquisition = '$customerAcquisition';
+";
+
+    echo $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $awinScript, false);
+    $hyvaCsp->registerInlineScript();
+
+endif;
+?>

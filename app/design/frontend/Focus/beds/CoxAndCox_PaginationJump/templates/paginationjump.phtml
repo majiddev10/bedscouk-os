@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+?>
+<div x-data x-init="
+    if (window.location.search.indexOf('?p=') !== -1) {
+        const el = document.getElementById('toolbar-amount');
+        if (el) el.scrollIntoView();
+    }
+"></div>

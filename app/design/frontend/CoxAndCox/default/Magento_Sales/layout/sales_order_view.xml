@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="order.date" destination="page.main.title" before="order.status" />
+        <move element="page.main.title" destination="content" before="-" />
+
+        <referenceBlock name="order_items">
+            <arguments>
+                <argument name="presell-product-item-vm" xsi:type="object">Space48\PreSell\ViewModel\ProductItem</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="sales.order.items.renderers.default">
+            <arguments>
+                <argument name="presell-product-item-vm" xsi:type="object">Space48\PreSell\ViewModel\ProductItem</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="sales.order.items.renderers.grouped">
+            <arguments>
+                <argument name="presell-product-item-vm" xsi:type="object">Space48\PreSell\ViewModel\ProductItem</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="sales.order.items.renderers.giftcard">
+            <arguments>
+                <argument name="presell-product-item-vm" xsi:type="object">Space48\PreSell\ViewModel\ProductItem</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

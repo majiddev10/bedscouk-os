@@ -1,0 +1,134 @@
+<?php
+/**
+ * Hyvä-compatible cookie notices template for Focus/beds theme.
+ * Overrides the Luma template to use Alpine.js instead of RequireJS.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\Store as StoreViewModel;
+use Magento\Cookie\Block\Html\Notices;
+use Magento\Cookie\Helper\Cookie;
+use Magento\Framework\Escaper;
+
+/** @var Notices $block */
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var StoreViewModel $storeViewModel */
+$storeViewModel = $viewModels->require(StoreViewModel::class);
+
+$cookieHelper = $block->getData('cookieHelper');
+// Always show the cookie notice banner regardless of Magento's cookie restriction mode setting.
+// Cookie restriction mode controls whether the site blocks functionality until accepted,
+// but we always want to display the GDPR-style acceptance banner.
+?>
+<script>
+    function initCookieBanner() {
+        const isUserAllowedSaveCookieName = '<?= /* @noEscape */ Cookie::IS_USER_ALLOWED_SAVE_COOKIE ?>';
+        const currentWebsiteId = <?= (int) $storeViewModel->getStore()->getWebsiteId() ?>;
+
+        const isAllowedSaveCookie = () => {
+            const rawCookie = hyva.getCookie(isUserAllowedSaveCookieName);
+
+            // No cookie at all → must show the banner.
+            if (!rawCookie) return false;
+
+            // Try to parse a well-formed value (e.g. {"1":1}) and check the website ID.
+            // This handles new acceptances written by this template correctly.
+            try {
+                const parsed = JSON.parse(decodeURIComponent(rawCookie));
+                if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    return parsed[currentWebsiteId] !== undefined
+                        ? !!parsed[currentWebsiteId]
+                        : false;
+                }
+            } catch (e) {
+                // Corrupted value (e.g. "[object object]" written by an older Luma
+                // implementation). The cookie exists, so the user already accepted —
+                // honour that and suppress the banner, consistent with how
+                // Luma's notices.js handles it (plain truthy check, no parsing).
+            }
+
+            // Cookie exists but value is not a parseable object — treat as accepted.
+            return true;
+        };
+
+        return {
+            showCookieBanner: false,
+            cookieName: isUserAllowedSaveCookieName,
+            cookieValue: <?= /* @noEscape */ $cookieHelper->getAcceptedSaveCookiesWebsiteIds() ?>,
+            cookieLifetime: '<?= /* @noEscape */ $cookieHelper->getCookieRestrictionLifetime() ?>',
+            noCookiesUrl: '<?= $escaper->escapeJs($block->getUrl('cookie/index/noCookies')) ?>',
+            checkAcceptCookies() {
+                this.showCookieBanner = ! isAllowedSaveCookie();
+            },
+            hideCookieBanner() {
+                this.showCookieBanner = false;
+            },
+            setAcceptCookies() {
+                const cookieExpires = this.cookieLifetime / 60 / 60 / 24;
+                hyva.setCookie(this.cookieName, JSON.stringify(this.cookieValue), cookieExpires);
+                if (!hyva.getCookie(this.cookieName)) {
+                    window.location.href = this.noCookiesUrl;
+                } else {
+                    window.dispatchEvent(new CustomEvent('user-allowed-save-cookie'));
+                }
+                this.showCookieBanner = false;
+            }
+        }
+    }
+    window.addEventListener('alpine:init', () => Alpine.data('initCookieBanner', initCookieBanner), {once: true})
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<section id="notice-cookie-block"
+         aria-label="<?= $escaper->escapeHtmlAttr(__('Cookies Policy')) ?>"
+         x-data="initCookieBanner"
+         x-init="checkAcceptCookies"
+         x-defer="idle"
+>
+    <template x-if="showCookieBanner">
+        <div role="dialog"
+             aria-modal="true"
+             class="fixed bottom-0 left-0 right-0 z-50 bg-gray-300 text-secondary-darker border-t border-secondary-400"
+        >
+            <div class="container-fluid mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex-1">
+                    <p class="font-semibold mb-1">
+                        <?= $escaper->escapeHtml(__('Cookies Policy')) ?>
+                    </p>
+                    <p class="text-sm mb-2">
+                        <?= $escaper->escapeHtml(__('We use cookies to improve our website and your shopping experience. By continuing to browse our website, you are consenting to our use of cookies. Read about our Cookies Policy and Privacy Policy.')) ?>
+                    </p>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('privacy-policy')) ?>"
+                       class="text-sm font-medium hover:underline hover:text-secondary">
+                        <?= $escaper->escapeHtml(__('Read our Privacy Policy')) ?>
+                    </a>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button @click="setAcceptCookies"
+                            id="btn-cookie-allow"
+                            class="w-full mr-0 md:mr-10 py-3 md:w-auto btn btn-secondary rounded-sm uppercase border-none"
+                    >
+                        <?= $escaper->escapeHtml(__('Okay, Got it!')) ?>
+                    </button>
+                    <button @click="hideCookieBanner"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Close panel')) ?>"
+                            title="<?= $escaper->escapeHtmlAttr(__('Close panel')) ?>"
+                            class="p-2 sr-only"
+                    >
+                        <?= $heroicons->xHtml('', 20, 20, ['aria-hidden' => 'true']) ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</section>

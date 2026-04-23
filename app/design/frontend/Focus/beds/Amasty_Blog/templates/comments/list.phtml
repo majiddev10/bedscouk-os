@@ -1,0 +1,61 @@
+<?php
+/**
+ * @author Amasty Team / Hyvä JS-compat override — FocusHyva_Blog
+ * @var $block \Amasty\Blog\Block\Comments
+ * @var \Magento\Framework\Escaper $escaper
+ * @var $viewModels Hyva\Theme\Model\ViewModelRegistry
+ */
+
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+
+$collection = $block->getCollection();
+?>
+
+<div x-data="blogComments({
+    formUrl: '<?= $escaper->escapeJs($block->getFormUrl()) ?>',
+    postUrl: '<?= $escaper->escapeJs($block->getPostUrl()) ?>',
+    postId: '<?= $escaper->escapeJs($block->getPostId()) ?>',
+    sessionId: '<?= $escaper->escapeJs($block->getSessionId()) ?>'
+})"
+     @amblog-load-reply.window="loadReplyForm($event.detail.commentId)">
+    <div class="amblog-comments-block">
+        <?php if ($collection && $collection->getSize()): ?>
+            <?php foreach ($collection as $message): ?>
+                <?= /* @noEscape */ $block->getMessageHtml($message); ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+    <div class="amblog-comment-reply" id="amblog-comment-form">
+        <div x-show="replyFormHtml !== ''" x-html="replyFormHtml" x-cloak></div>
+    </div>
+</div>
+
+<script>
+    function blogComments({ formUrl, postUrl, postId, sessionId }) {
+        return {
+            replyFormHtml: '',
+            async loadReplyForm(commentId) {
+                try {
+                    const sep = formUrl.includes('?') ? '&' : '?';
+                    const r = await fetch(
+                        formUrl + sep + 'reply_to=' + encodeURIComponent(commentId)
+                            + '&post_id=' + encodeURIComponent(postId)
+                            + '&session_id=' + encodeURIComponent(sessionId),
+                        { headers: { 'X-Requested-With': 'XMLHttpRequest' } }
+                    );
+                    if (r.ok) this.replyFormHtml = await r.text();
+                    document.getElementById('amblog-comment-form')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } catch (e) {}
+            },
+            closeReplyForm() {
+                this.replyFormHtml = '';
+            }
+        }
+    }
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('blogComments', blogComments);
+    });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

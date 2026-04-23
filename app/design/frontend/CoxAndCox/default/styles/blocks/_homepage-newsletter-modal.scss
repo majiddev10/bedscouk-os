@@ -1,0 +1,75 @@
+#S2LBWrapper {
+    position: fixed;
+    width: 565px;
+    height: 615px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index:1000;
+}
+
+#S2LBOverlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 10;
+}
+
+.sale-room-popup {
+    position: relative;
+    background: url("../images/homepage-modal-bg.png");
+    background-size: 565px 615px;
+    height: 615px;
+
+    // converted static pixel values to dynamic percentages, so the input field and the button is
+    // positioned correctly on mobile devices. The formula is pixel value divided by static
+    // width for horizontal values (left, right, width, etc) and pixel value divided by static
+    // height for vertical values (top, bottom, height, etc).
+
+    .click-off{
+        > a {
+            position: absolute;
+            top: percentage(34px / 615px);
+            left: percentage(266px / 565px);
+            height: percentage(30px / 615px);
+            width: percentage(30px / 565px);
+            opacity: 0;
+        }
+    }
+
+    #txtEmail {
+        top: percentage(466px / 615px);
+        position: absolute;
+        border: none;
+        left: percentage(60px / 565px);
+        width: percentage(306px / 565px);
+        height: percentage(43.2px / 565px);
+        opacity: 0.4;
+    }
+
+    #S2_bttnJoin {
+        top: percentage(466px / 615px);//height before input
+        position: absolute;
+        border: none;
+        left: percentage(385px / 565px);
+        width: percentage(120px / 565px);
+        height: percentage(43.2px / 565px);//43.2 is height of input, we have image and that's why need to add percentage to fix
+        opacity: 0.4;
+    }
+}
+
+/* constrain popup size on mobile device */
+@include max-screen($screen__l) {
+    #S2LBWrapper,
+    #S2LBWrapper > .sale-room-popup {
+        margin: auto;
+        max-height: 95vmin;
+        max-width: 87vmin;
+    }
+}
+

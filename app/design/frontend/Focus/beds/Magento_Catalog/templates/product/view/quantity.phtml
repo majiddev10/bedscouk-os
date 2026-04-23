@@ -1,0 +1,124 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductStockItem;
+use Magento\Catalog\Block\Product\View;
+use Magento\Catalog\Model\Product;
+use Magento\Framework\Escaper;
+
+// phpcs:disable Generic.WhiteSpace.ScopeIndent.Incorrect
+
+/** @var View $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var Product $product */
+$product = $block->getProduct();
+
+/** @var ProductStockItem $stockItemViewModel */
+$stockItemViewModel = $viewModels->require(ProductStockItem::class);
+$minSalesQty = $stockItemViewModel->getMinSaleQty($product);
+$maxSalesQty = $stockItemViewModel->getMaxSaleQty($product);
+$defaultQty = $block->getProductDefaultQty() * 1;
+
+$step = $stockItemViewModel->getQtyIncrements($product)
+    ? $stockItemViewModel->getQtyIncrements($product)
+    : null;
+
+if ($step) {
+    $minSalesQty = ceil($minSalesQty / $step) * $step;
+    $maxSalesQty = floor($maxSalesQty / $step) * $step;
+    $defaultQty = ceil($defaultQty / $step) * $step;
+}
+
+?>
+<?php if ($block->shouldRenderQuantity()): ?>
+    <script>
+        function initQtyField() {
+
+            function findPathParam(key) {
+                const baseUrl = (BASE_URL.substring(0, 2) === '//' ? 'http:' : '') + BASE_URL;
+                const baseUrlParts = (new URL(baseUrl)).pathname.replace(/\/$/, '').split('/');
+                const pathParts = window.location.pathname.split('/').slice(baseUrlParts.length + 3);
+                for (let i = 0; i < pathParts.length; i += 2) {
+                    if (pathParts[i] === key && pathParts.length > i) {
+                        return pathParts[i + 1];
+                    }
+                }
+            }
+
+            return {
+                qty: <?= /** @noEscape */ $defaultQty ?>,
+                minQty: <?= /** @noEscape */ ($minSalesQty ?: 1) ?>,
+                maxQty: <?= /** @noEscape */ ($maxSalesQty ?: 0) ?>,
+                step: <?= /** @noEscape */ ($step ?: 1) ?>,
+                itemId: (new URLSearchParams(window.location.search)).get('id') || findPathParam('id'),
+                productId: '<?= (int)$product->getId() ?>',
+                decrement() {
+                    this.qty = Math.max(this.minQty, this.qty - this.step);
+                    this.$dispatch('update-qty-<?= (int)$product->getId() ?>', this.qty);
+                },
+                increment() {
+                    this.qty = this.maxQty ? Math.min(this.maxQty, this.qty + this.step) : this.qty + this.step;
+                    this.$dispatch('update-qty-<?= (int)$product->getId() ?>', this.qty);
+                },
+                onGetCartData: function onGetCartData(data, $dispatch) {
+                    const cart = data && data.data && data.data.cart;
+                    if (this.itemId && cart && cart.items) {
+                        const cartItem = cart.items.find((item) => {
+                            return item.item_id === this.itemId && item.product_id === this.productId;
+                        });
+                        if (cartItem && cartItem.qty) {
+                            this.qty = cartItem.qty;
+                            $dispatch('update-qty-' + this.productId, this.qty);
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <div x-data="initQtyField()"
+         x-init="$dispatch('update-qty-<?= (int)$product->getId() ?>', qty)"
+         class="w-full lg:w-auto"
+    >
+        <?php if ($product->isSaleable()): ?>
+            <label for="qty[<?= (int)$product->getId() ?>]" class="sr-only">
+                <?= $escaper->escapeHtml(__('Quantity')) ?>
+            </label>
+
+            <!-- Hidden input for form submission -->
+            <input type="hidden"
+                name="qty"
+                id="qty[<?= (int)$product->getId() ?>]"
+                form="product_addtocart_form"
+                x-model.number="qty"
+                @private-content-loaded.window="onGetCartData($event.detail, $dispatch)"
+            >
+
+            <div class="pdp-qty-widget inline-flex justify-between items-center border border-secondary-300 rounded-full w-full overflow-hidden">
+                <button type="button"
+                    class="w-10 h-10 flex items-center rounded-full border-r border-secondary-lighter text-lg justify-center text-secondary hover:text-secondary-darker disabled:opacity-40 disabled:cursor-not-allowed"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Decrease quantity')) ?>"
+                    @click="decrement()"
+                    :disabled="qty <= minQty"
+                >−</button>
+                <span class="px-1 min-w-16 w-auto text-center text-base font-medium text-secondary-lighter select-none">
+                    <?= $escaper->escapeHtml(__('QTY')) ?>: <span x-text="qty"></span>
+                </span>
+                <button type="button"
+                    class="w-10 h-10 border-l rounded-full border-secondary-lighter flex items-center text-lg justify-center text-secondary hover:text-secondary-darker disabled:opacity-40 disabled:cursor-not-allowed"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Increase quantity')) ?>"
+                    @click="increment()"
+                    :disabled="maxQty > 0 && qty >= maxQty"
+                >+</button>
+            </div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

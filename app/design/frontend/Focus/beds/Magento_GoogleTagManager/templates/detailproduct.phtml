@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible product detail view tracking.
+ *
+ * Replicates the behaviour of Magento_GoogleTagManager/js/actions/product-detail.js:
+ *  - Pushes a 'productDetail' ecommerce event to window.dataLayer.
+ *  - Includes 'impressions: []' (empty array) which the native JS includes.
+ *  - Waits for window 'gtm:inited' event if dataLayer is not yet available
+ *    (cookie restriction mode / consent not yet given).
+ *
+ * Block class: Magento\GoogleTagManager\Block\ListJson
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\GoogleTagManager\Block\ListJson;
+
+/** @var ListJson $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$product = $block->getCurrentProduct();
+
+if (!$product || !$product->getId()) {
+    return;
+}
+
+$productData = json_encode(
+    [
+        'id'       => $product->getSku(),
+        'name'     => $product->getName(),
+        'category' => $block->getCurrentCategoryName(),
+    ],
+    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+);
+?>
+<script>
+(function (productData) {
+    'use strict';
+
+    function push() {
+        window.dataLayer.push({
+            event: 'productDetail',
+            ecommerce: {
+                detail: {
+                    products: [productData]
+                },
+                impressions: []
+            }
+        });
+    }
+
+    // Push immediately if dataLayer is available (GTM already initialised),
+    // otherwise wait for the 'gtm:inited' event fired by ga.phtml.
+    if (window.dataLayer) {
+        push();
+    } else {
+        window.addEventListener('gtm:inited', push, {once: true});
+    }
+
+})(<?= /* @noEscape */ $productData ?>);
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

@@ -1,0 +1,95 @@
+<?php
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/**
+ * Each section renders as a direct grid cell inside the 3-column wrapper
+ * defined in footer.phtml. On mobile the wrapper is 1-col so they stack.
+ *
+ * isMobile + openSection are shared via Alpine.$store('breakpoint').
+ * Only one section can be open at a time on mobile; all visible on desktop.
+ */
+
+$sections = [
+    [
+        'heading' => 'Customers',
+        'links'   => [
+            ['label' => 'Your Account',      'url_key' => 'customer/account'],
+            ['label' => 'Create an Account', 'url_key' => 'customer/account/create'],
+            ['label' => 'Email Sign Up',     'href'    => '/email-sign-up'],
+            ['label' => 'FAQs',              'href'    => '/faq'],
+        ],
+    ],
+    [
+        'heading' => 'How Can We Help?',
+        'links'   => [
+            ['label' => 'Delivery & Returns', 'href' => '/delivery-and-returns'],
+            ['label' => 'Terms & Conditions', 'href' => '/terms-conditions'],
+            ['label' => 'Clearpay FAQ',       'href' => '/clearpay-faq'],
+        ],
+    ],
+    [
+        'heading' => 'Beds.co.uk',
+        'links'   => [
+            ['label' => 'About',          'href' => '/about-us-beds'],
+            ['label' => 'Privacy Policy', 'href' => '/privacy-policy'],
+            ['label' => 'Blog',           'href' => '/blog'],
+            ['label' => 'Klarna FAQ',     'href' => '/klarna'],
+        ],
+    ],
+];
+?>
+<?php foreach ($sections as $i => $section): ?>
+    <div x-data="{ id: <?= $i ?> }"
+         class="border-x border-t last:border-b px-4 border-white md:border-none py-1 md:py-0">
+
+        <!-- Heading row: clickable on mobile, static on desktop -->
+        <button type="button"
+                @click="if ($store.breakpoint.isMobile) $store.breakpoint.openSection = ($store.breakpoint.openSection === id ? null : id)"
+                :class="$store.breakpoint.isMobile ? 'cursor-pointer' : 'cursor-default pointer-events-none'"
+                class="flex justify-between items-center w-full py-3 md:py-0 md:mb-5 text-left"
+                :aria-expanded="(!$store.breakpoint.isMobile || $store.breakpoint.openSection === id).toString()">
+            <span class="text-sm font-bold uppercase tracking-wide">
+                <?= $escaper->escapeHtml(__($section['heading'])) ?>
+            </span>
+            <!-- Chevron (mobile only) -->
+            <span class="md:hidden ml-2 shrink-0" aria-hidden="true">
+                <svg x-show="$store.breakpoint.openSection !== id"
+                     xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+                <svg x-show="$store.breakpoint.openSection === id"
+                     xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
+                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+                </svg>
+            </span>
+        </button>
+
+        <!-- Links: always visible on desktop, height-animated on mobile -->
+        <div x-collapse="!$store.breakpoint.isMobile || $store.breakpoint.openSection === id"
+             class="transition-[max-height] ease-in-out duration-300">
+        <ul class="space-y-3 pb-4 md:pb-0">
+            <?php foreach ($section['links'] as $link): ?>
+                <?php
+                $href = isset($link['url_key'])
+                    ? $block->getUrl($link['url_key'])
+                    : $link['href'];
+                ?>
+                <li>
+                    <a href="<?= $escaper->escapeUrl($href) ?>"
+                       class="text-sm text-gray-300 hover:text-white transition-colors">
+                        <?= $escaper->escapeHtml(__($link['label'])) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        </div>
+    </div>
+<?php endforeach; ?>

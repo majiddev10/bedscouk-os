@@ -1,0 +1,68 @@
+<?php
+/**
+ * Hyvä-compatible override of Ometria_Analytics::page_data/confirmation/order_confirmation_page.phtml
+ *
+ * Replaces the vendor's x-magento-init (RequireJS ometriaPageDataTracker + ometriaOrderConfirmation
+ * widgets) with vanilla-JS polling, following the same pattern used in the existing page.phtml override.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Ometria\Analytics\ViewModel\PageData\PageDataResolver;
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var PageDataResolver|null $pageDataViewModel */
+$pageDataViewModel = $block->getPageDataResolverViewModel();
+$pageType = (string) $block->getPageType();
+?>
+<?php if (null !== $pageDataViewModel): ?>
+<script>
+(function () {
+    'use strict';
+
+    const pageType              = '<?= $block->escapeJs($pageType) ?>';
+    const storeId               = '<?= $block->escapeJs($pageDataViewModel->getStoreViewCode()) ?>';
+    const orderTrackingInfo     = <?= /* @noEscape */ $pageDataViewModel->getOrderTrackingInformation() ?>;
+
+    let attempts = 20;
+
+    function initOmetria() {
+        if (typeof window.ometria === 'undefined' || typeof window.ometria.init !== 'function') {
+            if (attempts-- > 0) { setTimeout(initOmetria, 250); }
+            return;
+        }
+
+        window.ometria.init(pageType, null, storeId);
+
+        // Track each order — mirrors the ometriaOrderConfirmation jQuery widget logic.
+        if (typeof window.ometria.trackTransaction === 'function'
+            && orderTrackingInfo
+            && orderTrackingInfo.orders
+        ) {
+            try {
+                var orders = orderTrackingInfo.orders;
+                for (var key in orders) {
+                    if (!Object.prototype.hasOwnProperty.call(orders, key)) { continue; }
+                    var order    = orders[key];
+                    var orderId  = (order.order_id_type === 'order_id')
+                        ? order.order_id
+                        : order.increment_id;
+                    window.ometria.trackTransaction(orderId);
+                }
+            } catch (e) {
+                console.error(e, e.stack);
+            }
+        }
+    }
+
+    initOmetria();
+}());
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

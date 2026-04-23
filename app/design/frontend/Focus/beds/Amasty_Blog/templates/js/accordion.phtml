@@ -1,0 +1,27 @@
+<?php
+/**
+ * Shared Alpine.js blogAccordion component for Amasty Blog sidebar widgets.
+ * Registered once per page via layout XML — do not duplicate inline.
+ * @var $viewModels Hyva\Theme\Model\ViewModelRegistry
+ */
+
+/** @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(\Hyva\Theme\ViewModel\HyvaCsp::class);
+?>
+<script>
+    function blogAccordion() {
+        return {
+            open: false,
+            init() {
+                const mq = window.matchMedia('(min-width: 768px)');
+                this.open = mq.matches;
+                mq.addEventListener('change', e => { this.open = e.matches; });
+            },
+            toggle() { this.open = !this.open; }
+        }
+    }
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('blogAccordion', blogAccordion);
+    }, { once: true });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

@@ -1,0 +1,29 @@
+<div class="slider-usp">
+        <?php echo $this->getChildHtml('header-usp') ?>
+</div>
+<script type="text/x-magento-init">
+{
+    ".js-slick-slider-usp": {
+        "slick-slider": {
+            "dots": true,
+            "speed": 300,
+            "slidesToShow": 3,
+            "slidesToScroll": 3,
+            "draggable": true,
+            "prevArrow": "<div class='slick-prev'></div>",
+            "nextArrow": "<div class='slick-next'></div>",
+            "responsive": [
+                {
+                    "breakpoint": 767,
+                    "settings": {
+                    "slidesToShow": 1,
+                    "slidesToScroll": 1,
+                    "infinite": true,
+                    "dots": false
+                    }
+                }
+            ]
+        }
+    }
+}
+</script>

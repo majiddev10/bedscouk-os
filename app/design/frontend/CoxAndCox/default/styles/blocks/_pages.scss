@@ -1,0 +1,15 @@
+.pages {
+    @include lib-pager();
+
+    .action {
+        width: 34px;
+
+        &.previous {
+            @extend .icon.icon-arrow-left-blue-gray;
+        }
+
+        &.next {
+            @extend .icon.icon-arrow-right-blue-gray;
+        }
+    }
+}

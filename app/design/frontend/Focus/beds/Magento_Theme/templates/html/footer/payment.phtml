@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/**
+ * Payment logo images should be placed in:
+ * magento/app/design/frontend/Focus/beds/web/images/payment/
+ *
+ * Required files:
+ *   clearpay.svg | klarna.svg | visa.svg | mastercard.svg | maestro.svg | amex.svg
+ */
+$logos = [
+    ['file' => 'images/payment/clearpay.svg', 'alt' => 'Clearpay'],
+    ['file' => 'images/payment/klarna.svg', 'alt' => 'Klarna'],
+    ['file' => 'images/payment/visa.svg', 'alt' => 'Visa'],
+    ['file' => 'images/payment/mastercard.svg', 'alt' => 'Mastercard'],
+    ['file' => 'images/payment/maestro.svg', 'alt' => 'Maestro'],
+    ['file' => 'images/payment/amex.svg', 'alt' => 'American Express'],
+];
+?>
+<div class="flex flex-wrap items-center justify-center gap-2 max-w-full">
+    <?php
+    foreach ($logos as $logo): ?>
+        <img src="<?= $escaper->escapeUrl($block->getViewFileUrl($logo['file'])) ?>"
+             alt="<?= $escaper->escapeHtmlAttr($logo['alt']) ?>"
+             width="56" height="36"
+             class="w-auto h-5 md:h-9"
+             loading="lazy"/>
+    <?php
+    endforeach; ?>
+</div>

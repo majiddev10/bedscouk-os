@@ -1,0 +1,33 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+?>
+
+<div class="block <?= /* @escapeNotVerified */ $block->getBlockCss() ?>">
+    <div class="title <?= /* @escapeNotVerified */ $block->getBlockCss() ?>-title" data-mage-init='{"toggleAdvanced": {"toggleContainers": "#<?= /* @escapeNotVerified */ $block->getBlockCss() ?>", "selectorsToggleClass": "active"}}'>
+        <strong><?= /* @escapeNotVerified */ __($block->getBlockTitle()) ?></strong>
+    </div>
+    <div class="content <?= /* @escapeNotVerified */ $block->getBlockCss() ?>-content" id="<?= /* @escapeNotVerified */ $block->getBlockCss() ?>">
+        <div class="account-nav-toggle js-account-nav-toggle">
+            <span class="js-account-toggle-title"></span>
+        </div>
+        <nav class="js-account-nav account-nav">
+            <?= $block->getChildHtml() ?>
+        </nav>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "account-nav": {
+                "button": ".js-account-nav-toggle",
+                "nav": ".js-account-nav"
+            }
+        }
+    }
+</script>

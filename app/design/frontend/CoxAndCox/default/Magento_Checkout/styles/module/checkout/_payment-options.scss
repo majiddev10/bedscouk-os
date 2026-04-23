@@ -1,0 +1,270 @@
+//
+//  Variables
+//  _____________________________________________
+
+$checkout-payment-option-title__border           : $checkout-payment-method-title__border;
+$checkout-payment-option-title__color            : $link__color;
+$checkout-payment-option-title__padding          : $checkout-payment-method-title__padding;
+$checkout-payment-option-title-mobile__padding   : $checkout-payment-method-title-mobile__padding;
+
+$checkout-payment-option-title-icon__font-size   : 32px;
+$checkout-payment-option-title-icon__line-height : 16px;
+$checkout-payment-option-title-icon__margin      : 0;
+$checkout-payment-option-title-icon__color       : $minicart-icons-color;
+$checkout-payment-option-title-icon__hover__color: $primary__color;
+
+$checkout-payment-option-content__padding__xl    : $checkout-payment-method-content__padding__xl;
+
+//
+//  Common
+//  _____________________________________________
+
+.checkout-payment-method {
+    .payment-option {
+        &._active {
+            .payment-option-title {
+                .action-toggle {
+                    &:after {
+                        @extend .icon.icon-arrow-up;
+                    }
+                }
+            }
+        }
+
+        &._collapsible {
+            .payment-option-title {
+                cursor: pointer;
+                margin: 0;
+            }
+
+            .payment-option-content {
+                display: none;
+            }
+        }
+    }
+
+    .payment-option-title {
+        border-top: $checkout-payment-option-title__border;
+        padding: $checkout-payment-option-title__padding 0;
+
+        .action-toggle {
+            color: $checkout-payment-option-title__color;
+            font-weight: 500;
+
+            &:after {
+                @extend .icon.icon-arrow-down;
+                content: '';
+                display: block;
+                width: 15px;
+                height: 10px;
+                float: right;
+                margin-top: 7px;
+                background-repeat: no-repeat;
+            }
+        }
+    }
+
+    .payment-option-content {
+        padding: 0 0 $indent__base;
+        .actions-toolbar {
+            .action {
+                font-weight: 500;
+            }
+        }
+        .mention-me-wrapper,
+        .payment-option-inner {
+            input[type='text'] {
+                border: 1px solid #E9EAEB;
+            }
+        }
+        .mention-me-wrapper input[type='text'] {
+            margin: 0 15px 15px 0;
+        }
+        .mention-me-wrapper input[type='submit'] {
+            margin: 0;
+            border: 2px solid #444;
+            -webkit-appearance: none;
+            &:hover {
+                border: 3px solid #444;
+                padding: 6px 14px;
+            }
+        }
+    }
+
+    .payment-option-inner {
+        margin: 0 0 $indent__base;
+    }
+
+    .credit-card-types {
+        padding: 0;
+
+        .item {
+            display: inline-block;
+            list-style: none;
+            margin: 0 $indent__xs 0 0;
+            vertical-align: top;
+
+            &._active {
+                font-weight: $font-weight__bold;
+
+                img {
+                    filter: grayscale(0%);
+                }
+            }
+
+            &._inactive {
+                opacity: 0.4;
+            }
+
+            span {
+                display: inline-block;
+                padding-top: 6px;
+                vertical-align: top;
+            }
+        }
+
+        img {
+            filter: grayscale(100%);
+            transition: all 0.6s ease;
+        }
+    }
+
+    .ccard {
+        .legend {
+            @extend .abs-visually-hidden;
+        }
+
+        .fields {
+            & > .year {
+                padding-left: $indent__xs;
+            }
+
+            .select {
+                padding-left: $indent__xs;
+                padding-right: $indent__xs;
+            }
+        }
+
+        .month {
+            .select {
+                width: 140px;
+            }
+        }
+
+        .year {
+            .select {
+                width: 80px;
+            }
+        }
+
+        .input-text.flex {
+            display: block;
+            height: 50px;
+            border: 1px solid #7a7f85;
+            border-radius: 3px;
+            padding: 0 10px;
+            &.mage-error {
+                border: 1px solid #ed8380;
+                background: #fcf3f3;
+            }
+        }
+
+        .number {
+            .input-text {
+                width: 225px;
+                &.flex {
+                    width: 205px;
+                }
+            }
+        }
+
+        & > .field.cvv {
+            & > .control {
+                padding-right: $indent__base;
+                width: auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                .field-tooltip {
+                    position: static;
+                }
+            }
+        }
+
+        .cvv {
+            .input-text {
+                width: 55px;
+                &.flex {
+                    width: 55px;
+                    margin-right: 15px;
+                }
+            }
+        }
+
+        &.fieldset {
+            & > .field {
+                .fields.group.group-2 {
+                    .field {
+                        width: auto !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//
+//  Mobile
+//  _____________________________________________
+
+@include max-screen($screen__m) {
+    .checkout-payment-method {
+        .payment-option {
+            margin: 0 (-$checkout-payment-option-title-mobile__padding);
+
+            .payment-option-title {
+                padding: $checkout-payment-option-title-mobile__padding 23px;
+            }
+
+            .payment-option-content {
+                padding: 0 23px $indent__base;
+                .mention-me-wrapper input[type='submit'] {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .checkout-payment-method {
+        .payment-option-content {
+            form {
+                display: flex;
+                
+            }
+            .payment-option-inner {
+                margin: 0 15px 10px 0;
+                max-width: 184px;
+                + .actions-toolbar {
+                    margin-left: 0;
+                }
+            }
+            .actions-toolbar > .primary .action {
+                min-width: 184px;
+            }
+            .mention-me-wrapper input[type='text'] {
+                max-width: 184px;
+                border: 1px solid #E9EAEB;
+            }
+            .mention-me-wrapper input[type='submit'] {
+                min-width: 184px;
+                margin-bottom: 15px;
+            }
+        }
+    }
+}

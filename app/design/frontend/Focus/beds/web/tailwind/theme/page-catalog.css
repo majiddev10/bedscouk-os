@@ -1,0 +1,82 @@
+.product-item-photo img.product-image-photo {
+    width: 100%;
+    @apply h-full object-cover;
+}
+
+.product-item {
+    --price-font-size: 1.25em;
+
+    @media screen and (max-width: 768px) {
+        --price-font-size: 1em;
+    }
+
+    & .price {
+        line-height: 0.85;
+    }
+
+    & .old-price,
+    & .normal-price,
+    & .special-price {
+        @apply leading-0;
+    }
+
+    & .old-price {
+        & .price-wrapper {
+            @apply mt-2.5;
+        }
+    }
+
+    .price-from,
+    .price-to {
+        --price-font-size: 1em;
+    }
+
+    .product-info {
+        @apply p-2 pt-0;
+    }
+}
+
+.product-item.card {
+    @apply relative p-0 bg-white border-0 shadow-xs hover:shadow-md;
+}
+
+
+.product-info-main {
+    --price-font-size: 1.52em;
+
+    & .old-price {
+        --price-font-size: 1.52em;
+
+        .price-label {
+            @apply not-sr-only font-semibold;
+        }
+    }
+
+    .product-grouped-options,
+    .price-from,
+    .price-to {
+        --price-font-size: 1.5em;
+    }
+}
+
+.wishlist-widget .price-box {
+    & .price-label,
+    & .old-price {
+        @apply sr-only;
+    }
+}
+
+.product-image-container {
+    display: block;
+    margin-inline: auto;
+}
+
+.catalog-product-view .swatch-opt {
+    display: flex;
+    flex-direction: column;
+
+    & .swatch-attribute.divan_colour,
+    & .swatch-attribute.headboard_color {
+        order: -1;
+    }
+}

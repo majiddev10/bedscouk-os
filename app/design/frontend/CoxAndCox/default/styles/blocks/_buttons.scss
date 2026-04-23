@@ -1,0 +1,28 @@
+a.action.primary,
+button {
+    &:active {
+        box-shadow: $button__shadow;
+    }
+}
+a.action.primary {
+    @include lib-link-as-button();
+}
+.action.primary {
+    @include lib-button-primary();
+}
+a.action {
+    font-size: 18px;
+    line-height: 30px;
+    font-weight: 600;
+    color: $color-drak-gray;
+    border-bottom: 1px solid $color-drak-blue;
+    padding-bottom: 1px;
+    text-decoration: none;
+    &:hover {
+        border-bottom: 2px solid $color-drak-blue;
+        padding-bottom: 0;
+    }
+    &[disabled] {
+	    opacity: 0.4;
+    }
+}

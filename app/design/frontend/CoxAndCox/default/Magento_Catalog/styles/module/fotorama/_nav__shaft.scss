@@ -1,0 +1,37 @@
+.fotorama__nav__shaft {
+    @extend .fotorama-inline-block;
+    @extend .fotorama-no-tap;
+    position: relative;
+    top: 0;
+    left: 0;
+    text-align: left;
+
+    .fotorama__wrap--css3 & {
+        @extend .fotorama-transition-for-slide;
+    }
+
+    .fotorama__nav-wrap--vertical & {
+        width: 100%;
+        background-color: white;
+    }
+
+    &:before,
+    &:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 27px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    &:before {
+        left: -27px;
+        border-top-left-radius: 5px;
+    }
+
+    &:after {
+        right: -27px;
+        border-top-right-radius: 5px;
+    }
+}

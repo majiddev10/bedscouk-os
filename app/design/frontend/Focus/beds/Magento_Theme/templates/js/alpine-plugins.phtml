@@ -1,0 +1,57 @@
+<script>
+    document.addEventListener('alpine:init', () => {
+
+        /* ── breakpoint store ── */
+        if (!Alpine.store('breakpoint')) {
+            Alpine.store('breakpoint', {
+                isMobile: window.matchMedia('(max-width: 767px)').matches,
+                openSection: null,
+                init() {
+                    window.matchMedia('(max-width: 767px)').addEventListener('change', (e) => {
+                        this.isMobile = e.matches;
+                        if (!e.matches) this.openSection = null;
+                    });
+                }
+            });
+        }
+
+        /* ── x-collapse directive ── */
+        Alpine.directive('collapse', (el, { expression }, { evaluateLater, effect }) => {
+            const getOpen = evaluateLater(expression);
+            let initialized = false;
+
+            el.style.overflow = 'hidden';
+
+            effect(() => {
+                getOpen((open) => {
+                    if (!initialized) {
+                        // Initial state — set instantly, suppress CSS transition for 2 frames
+                        el.style.transition = 'none';
+                        el.style.maxHeight = open ? 'none' : '0px';
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            el.style.transition = ''; // restore — CSS class transitions now apply
+                        }));
+                        initialized = true;
+                        return;
+                    }
+
+                    if (open) {
+                        el.style.maxHeight = el.scrollHeight + 'px';
+                        el.addEventListener('transitionend', () => {
+                            el.style.maxHeight = 'none'; // unrestrict so content can grow freely
+                        }, { once: true });
+                    } else {
+                        if (!el.style.maxHeight || el.style.maxHeight === 'none') {
+                            el.style.maxHeight = el.scrollHeight + 'px';
+                            el.getBoundingClientRect(); // force reflow before animating
+                        }
+                        requestAnimationFrame(() => {
+                            el.style.maxHeight = '0px';
+                        });
+                    }
+                });
+            });
+        });
+
+    });
+</script>

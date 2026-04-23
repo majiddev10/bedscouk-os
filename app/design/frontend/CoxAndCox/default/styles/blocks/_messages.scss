@@ -1,0 +1,33 @@
+.message.info {
+    @include lib-message-icon-inner(info);
+}
+
+.message.error {
+    @include lib-message-icon-inner(error);
+    > *:first-child:before {
+        background-color: #F8E2E2;
+        background-image: url(../images/alert.svg);
+    }
+}
+
+.message.warning {
+    @include lib-message-icon-inner(warning);
+}
+
+.message.notice {
+    @include lib-message-icon-inner(notice);
+}
+
+.message.success {
+    @include lib-message-icon-inner(success);
+    > *:first-child:before {
+        background-color: rgba($color-light-gray, 0.3);
+        background-image: url(../images/white-tick.svg);
+    }
+}
+
+// Success Message
+.message.success a {
+    color: $color-white;
+    text-decoration: underline;
+}

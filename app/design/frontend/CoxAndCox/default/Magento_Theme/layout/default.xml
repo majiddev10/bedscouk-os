@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="admin.config.styles"
+                   template="Magento_Theme::html/admin-config-styles.phtml"/>
+            <block class="Magento\Framework\View\Element\Template" name="googleoptimize.optimize" template="Magento_Theme::html/googleoptimize.phtml" />
+        </referenceBlock>
+        <move element="page.messages" destination="page.top" after="-" />
+
+        <referenceBlock name="header" remove="true" />
+        <referenceBlock name="footer_links" remove="true" />
+        <referenceBlock name="report.bugs" remove="true" />
+        <referenceBlock name="catalog.topnav" remove="true" />
+        <referenceBlock name="catalog.compare.link" remove="true"/>
+        <referenceBlock name="header.panel">
+            <block class="Magento\Framework\View\Element\Template" name="header.telephone.block" template="Magento_Theme::html/telephone.phtml">
+                <block class="Magento\Cms\Block\Block" name="header.telephone.cms" as="telephone">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">telephone</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="store.menu">
+            <block class="Magento\Framework\View\Element\Template"
+                name="site.main.navigation"
+                template="Magento_Theme::html/top-nav.phtml">
+                <block class="Magento\Cms\Block\Block" name="main.navigation.cms" as="main.navigation">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">main-navigation</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="page.top">
+            <block class="Magento\Framework\View\Element\Template"
+                name="header.usp"
+                template="Magento_Theme::html/header/usp.phtml"
+                before="topContainer">
+                <block class="Magento\Cms\Block\Block" name="header.usp.cms" as="header-usp">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">header-usp</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceBlock>
+
+        <referenceBlock name="footer">
+
+            <block class="Magento\Framework\View\Element\Template"
+                name="footer.links"
+                template="Magento_Theme::html/footer/links.phtml"
+                after="store_switcher">
+                <block class="Magento\Cms\Block\Block" name="footer.links.cms" as="footer-links">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">footer-links</argument>
+                    </arguments>
+                </block>
+            </block>
+
+            <block class="Magento\Framework\View\Element\Template"
+                name="footer.info"
+                template="Magento_Theme::html/footer/info.phtml"
+                after="footer.links">
+                <block class="Magento\Framework\View\Element\Template"
+                    name="footer.telephone.block"
+                    template="Magento_Theme::html/telephone.phtml">
+                    <block class="Magento\Cms\Block\Block" name="footer.telephone.cms" as="telephone">
+                        <arguments>
+                            <argument name="block_id" xsi:type="string">telephone</argument>
+                        </arguments>
+                    </block>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.social.cms" as="social">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">social-links</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.payment.cms" as="payment.methods">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">payment-method-logos</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

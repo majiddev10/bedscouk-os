@@ -1,0 +1,23 @@
+<?php
+use Magento\Checkout\Block\Onepage\Link;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Link $block */
+?>
+<?php
+$cartBlock = $block->getLayout()->getBlock('checkout.cart.form');
+$hasCartItems = $cartBlock && $cartBlock->getItemsCount() > 0;
+?>
+<?php if ($block->isPossibleOnepageCheckout() && $hasCartItems): ?>
+    <div class="md:hidden flex justify-center mb-6">
+        <a @click.prevent.stop="$dispatch('toggle-authentication',
+            {url: '<?= $escaper->escapeHtmlAttr($escaper->escapeUrl($block->getCheckoutUrl())) ?>'});"
+            href="<?= $escaper->escapeHtmlAttr($escaper->escapeUrl($block->getCheckoutUrl())) ?>"
+            title="<?= $escaper->escapeHtmlAttr(__('Proceed to Checkout')) ?>"
+            class="btn btn-secondary btn-checkout uppercase w-full py-3 m-5"
+        >
+            <?= $escaper->escapeHtml(__('Proceed to Checkout')) ?>
+        </a>
+    </div>
+<?php endif ?>

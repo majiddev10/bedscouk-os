@@ -1,0 +1,62 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible GTM banner/promotion impression tracking.
+ *
+ * Replicates the output of GoogleAnalyticsUniversal.updatePromotions() without RequireJS.
+ * The native method filters out any promotion where activated === '0', then pushes
+ * one promotionView event with this schema per promotion:
+ *   { id, name, creative, position }
+ * Note: 'activated' is used for filtering only — it is NOT included in the dataLayer push.
+ *
+ * The native JS also filters by [data-banner-id] DOM elements being present, but that
+ * is a Luma rendering detail; here we rely solely on the server-side activated flag.
+ *
+ * Block class: Magento\GoogleTagManager\Block\ListJson
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\GoogleTagManager\Block\ListJson;
+
+/** @var ListJson $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$bannerCollection = $block->getBannerCollection();
+$position         = $block->getBannerPosition();
+?>
+<?php if ($bannerCollection !== null && $bannerCollection->count()): ?>
+<?php
+    $promotions = [];
+    foreach ($bannerCollection as $banner) {
+        // Skip banners with GA tracking disabled — mirrors native JS filter: activated == '0'
+        if ((string)$banner->getIsGaEnabled() === '0') {
+            continue;
+        }
+        // Only push the 4 fields that updatePromotions() sends to dataLayer.
+        $promotions[] = [
+            'id'       => $banner->getBannerId(),
+            'name'     => $banner->getName(),
+            'creative' => $banner->getGaCreative(),
+            'position' => $position,
+        ];
+    }
+?>
+<?php if (!empty($promotions)): ?>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'promotionView',
+    ecommerce: {
+        promoView: {
+            promotions: <?= /* @noEscape */ json_encode($promotions, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>
+        }
+    }
+});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>
+<?php endif; ?>

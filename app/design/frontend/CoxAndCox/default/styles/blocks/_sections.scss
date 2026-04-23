@@ -1,0 +1,4 @@
+.product.data.items {
+    @include lib-data-accordion();
+    margin-bottom: $indent__base;
+}

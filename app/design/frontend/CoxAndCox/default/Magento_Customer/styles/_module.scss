@@ -1,0 +1,706 @@
+//
+//  Variables
+//  _____________________________________________
+
+$account-nav-background          : transparent;
+$account-nav-color               : $primary__color;
+$account-nav-font-size           : 16px;
+
+$account-nav-border      : 1px solid $color-gray97;
+$account-nav-current-color       : $color-blue-grey2;
+$account-nav-current-font-weight : $font-weight__regular;
+
+$account-login-border            : $color-gray96;
+
+$account-reset-password-link-color: $color-gray55;
+
+$account-nav-item-hover          : transparent;
+
+$_password-default               : $color-gray-light01;
+$_password-weak                  : #ffafae;
+$_password-medium                : #ffd6b3;
+$_password-strong                : #c5eeac;
+$_password-very-strong           : #81b562;
+
+//
+//  Common
+//  _____________________________________________
+
+.account-nav-toggle {
+    @extend .abs-visually-hidden-desktop;
+    position: relative;
+
+    &:after {
+        @extend .icon.icon-arrow-down;
+        background-repeat: no-repeat;
+        opacity: 0.3;
+        content: ' ';
+        display: block;
+        height: 8px;
+        width: 12px;
+        position: absolute;
+        top: 21px;
+        right: 14px;
+    }
+}
+
+body.account,
+body.customer-account-forgotpassword,
+body.customer-account-createpassword {
+    .page-title-wrapper {
+        text-align: center;
+        margin: 0 0 30px;
+    }
+
+    .fieldset > .legend {
+        display: block;
+        float: none;
+        border-bottom: $account-nav-border;
+        padding-bottom: 10px;
+        margin: 0;
+        width: 100%;
+    }
+
+    .box-content {
+        font-family: $font-family__serif;
+    }
+}
+
+body.account.sales-order-view {
+    .page-title-wrapper {
+        text-align: left;
+    }
+}
+
+.login-container,
+.forgotpassword-container,
+.resetpassword-container {
+    padding: 30px 15px;
+    border: 1px solid $account-login-border;
+
+    .block {
+        &-new-customer {
+            .actions-toolbar {
+                margin-top: 25px;
+            }
+        }
+
+        .block-title {
+            @extend .abs-login-block-title;
+            font-size: 18px;
+        }
+    }
+
+    .fieldset {
+        @include lib-form-hasrequired(bottom);
+        &:after {
+            margin-top: 35px;
+        }
+    }
+
+    .secondary {
+        .action.back {
+            display: none;
+        }
+    }
+}
+
+.register-container {
+    @include lib-form-hasrequired(bottom);
+    padding: 30px 15px;
+    border: 1px solid $account-login-border;
+
+    &:after {
+        margin-top: 35px;
+        padding: 0;
+    }
+
+    .field.newsletter .label {
+        text-transform: none;
+        color: #434D5B;
+    }
+
+    .fieldset {
+        margin: 0 0 20px;
+    }
+}
+
+.block-addresses-list {
+    .items.addresses {
+        & > .item {
+            margin-bottom: $indent__base;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+.form-address-edit {
+    .region select {
+        display: none;
+    }
+}
+
+.form-edit-account {
+    .fieldset.password {
+        display: none;
+    }
+}
+
+.box-billing-address,
+.box-shipping-address,
+.box-information,
+.box-newsletter {
+    .box-content {
+        line-height: 26px;
+    }
+}
+
+//
+//  My account
+//  ---------------------------------------------
+
+.account {
+    .column.main {
+        h2 {
+            margin-top: 0;
+        }
+
+        .toolbar {
+            .limiter-options {
+                width: auto;
+            }
+        }
+
+        .limiter {
+            >.label {
+                @extend .abs-visually-hidden;
+            }
+        }
+
+        .block:not(.widget) {
+            @extend .abs-account-blocks;
+        }
+
+        .action.back {
+            display: none;
+        }
+    }
+
+    .sidebar-additional {
+        margin-top: 40px;
+    }
+
+    .table-wrapper {
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .action {
+            text-decoration: underline;
+            color: $_account-action-color;
+            text-transform: uppercase;
+            margin-right: 15px;
+
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+    }
+
+    .table-order-items {
+        text-transform: uppercase;
+
+        .col {
+            &.availability-date{
+                text-transform: capitalize;
+            }
+        }
+        .col.actions {
+            text-align: left;
+
+            &:before {
+                position: absolute;
+                top: 9999em;
+            }
+        }
+
+        tr {
+            border-top: $account-nav-border;
+
+            &:first-child {
+                border-top: none;
+            }
+        }
+
+        tfoot {
+            border: $account-nav-border;
+
+            > tr {
+                border-top: none;
+                padding: 0 $indent__m;
+            }
+
+            > tr:first-child {
+                margin-top: -1px;
+            }
+        }
+    }
+
+    .table-return-items {
+        .qty {
+            .input-text {
+                @extend .abs-input-qty;
+            }
+        }
+    }
+}
+
+//  Checkout address (create shipping address)
+.field.street {
+    .field.additional {
+        .label {
+            @extend .abs-visually-hidden;
+        }
+    }
+
+    // Checkout Street Address
+    .field._required {
+        .label {
+            @extend .abs-visually-hidden;
+        }
+    }
+}
+
+//
+//  Account navigation
+//  ---------------------------------------------
+
+.account-nav {
+    font-size: $account-nav-font-size;
+
+    .title {
+        @extend .abs-visually-hidden;
+    }
+
+    .content {
+        background: $account-nav-background;
+        padding: 15px 0;
+    }
+
+    .item {
+        text-transform: uppercase;
+        border-top: $account-nav-border;
+        border-bottom: $account-nav-border;
+        margin: 0 0 -1px;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        a,
+        & > strong {
+            color: $account-nav-color;
+            border-left: 3px solid transparent;
+            display: block;
+            padding: 15px 18px 15px 15px;
+        }
+
+        a {
+            text-decoration: none;
+
+            &:hover {
+                background: $account-nav-item-hover;
+                color: $account-nav-color;
+            }
+        }
+
+        &.current {
+            a,
+            strong {
+                color: $account-nav-current-color;
+                font-weight: $account-nav-current-font-weight;
+            }
+        }
+    }
+}
+
+//
+//  Blocks & Widgets
+//  ---------------------------------------------
+
+.block {
+    @extend .abs-margin-for-blocks-and-widgets;
+    .column.main & {
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .title {
+        margin-bottom: $indent__s;
+
+        strong {
+            @include lib-heading(h4);
+            .column.main & {
+                font-size: $h3__font-size;
+            }
+        }
+    }
+
+    p:last-child {
+        margin: 0;
+    }
+
+    .box-actions {
+        margin-top: $indent__base;
+    }
+}
+
+//
+//  Password Strength Meter
+//  ---------------------------------------------
+
+.field.password {
+    .control {
+        display: flex;
+        flex-direction: column;
+        .mage-error {
+            order: 2;
+        }
+        .input-text {
+            order: 0;
+        }
+    }
+}
+
+.password-strength-meter {
+    background-color: $_password-default;
+    height: $form-element-input__height;
+    line-height: $form-element-input__height;
+    padding: $form-element-input__padding;
+    position: relative;
+    z-index: 1;
+
+    &:before {
+        content: '';
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        z-index: -1;
+    }
+
+    .password-strength-meter-0 & {
+        &:before {
+            background-color: $_password-default;
+            width: 100%;
+        }
+    }
+
+    .password-strength-meter-1 & {
+        &:before {
+            background-color: $_password-weak;
+            width: 25%;
+        }
+    }
+
+    .password-strength-meter-2 & {
+        &:before {
+            background-color: $_password-medium;
+            width: 50%;
+        }
+    }
+
+    .password-strength-meter-3 & {
+        &:before {
+            background-color: $_password-strong;
+            width: 75%;
+        }
+    }
+
+    .password-strength-meter-4 & {
+        &:before {
+            background-color: $_password-very-strong;
+            width: 100%;
+        }
+    }
+}
+
+.control.captcha-image {
+    margin-top: $indent__s;
+
+    .captcha-img {
+        vertical-align: middle;
+    }
+}
+
+//
+//  Mobile
+//  _____________________________________________
+
+@include max-screen($screen__s) {
+    .account {
+        .column.main,
+        .sidebar-additional {
+            margin: 0;
+        }
+    }
+}
+
+//
+//  Mobile and tablet
+//  _____________________________________________
+
+@include max-screen($screen__m) {
+
+    .account-nav-toggle {
+        border: $account-nav-border;
+        border-radius: 4px;
+        margin: 0 35px;
+        padding: 14px 35px 10px 20px;
+        text-transform: uppercase;
+        min-height: 23px;
+        cursor: pointer;
+    }
+
+    .block.account-nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        nav.account-nav {
+            background: $page__background-color;
+            margin: -1px 35px 0;
+            display: none;
+
+            .item {
+                border-right: $account-nav-border;;
+                border-left: $account-nav-border;;
+            }
+
+            &.is-active {
+                display: block;
+            }
+        }
+    }
+
+    .account {
+        .page.messages {
+            margin-bottom: $indent__xl;
+        }
+
+        .toolbar {
+            @extend .abs-pager-toolbar-mobile;
+        }
+
+        .table-order-items {
+            .col.actions {
+                &:before {
+                    position: absolute;
+                    top: 9999em;
+                }
+            }
+        }
+    }
+
+    .control.captcha-image {
+        .captcha-img {
+            margin-bottom: $indent__s;
+            display: block;
+        }
+    }
+
+    .customer-account-index {
+        .page-title-wrapper {
+            position: relative;
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    body.account {
+        .fieldset > .legend {
+            margin-bottom: 5px;
+        }
+    }
+
+    body.account {
+        .fieldset .opt-out-notice {
+            margin-bottom: 15px;
+        }
+    }
+
+    .customer-account-login,
+    .customer-account-create {
+        .page-title-wrapper {
+            text-align: center;
+            margin: 35px 0;
+        }
+    }
+
+    .login-container {
+        @extend .abs-add-clearfix-desktop;
+        padding: 50px;
+
+        .block {
+            @extend .abs-blocks-2columns;
+            &.login {
+                .actions-toolbar {
+                    & > .primary {
+                        margin-bottom: 0;
+                        margin-right: $indent__l;
+                    }
+
+                    & > .secondary {
+                        float: left;
+                    }
+                }
+            }
+
+            .block-title {
+                font-size: 25px;
+                letter-spacing: 1px;
+            }
+
+            .block-content > p {
+                font-size: 20px;
+            }
+        }
+
+        .fieldset {
+            &:after {
+                @extend .abs-margin-for-forms-desktop;
+            }
+        }
+
+        .action.login {
+            min-width: 150px;
+        }
+    }
+
+    .register-container,
+    .forgotpassword-container {
+        padding: 30px 40px;
+        max-width: 680px;
+        margin: 0 auto;
+
+        .fieldset > .legend {
+            display: block;
+            float: none;
+            font-size: 25px;
+            margin: 0;
+            padding: 26px 0 20px;
+            text-align: center;
+        }
+    }
+
+    .form-create-account {
+        .fieldset-fullname {
+            .fields {
+                .field {
+                    float: left;
+                    margin: 0 $indent__s $indent__s 0;
+                }
+            }
+
+            .field-name-prefix,
+            .field-name-suffix {
+                width: 50px;
+            }
+        }
+    }
+
+    .form.password.reset,
+    .form.send.confirmation {
+        min-width: 600px;
+        width: 50%;
+    }
+
+    //
+    //  My account
+    //  ---------------------------------------------
+
+    .account.page-layout-2columns-left {
+        .sidebar-main,
+        .sidebar-additional {
+            width: 25.6%;
+        }
+
+        .column.main {
+            width: 74%;
+        }
+    }
+
+    .account {
+        .column.main {
+            .block:not(.widget) {
+                .block-content {
+                    @extend .abs-add-clearfix-desktop;
+
+                    .box {
+                        @extend .abs-blocks-2columns;
+                    }
+                }
+            }
+        }
+
+        .toolbar {
+            @extend .abs-pager-toolbar;
+        }
+
+        .table-order-items {
+            tfoot {
+                border: none;
+            }
+        }
+    }
+
+    .block-addresses-list {
+        .items.addresses {
+            @extend .abs-add-clearfix-desktop;
+
+            & > .item {
+                @extend .abs-blocks-2columns;
+                margin-bottom: $indent__base;
+
+                &:nth-last-child(1),
+                &:nth-last-child(2) {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    //
+    //  Welcome block
+    //  ---------------------------------------------
+
+    .dashboard-welcome-toggler {
+        @extend .abs-visually-hidden-desktop;
+    }
+
+    .control.captcha-image {
+        .captcha-img {
+            margin: 0 $indent__s $indent__s 0;
+        }
+    }
+}
+
+.customer-address-form {
+    .field {
+        &.region {
+            .select-wrap {
+                /* Hide dropdown arrow as region displayed as text input */
+                display: none;
+            }
+        }
+    }
+}

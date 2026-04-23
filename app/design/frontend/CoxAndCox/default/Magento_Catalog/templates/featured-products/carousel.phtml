@@ -1,0 +1,27 @@
+<div class="featured">
+    <h3 class="featured__title"><?php echo $block->getTitle() ?></h3>
+    <div id="<?php echo $block->getIdentifier() ?>" <?php echo ($block->getProduct()) ? 'data-sku="'.$block->getProduct()->getSku().'"' : ""; ?> class="featured__list js-<?php echo $block->getJsClass() ?>"></div>
+    <script type="text/x-magento-init">
+    {
+        ".js-<?php echo $block->getJsClass() ?>": {
+            "slick-slider": {
+                "initializeOnEvent": "sliCarouselContentLoaded",
+                "lazyload": "ondemand",
+                "dots": true,
+                "arrows": false,
+                "slidesToShow": 5,
+                "slidesToScroll": 5,
+                "responsive": [
+                    {
+                        "breakpoint": 768,
+                        "settings": {
+                            "slidesToShow": 2,
+                            "slidesToScroll": 2
+                        }
+                    }
+                ]
+            }
+        }
+    }
+    </script>
+</div>

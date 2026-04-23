@@ -1,0 +1,229 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible GA4 / Google Tag Manager container initialisation (gtag path).
+ *
+ * Covers both account types exactly as the native gtag_ga.phtml does, but replaces
+ * RequireJS text/x-magento-init with inline vanilla JS.
+ *
+ * TYPE_TAG_MANAGER — replicates google-tag-manager.js (google-tag-manager module):
+ *   Same full behaviour as ga.phtml for the classic GTM path:
+ *   cookie restriction → dataLayer init → dlCurrencyCode → ordersData push →
+ *   GTM container load → gtm:inited CustomEvent → consent re-init.
+ *   Uses GtagGa::getOrdersDataArray() (GA4 purchase event format).
+ *
+ * TYPE_ANALYTICS4 — replicates Magento_GoogleGtag/js/google-analytics:
+ *   cookie restriction → if window.gtag already defined: config it only;
+ *   otherwise: load gtag.js, define gtag(), set developer id, config measurement ID.
+ *   If ordersTrackingData has a 'currency' key: fire GA4 purchase event via gtag().
+ *   Uses GtagGa::getOrdersTrackingData() and GtagGa::getPageTrackingData().
+ *
+ * Block class: Magento\GoogleTagManager\Block\GtagGa
+ *   (extends Magento\GoogleGtag\Block\Ga — has isCookieRestrictionModeEnabled,
+ *    getCurrentWebsiteId, getStoreCurrencyCode, getOrdersDataArray,
+ *    getOrdersTrackingData, getPageTrackingData)
+ * ViewModel: Magento\GoogleTagManager\ViewModel\TagManagerConfig (via view_model argument)
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Cookie\Helper\Cookie;
+use Magento\GoogleTagManager\Block\GtagGa;
+use Magento\GoogleTagManager\Model\Config\TagManagerConfig;
+use Magento\GoogleTagManager\ViewModel\TagManagerConfig as TagManagerConfigViewModel;
+
+/** @var GtagGa $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var TagManagerConfigViewModel $gtmConfig */
+$gtmConfig   = $block->getData('view_model');
+$accountType = $gtmConfig->getAccountType();
+$gtmId       = $gtmConfig->getContainerId();
+$ga4Id       = $gtmConfig->getMeasurementId();
+
+if (empty($gtmId) && empty($ga4Id)) {
+    return;
+}
+
+$isCookieRestrictionMode = (int)$block->isCookieRestrictionModeEnabled();
+$currentWebsite          = (int)$block->getCurrentWebsiteId();
+$cookieName              = Cookie::IS_USER_ALLOWED_SAVE_COOKIE;
+$storeCurrencyCode       = $block->getStoreCurrencyCode();
+
+switch ($accountType):
+
+    case TagManagerConfig::TYPE_TAG_MANAGER:
+        if (empty($gtmId)) { return; }
+
+        $ordersData = json_encode(
+            $block->getOrdersDataArray(),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+?>
+<!-- GOOGLE TAG MANAGER (GA4 path) -->
+<script>
+(function (config) {
+    'use strict';
+
+    var initialized = false;
+
+    function getCookieValue(name) {
+        var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name.replace(/([.*+?^=!:${}()|[\]/\\])/g, '\\$1') + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function loadGtm() {
+        if (initialized) { return; }
+        initialized = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.dlCurrencyCode = config.storeCurrencyCode;
+
+        if (config.ordersData && config.ordersData.length > 0) {
+            config.ordersData.forEach(function (order) {
+                window.dataLayer.push(order);
+            });
+        }
+
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l !== 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', config.gtmAccountId);
+
+        window.dispatchEvent(new CustomEvent('gtm:inited'));
+    }
+
+    function checkConsent() {
+        if (!config.isCookieRestrictionModeEnabled) {
+            loadGtm();
+            return;
+        }
+        var cookieValue = getCookieValue(config.cookieName);
+        if (cookieValue) {
+            try {
+                var allowedWebsites = JSON.parse(cookieValue);
+                if (allowedWebsites[config.currentWebsite] === 1) {
+                    loadGtm();
+                }
+            } catch (e) {}
+        }
+    }
+
+    checkConsent();
+    window.addEventListener('user-allowed-save-cookie', checkConsent, {once: true});
+
+})({
+    isCookieRestrictionModeEnabled: <?= $isCookieRestrictionMode ?>,
+    currentWebsite: <?= $currentWebsite ?>,
+    cookieName: '<?= $block->escapeJs($cookieName) ?>',
+    gtmAccountId: '<?= $block->escapeJs($gtmId) ?>',
+    storeCurrencyCode: '<?= $block->escapeJs($storeCurrencyCode) ?>',
+    ordersData: <?= /* @noEscape */ $ordersData ?>
+});
+</script>
+<!-- END GOOGLE TAG MANAGER (GA4 path) -->
+<?php
+        $hyvaCsp->registerInlineScript();
+        break;
+
+    case TagManagerConfig::TYPE_ANALYTICS4:
+        if (empty($ga4Id)) { return; }
+
+        // pageTrackingData: { measurementId, optPageUrl }
+        $pageTrackingData   = json_encode(
+            $block->getPageTrackingData($ga4Id),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+        // ordersTrackingData: { currency, products[], orders[] } — present only on success page
+        $ordersTrackingData = json_encode(
+            $block->getOrdersTrackingData(),
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+?>
+<!-- BEGIN GOOGLE ANALYTICS 4 CODE -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= $block->escapeHtmlAttr($ga4Id) ?>"></script>
+<script>
+(function (config) {
+    'use strict';
+
+    function getCookieValue(name) {
+        var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name.replace(/([.*+?^=!:${}()|[\]/\\])/g, '\\$1') + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function initGa4() {
+        var measurementId = config.pageTrackingData.measurementId;
+
+        if (window.gtag) {
+            // gtag.js already loaded (e.g. by GTM) — just configure
+            gtag('config', measurementId, {'anonymize_ip': true});
+
+        } else {
+            // Load gtag.js, define gtag(), configure — mirrors google-analytics.js else branch
+            (function (d, s, u) {
+                var script = d.createElement(s);
+                script.type = 'text/javascript';
+                script.async = true;
+                script.src = u;
+                d.head.insertBefore(script, d.head.children[0]);
+            })(document, 'script', 'https://www.googletagmanager.com/gtag/js?id=' + measurementId);
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('set', 'developer_id.dYjhlMD', true);
+            gtag('config', measurementId, {'anonymize_ip': true});
+        }
+
+        // Purchase event — only fires on the order success page when ordersTrackingData is populated
+        if (config.ordersTrackingData.hasOwnProperty('currency')) {
+            var purchaseObject = config.ordersTrackingData.orders[0];
+            purchaseObject['items'] = config.ordersTrackingData.products;
+            gtag('event', 'purchase', purchaseObject);
+        }
+    }
+
+    function checkConsent() {
+        if (!config.isCookieRestrictionModeEnabled) {
+            initGa4();
+            return;
+        }
+        var cookieValue = getCookieValue(config.cookieName);
+        if (cookieValue) {
+            try {
+                var allowedWebsites = JSON.parse(cookieValue);
+                if (allowedWebsites[config.currentWebsite] === 1) {
+                    initGa4();
+                }
+            } catch (e) {}
+        }
+    }
+
+    checkConsent();
+    window.addEventListener('user-allowed-save-cookie', checkConsent, {once: true});
+
+})({
+    isCookieRestrictionModeEnabled: <?= $isCookieRestrictionMode ?>,
+    currentWebsite: <?= $currentWebsite ?>,
+    cookieName: '<?= $block->escapeJs($cookieName) ?>',
+    pageTrackingData: <?= /* @noEscape */ $pageTrackingData ?>,
+    ordersTrackingData: <?= /* @noEscape */ $ordersTrackingData ?>
+});
+</script>
+<!-- END GOOGLE ANALYTICS 4 CODE -->
+<?php
+        $hyvaCsp->registerInlineScript();
+        break;
+
+endswitch;
+?>

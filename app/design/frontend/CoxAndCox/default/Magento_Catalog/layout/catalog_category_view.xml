@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="page.main.title" remove="true" />
+        <referenceContainer name="page.wrapper">
+            <!-- Block acts as 'wrapper' for container -->
+            <block class="Magento\Framework\View\Element\Template"
+                name="category.top.block"
+                template="Magento_Theme::cms/top.phtml"
+                before="main.content">
+                <!-- Add container to top of page for CMS blocks -->
+                <!-- Used container instead of block because referenceBlock cannot be used in CMS layout updates -->
+                <container name="category.top.container" />
+            </block>
+        </referenceContainer>
+        <referenceBlock name="category.product.addto.wishlist" remove="true" />
+        <move element="catalog.price.slider" destination="category.products.list" as="priceSlider" />
+        <move element="sibling.categories" destination="main" before="-" />
+    </body>
+</page>

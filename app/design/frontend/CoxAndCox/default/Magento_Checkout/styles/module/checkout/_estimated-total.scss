@@ -1,0 +1,49 @@
+//
+//  Checkout Estimated Total
+//  _____________________________________________
+
+.opc-estimated-wrapper {
+    @extend .abs-add-clearfix;
+    @extend .abs-no-display-desktop;
+    border-bottom: $border-width__base solid $color-gray97;
+    margin: -21px -15px 15px;
+    padding: 18px 15px;
+
+    .estimated-block {
+        font-size: $checkout-step-title-mobile__font-size;
+        float: left;
+
+        .estimated-label {
+            display: block;
+            margin: 0 0 $indent__xs;
+        }
+    }
+
+    .minicart-wrapper {
+        position: static;
+        float: right;
+        margin: 20px 10px 0 0;
+
+        .action {
+            &.showcart {
+                background: transparent;
+                border: none;
+                position: relative;
+
+                &:before {
+                    color: $primary__color;
+                }
+            }
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .opc-estimated-wrapper {
+        display: none;
+    }
+}

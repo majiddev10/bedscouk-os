@@ -1,0 +1,45 @@
+<?php
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+?>
+<div class="newsletter-container">
+    <div class="block newsletter">
+        <div class="title"><strong>Newsletter</strong></div>
+        <div class="content">
+            <h3 class="newsletter__title">
+                <label class="label" for="newsletter"><span><?php /* @escapeNotVerified */ echo __('Sign Up To Our Newsletter') ?></span></label>
+            </h3>
+            <h4 class="newsletter__title subtitle">
+                <a href="#"><?php echo $block->escapeHtml(__('Read our privacy policy')) ?></a>
+            </h4>
+            <form class="form subscribe"
+                novalidate
+                action="<?php /* @escapeNotVerified */ echo $block->getFormActionUrl() ?>"
+                method="post"
+                data-mage-init='{"validation": {"errorClass": "mage-error"}}'
+                id="newsletter-validate-detail">
+                <div class="field newsletter">
+                    <div class="control">
+                        <input name="email" type="email" id="newsletter"
+                                    placeholder="<?php /* @escapeNotVerified */ echo __('name@emailaddress.co.uk') ?>"
+                                    data-validate="{required:true, 'validate-email':true}"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="action subscribe primary" title="<?php /* @escapeNotVerified */ echo __('Subscribe') ?>" type="submit">
+                        <span><?php /* @escapeNotVerified */ echo __('Sign Up') ?></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="trustpilot-footer-container">
+        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('trustpilot-block-footer')->toHtml(); ?>
+    </div>
+</div>

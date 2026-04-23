@@ -1,0 +1,9 @@
+.fotorama__nav-wrap--vertical {
+    &.fotorama__nav-wrap {
+        position: absolute;
+        display: inline-block;
+        top: 0;
+        right: 0;
+        background: $page__background-color;
+    }
+}

@@ -1,0 +1,238 @@
+<?php
+declare(strict_types=1);
+/**
+ * Hyvä-compatible GTM cart event tracking.
+ *
+ * Replicates the behaviour of google-analytics-universal-cart.js without RequireJS/jQuery:
+ *
+ *  parseAddToCartCookies  — reads add_to_cart cookie, formats products via formatProductsArray,
+ *                           pushes addToCart ecommerce event to dataLayer.
+ *  parseRemoveFromCartCookies — same pattern for remove_from_cart cookie.
+ *  parseAddToCartAdvanced — reads advanced cookie, fetches product data from /gtm/index/get,
+ *                           pushes addToCart event.
+ *
+ * formatProductsArray mirrors the native JS: maps sku|id, name, price, qty to the
+ * standard GA ecommerce product schema {id, name, price, quantity}.
+ *
+ * window.dlCurrencyCode is set by ga.phtml; PHP fallback used if GTM not yet init'd.
+ *
+ * Block class: Magento\GoogleTagManager\Block\Ga
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\GoogleTagManager\Block\Ga;
+use Magento\GoogleTagManager\Helper\CookieData;
+use Magento\GoogleTagManager\Model\Config\TagManagerConfig;
+
+/** @var Ga $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+?>
+<script>
+(function (config) {
+    'use strict';
+
+    if (window.__gtmCartTracked) { return; }
+    window.__gtmCartTracked = true;
+
+    // Prefer the currency set by ga.phtml at runtime; fall back to PHP value.
+    var currencyCode = window.dlCurrencyCode || config.currencyCode;
+
+    function getCookie(name) {
+        var cookie = ' ' + document.cookie,
+            search = ' ' + name + '=',
+            offset = cookie.indexOf(search),
+            end;
+
+        if (offset === -1) { return null; }
+        offset += search.length;
+        end = cookie.indexOf(';', offset);
+        if (end === -1) { end = cookie.length; }
+        return decodeURI(cookie.substring(offset, end));
+    }
+
+    function delCookie(name) {
+        document.cookie = name + '=; path=/; expires=' + new Date(0).toUTCString();
+    }
+
+    /**
+     * Mirrors GoogleAnalyticsUniversalCart.formatProductsArray.
+     * Input items have: sku|id, name, price, qty.
+     * Output items have: id, name, price (4 sig figs), quantity (4 sig figs).
+     */
+    function formatProductsArray(products) {
+        return products.map(function (item) {
+            return {
+                id:       item.sku || item.id,
+                name:     item.name,
+                price:    Number(Number(item.price).toPrecision(4)),
+                quantity: Number(Number(item.qty).toPrecision(4))
+            };
+        });
+    }
+
+    window.dataLayer = window.dataLayer || [];
+
+    // --- parseAddToCartCookies ---
+    var addRaw = getCookie(config.cookieAddToCart);
+    if (addRaw) {
+        try {
+            var addProducts = formatProductsArray(JSON.parse(decodeURIComponent(addRaw)));
+            if (addProducts.length) {
+                window.dataLayer.push({
+                    event: 'addToCart',
+                    ecommerce: {
+                        currencyCode: currencyCode,
+                        add: { products: addProducts }
+                    }
+                });
+            }
+        } catch (e) {}
+        delCookie(config.cookieAddToCart);
+    }
+
+    // --- parseRemoveFromCartCookies ---
+    var removeRaw = getCookie(config.cookieRemoveFromCart);
+    if (removeRaw) {
+        try {
+            var removeProducts = formatProductsArray(JSON.parse(decodeURIComponent(removeRaw)));
+            if (removeProducts.length) {
+                window.dataLayer.push({
+                    event: 'removeFromCart',
+                    ecommerce: {
+                        currencyCode: currencyCode,
+                        remove: { products: removeProducts }
+                    }
+                });
+            }
+        } catch (e) {}
+        delCookie(config.cookieRemoveFromCart);
+    }
+
+    // --- parseAddToCartAdvanced ---
+    var advancedRaw = getCookie(config.advancedAddToCart);
+    if (advancedRaw) {
+        delCookie(config.advancedAddToCart);
+        fetch('/gtm/index/get', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ add_to_cart_advanced: true })
+        })
+        .then(function (r) { return r.text(); })
+        .then(function (response) {
+            try {
+                var advProducts = formatProductsArray(JSON.parse(decodeURIComponent(response)));
+                if (advProducts.length) {
+                    window.dataLayer.push({
+                        event: 'addToCart',
+                        ecommerce: {
+                            currencyCode: window.dlCurrencyCode || config.currencyCode,
+                            add: { products: advProducts }
+                        }
+                    });
+                }
+            } catch (e) {}
+        });
+    }
+
+})({
+    currencyCode:        '<?= $block->escapeJs($block->getStoreCurrencyCode()) ?>',
+    cookieAddToCart:     '<?= $block->escapeJs(TagManagerConfig::GOOGLE_ANALYTICS_COOKIE_NAME) ?>',
+    cookieRemoveFromCart:'<?= $block->escapeJs(TagManagerConfig::GOOGLE_ANALYTICS_COOKIE_REMOVE_FROM_CART) ?>',
+    advancedAddToCart:   '<?= $block->escapeJs(CookieData::GOOGLE_ANALYTICS_COOKIE_ADVANCED_NAME) ?>'
+});
+
+// Listen for Hyvä add-to-cart event dispatched by FocusHyva_QuickCart addtocart.phtml.
+// Mirrors what Luma's google-tag-manager-cart.js does via the ajax:addToCart jQuery event.
+window.addEventListener('ajax:addToCart', function (e) {
+    var products = e.detail && e.detail.products;
+    if (!products || !products.length) { return; }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'addToCart',
+        ecommerce: {
+            currencyCode: window.dlCurrencyCode || '<?= $block->escapeJs($block->getStoreCurrencyCode()) ?>',
+            add: { products: products }
+        }
+    });
+});
+
+// Listen for Hyvä remove-from-cart event dispatched by FocusHyva_QuickCart cart-drawer.phtml.
+// Handles AJAX removes from the QuickCart drawer (cookie mechanism is skipped for XHR).
+window.addEventListener('ajax:removeFromCart', function (e) {
+    var products = e.detail && e.detail.products;
+    if (!products || !products.length) { return; }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'removeFromCart',
+        ecommerce: {
+            currencyCode: window.dlCurrencyCode || '<?= $block->escapeJs($block->getStoreCurrencyCode()) ?>',
+            remove: { products: products }
+        }
+    });
+});
+
+// productClick tracking — mirrors google-analytics-universal.js bindImpressionClick() without jQuery/RequireJS.
+// Reads product data from the productImpression event already pushed by impression.phtml.
+// Supports: PLP (.products.wrapper), Related (.products-related), Upsell (.products-upsell).
+(function () {
+    var listContainers = [
+        { selector: '.products.wrapper',  list: 'Catalog Page'       },
+        { selector: '.products-related',  list: 'Related Products'   },
+        { selector: '.products-upsell',   list: 'Up-sell Products'   },
+        { selector: '.products-crosssell',list: 'Cross-sell Products'}
+    ];
+
+    function findProductData(link) {
+        for (var i = 0; i < listContainers.length; i++) {
+            var def = listContainers[i];
+            var container = document.querySelector(def.selector);
+            if (!container || !container.contains(link)) continue;
+
+            var links = Array.from(container.querySelectorAll('a.product-item-link'));
+            var idx = links.indexOf(link);
+            if (idx === -1) continue;
+
+            // Find the matching productImpression push for this list
+            var dl = window.dataLayer || [];
+            for (var j = 0; j < dl.length; j++) {
+                var entry = dl[j];
+                if (entry.event === 'productImpression' &&
+                    entry.ecommerce && entry.ecommerce.impressions &&
+                    entry.ecommerce.impressions[0] &&
+                    entry.ecommerce.impressions[0].list === def.list) {
+                    return entry.ecommerce.impressions[idx] || null;
+                }
+            }
+        }
+        return null;
+    }
+
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a.product-item-link');
+        if (!link) return;
+        var product = findProductData(link);
+        if (!product) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'productClick',
+            ecommerce: {
+                click: {
+                    actionField: { list: product.list },
+                    products: [{
+                        id:       product.id,
+                        name:     product.name,
+                        list:     product.list,
+                        position: String(product.position),
+                        category: product.category
+                    }]
+                }
+            }
+        });
+    });
+})();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

@@ -1,0 +1,67 @@
+.table.grouped {
+    @include lib-table-bordered($_table_type: horizontal);
+
+    & > thead > tr > th {
+        border-bottom: 0;
+    }
+
+    .product-item-name {
+        font-weight: $font-weight__regular;
+        display: inline;
+    }
+
+    .price-box {
+        display: inline;
+        padding-left: $indent__s;
+
+        &:before,
+        &:after {
+            /* Ugly removal of clearfix styles */
+            display: none;
+        }
+    }
+
+    .grouped-availability-sku {
+        margin-top: $indent__xs;
+    }
+
+    .price-box {
+        .price {
+            font-size: $font-size__base;
+        }
+    }
+
+    .control {
+        .qty {
+            @extend .abs-input-qty;
+        }
+    }
+
+    .stock.unavailable {
+        font-weight: normal;
+        margin: 0;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .row-tier-price {
+        td {
+            border-top: 0;
+        }
+
+        .prices-tier {
+            margin: 0 -10px 10px;
+        }
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+
+@include min-screen($screen__m) {
+    .table.grouped {
+        // Move PDP table up a little on desktop
+        margin: -40px 0 0;
+    }
+}

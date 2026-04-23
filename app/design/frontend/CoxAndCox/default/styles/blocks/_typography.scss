@@ -1,0 +1,41 @@
+.items {
+    @include lib-list-reset-styles();
+}
+
+.lg-text {
+    font-size: 18px;
+    line-height: 28px;
+}
+.md-text {
+    font-size: 16px;
+    line-height: 26px;
+}
+.sm-text {
+    font-size: 12px;
+    line-height: 14px;
+}
+
+//
+//    Desktop
+//--------------------------------------
+
+@include min-screen($screen__m) {
+    h1 {
+        font-size: $h1__font-size-desktop;
+        margin-bottom: $h1__margin-bottom__desktop;
+    }
+    h2 {
+        font-size: $h2__font-size-desktop;
+    }
+    .lg-text {
+        font-size: 22px;
+        line-height: 32px;
+    }
+    .md-text {
+        font-size: 18px;
+        line-height: 29px;
+    }
+    .sm-text {
+        line-height: 22px;
+    }
+}

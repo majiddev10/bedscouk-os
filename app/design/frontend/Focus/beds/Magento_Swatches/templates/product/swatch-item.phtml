@@ -1,0 +1,109 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Swatches\ViewModel\Product\Renderer\Configurable as ConfigurableViewModel;
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ConfigurableViewModel $configurableViewModel */
+$configurableViewModel = $viewModels->require(ConfigurableViewModel::class);
+
+$productId = $block->getProductId();
+$attributeId = $block->getAttributeId();
+
+if (!$productId || !$attributeId) {
+    return '';
+}
+?>
+
+<div x-id="['attribute-option-<?= (int) $productId ?>-'+item.id]"
+     x-show="optionIsEnabled(<?= (int) $attributeId ?>, item.id)"
+     class="shrink-0">
+    <template x-if="optionIsEnabled(<?= (int) $attributeId ?>, item.id) && optionIsActive(<?= (int) $attributeId ?>, item.id)">
+        <label
+            :for="$id('attribute-option-<?= (int) $productId ?>-'+item.id)"
+            class="swatch-option m-0 text-secondary-900 relative hover:shadow-sm text-xs font-bold items-center rounded cursor-pointer select-none bg-white product-option-value-label min-h-12.5"
+            :class="{
+                'border-secondary-darker border-2':
+                    (!isTextSwatch(<?= (int) $attributeId ?>, item.id) && selectedValues[<?= (int)$attributeId ?>] === item.id),
+                'border-0 bg-[#FFEEE0]!':
+                    (isTextSwatch(<?= (int) $attributeId ?>, item.id) && selectedValues[<?= (int)$attributeId ?>] === item.id),
+                'border-secondary-200 hover:border-secondary-darker':
+                    (selectedValues[<?= (int)$attributeId ?>] !== item.id),
+                'w-17 h-17 p-0' : !isTextSwatch(<?= (int) $attributeId ?>, item.id),
+                'border-secondary-darker' : focusedLabel === item.id
+            }"
+            :style="getSwatchBackgroundStyle('<?= (int) $attributeId ?>',item.id)"
+            <?php if ($configurableViewModel->getShowSwatchTooltip()): ?>
+                @mouseenter.self="activeTooltipItem = {
+                    attribute: '<?= (int) $attributeId ?>',
+                    item: item.id,
+                    index
+                }; tooltipPositionElement = $event.target;"
+                @mouseleave.self="activeTooltipItem = false"
+            <?php endif; ?>
+        >
+            <input
+                :id="$id('attribute-option-<?= (int) $productId ?>-'+item.id)"
+                :value="item.id"
+                name="super_attribute[<?= (int) $attributeId ?>]"
+                type="radio"
+                class="inline-block absolute p-0 border-0 focus:border-0 focus:ring-0 product-option-value-input"
+                style="z-index:-1"
+                x-on:focus="focusLabel(item.id)"
+                x-on:blur="blurLabel()"
+                x-on:change="changeOption(<?= (int) $attributeId ?>, $event.target.value)"
+                x-on:click="clearOptionIfActive(<?= (int) $attributeId ?>, item.id)"
+                x-model="selectedValues[<?= (int) $attributeId ?>]"
+                :required="getAllowedAttributeOptions(<?= (int) $attributeId ?>).filter(
+                    attributeOption => selectedValues[attributeOption]
+                ).length === 0"
+                :aria-label="getSwatchText(<?= $escaper->escapeHtmlAttr($attributeId) ?>, item.id)"
+                aria-describedby="attribute-label-<?= $escaper->escapeHtmlAttr($productId . '-' . $attributeId) ?>"
+            >
+            <template x-if="isTextSwatch(<?= (int) $attributeId ?>, item.id)">
+                <div
+                    x-html="getSwatchText(<?= (int) $attributeId ?>, item.id)"
+                    class="pointer-events-none select-none text-center"
+                    aria-hidden="true"
+                ></div>
+            </template>
+            <template x-if="$store.divanMostPopular && $store.divanMostPopular.ids.includes(String(item.id))">
+                <span class="most-popular-label absolute bottom-0 inset-x-0 text-center text-tiny font-medium text-white bg-primary pt-0.5 pb-1 rounded-b-sm whitespace-nowrap leading-tight"
+                      x-text="$store.divanMostPopular.text || 'Most Popular'">
+                </span>
+            </template>
+        </label>
+    </template>
+
+    <template x-if="optionIsEnabled(<?= (int) $attributeId ?>, item.id) && !optionIsActive(<?= (int) $attributeId ?>, item.id)">
+        <div
+            class="swatch-option m-0 text-secondary-900 opacity-90 relative shadow-xs text-xs font-bold items-center rounded cursor-not-allowed select-none bg-white product-option-value-label min-h-12.5 border-gray-300"
+            :class="{
+                'w-17 h-17 p-0' : !isTextSwatch(<?= (int) $attributeId ?>, item.id),
+            }"
+            :style="getSwatchBackgroundStyle('<?= (int) $attributeId ?>',item.id)"
+        >
+            <div x-html="getSwatchText(<?= (int) $attributeId ?>, item.id)"
+                 class="pointer-events-none select-none text-center"
+                 :class="{ 'sr-only' : !isTextSwatch(<?= (int) $attributeId ?>, item.id) }"
+            ></div>
+            <svg class="absolute inset-0 w-full h-full text-red-500 bg-white/25">
+                <line x1="0" y1="100%" x2="100%" y2="0" class="stroke-current" stroke-width="6"></line>
+            </svg>
+        </div>
+    </template>
+</div>

@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @copyright Copyright (c) 2024 Magebit, Ltd. (https://magebit.com/)
+ * @author    Magebit <info@magebit.com>
+ * @license   MIT
+ */
+ -->
+<view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <media>
+        <images module="Magento_Catalog">
+            <image id="new_products_content_widget_grid" type="small_image">
+                <width>600</width>
+                <height>600</height>
+            </image>
+            <image id="new_products_content_widget_list" type="small_image">
+                <width>600</width>
+                <height>600</height>
+            </image>
+            <image id="related_products_list" type="small_image">
+                <width>600</width>
+                <height>600</height>
+            </image>
+            <image id="category_page_grid" type="small_image">
+                <width>600</width>
+                <height>600</height>
+            </image>
+            <image id="category_page_list" type="small_image">
+                <width>600</width>
+                <height>600</height>
+            </image>
+            <image id="product_page_image_small" type="small_image">
+                <width>70</width>
+                <height>70</height>
+            </image>
+            <image id="product_page_image_medium" type="image">
+                <width>880</width>
+                <height>880</height>
+            </image>
+            <image id="product_page_image_large" type="image">
+                <width>1409</width>
+                <height>1620</height>
+            </image>
+            <image id="accessories_modal_greeting" type="small_image">
+                <width>380</width>
+                <height>332</height>
+                <frame>false</frame>
+            </image>
+            <image id="swatch_image" type="swatch_image">
+                <width>68</width>
+                <height>68</height>
+            </image>
+            <image id="swatch_image_base" type="swatch_image">
+                <width>68</width>
+                <height>68</height>
+            </image>
+        </images>
+    </media>
+</view>
