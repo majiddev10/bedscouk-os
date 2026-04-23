@@ -1,0 +1,1053 @@
+.view-info-popup-main-parent .mattress-addon-night-ribbon {
+    position: absolute;
+    left: 0;
+    top: 2rem;
+    z-index: 2;
+    padding: clamp(4px, 0.8vw, 6px) clamp(8px, 1.6vw, 12px);
+    border-radius: 0 3px 3px 0;
+    color: #fff;
+    font-family: "Gill Sans Nova", "Gill Sans", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    box-shadow: 0 0 3px #00000087;
+    max-width: calc(100% - 12px);
+    white-space: normal;
+    background-color: rgb(80, 80, 80);
+    border: 1px solid rgb(80, 80, 80);
+    display: flex;
+    align-items: center;
+}
+
+.mattress-addon-night-ribbon {
+    font-size: 10px;
+    text-align: center;
+    background-color: rgb(80, 80, 80);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: white;
+    font-weight: 700;
+}
+
+.mattress-addon-product-image.no-border {
+    border-bottom: none !important;
+}
+
+.mattress-addon-product-image {
+    display: block;
+}
+
+.mattress-addon-most-popular {
+    background-color: #A02341;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 0;
+    border-radius: 0px 0px 10px 10px;
+    font-family: gill sans nova;
+}
+
+.mattress-addon-image-wrapper img {
+    border-radius: unset !important;
+}
+
+.pop-description-below {
+    background-color: #A02341;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px 12px 20px 12px;
+}
+
+.pop-description-below p {
+    font-family: gill sans nova;
+    margin: 0;
+    color: #fff;
+}
+
+.pop-description-below p strong {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.catalog-product-view .field .label {
+    display: none !important;
+}
+
+.catalog-product-view .field .control .select-wrap {
+    display: none !important;
+}
+
+.catalog-product-view .selected-mattress-item p,
+.catalog-product-view .selected-mattress-item a,
+.catalog-product-view .selected-mattress-item div {
+    font-family: 'Gill Sans Nova';
+}
+
+.catalog-product-view .selected-mattress-item {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    border-radius: 5px;
+    padding: 15px 10px !important;
+    border: 1px solid #e7e7e7;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.catalog-product-view .selected-mattress-icon svg {
+    max-width: 30px;
+    max-height: 30px;
+}
+
+.catalog-product-view .selected-mattress-actions {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-left: 15px;
+}
+
+.catalog-product-view .selected-mattress-para p {
+    margin: 0;
+}
+
+.catalog-product-view .selected-mattress-para {
+    margin-left: 1.5rem;
+}
+
+.catalog-product-view .selected-mattress-actions a {
+    width: 70px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    border-radius: 5px;
+    outline: none;
+    border: none !important;
+    font-size: 14px;
+}
+
+.catalog-product-view .selected-mattress-actions .remove-mattress-btn {
+    background-color: transparent;
+    color: #505050 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    order: 2;
+    padding: 0 !important;
+    height: fit-content !important;
+}
+
+.catalog-product-view .selected-mattress-actions .remove-mattress-btn:hover {
+    text-decoration-thickness: 2px !important;
+}
+
+.catalog-product-view .selected-mattress-actions .change-mattress-btn {
+    height: 30px;
+    padding: 8px;
+    background-color: #505050;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.catalog-product-view .selected-mattress-actions .change-mattress-btn:hover {
+    background: #464545e6;
+}
+
+.mattress-addon-product-item>.mattress-addon-product-price {
+    display: none;
+}
+
+.view-info-popup-container h2,
+.view-info-popup-container h4,
+.view-info-popup-container li,
+.view-info-popup-container div {
+    font-family: 'Gill Sans Nova';
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item>p {
+    display: none;
+}
+
+.view-info-popup-main-parent {
+    padding-bottom: 2rem;
+}
+
+.view-info-popup-content .view-info-popup-product-reasons-to-buy>h4 {
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 1.25rem;
+}
+
+.view-info-popup-content .view-info-popup-product-reasons-to-buy ul {
+    padding-left: 0 !important;
+}
+
+.view-info-popup-content .view-info-popup-product-reasons-to-buy ul li {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: #444;
+    position: relative;
+    list-style: none;
+    padding-left: 2.25rem;
+    margin-block: 0.75rem;
+}
+
+.view-info-popup-content .view-info-popup-product-reasons-to-buy ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    color: #444;
+    font-size: 14px;
+}
+
+.view-info-popup-content .view-info-popup-product-reasons-to-buy ul li::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.view-info-popup-main-parent .view-info-popup-product-price {
+    padding-inline: 2rem;
+    margin-top: 1.4rem;
+}
+
+.view-info-popup-main-parent .mattress-addon-prices-main-container {
+    font-size: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.view-info-popup-main-parent .mattress-addon-regular-price {
+    font-size: 19px;
+    font-weight: 500 !important;
+    opacity: 0.7;
+    order: 1;
+}
+
+.view-info-popup-main-parent .mattress-addon-prices-main-container .mattress-addon-special-price {
+    color: #c92222 !important;
+}
+
+.view-info-popup-main-parent .mattress-addon-savings-main {
+    background: #bb2649;
+    color: #fff !important;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600 !important;
+    margin-top: 0px;
+}
+
+.view-info-popup-product-price .mattress-addon-savings-main span {
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 600 !important;
+}
+
+.catalog-product-view {
+    min-height: 100%;
+    height: unset;
+}
+
+.catalog-product-view:has(.view-info-popup-container) {
+    position: fixed;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+    text-transform: capitalize;
+}
+
+.catalog-product-view .addon-btn-popup-modal a {
+    max-height: 54px;
+}
+
+.catalog-product-view .addon-btn-popup-modal a span svg {
+    width: 30px;
+    height: 30px;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    font-family: 'Gill Sans Nova';
+    align-items: start;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details .mattress-addon-view-info {
+    font-size: 13px;
+    text-decoration: underline;
+    width: fit-content;
+    font-weight: 400;
+    margin-top: 0.25rem;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p .mattress-addon-prices-main-container {
+    gap: 8px;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p span .mattress-addon-regular-price {
+    order: 2;
+    font-size: 0.95rem;
+    font-weight: 500 !important;
+    color: #444;
+    opacity: 0.7;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p .mattress-addon-savings-main {
+    gap: 5px;
+    background: #bb2649;
+    color: #fff !important;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600 !important;
+    margin-top: 2px;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p .mattress-addon-savings-main .mattress-addon-savings {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p span {
+    display: flex;
+    width: fit-content;
+    letter-spacing: 0.3px;
+    align-items: center;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details p .mattress-addon-special-price {
+    font-size: 1.2rem !important;
+    color: #c92222 !important;
+}
+
+.catalog-product-view .addon-btn-popup-modal a:hover {
+    background: #fce8da;
+}
+
+.catalog-product-view .mattress-addon-popup-info-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn::-webkit-scrollbar {
+    width: 8px;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+    border: 2px solid #fff;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn::-webkit-scrollbar-track:hover {
+    background-color: #ddd;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn {
+    scrollbar-width: thin;
+    scrollbar-color: #795548 #f1f1f1;
+    z-index: 99998 !important;
+}
+
+.catalog-product-view .swatch-opt .swatch-attribute.divan_colour {
+    order: -1;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn.active {
+    opacity: 1 !important;
+}
+
+.mattress-addon-regular-price {
+    text-decoration: line-through;
+}
+
+.mattress-addon-special-price {
+    font-weight: bold;
+}
+
+.mattress-addon-savings {
+    color: red;
+}
+
+.view-info-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.view-info-popup-container {
+    position: fixed;
+    max-width: 100vw;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    transform: unset;
+    padding: 0;
+    bottom: 0;
+    background: unset;
+    overflow-y: scroll;
+    padding-top: 8vh;
+    display: flex;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    margin: auto;
+    z-index: 99999;
+}
+
+.view-info-popup-main-parent {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    max-width: 850px;
+    width: 100%;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    margin: auto;
+    will-change: tranfrom, opacity;
+    animation: hello 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.view-info-popup-main-parent p,
+.view-info-popup-main-parent div {
+    font-family: 'Gill Sans Nova' !important;
+}
+
+@keyframes hello {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.view-info-popup-product-image {
+    height: 425px !important;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 8px;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.view-info-popup-main-parent p {
+    font-size: 1rem;
+    color: #444;
+}
+
+.view-info-popup-content,
+.view-info-popup-header h2 {
+    position: relative;
+    padding-inline: 1.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    overflow: hidden;
+}
+
+.view-info-popup-header h2::after {
+    position: absolute;
+    content: '';
+    width: calc(100% - 2.5rem);
+    height: 1px;
+    background: #ccc;
+    bottom: 0;
+    left: 1.25rem;
+}
+
+.view-info-popup-close:hover {
+    background: #00000047;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+}
+
+.view-info-popup-header {
+    text-align: left;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.view-info-popup-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.view-info-popup-close {
+    background: #00000017;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.6rem;
+    color: white;
+    box-shadow: 0 0 2px #ccc;
+    border-radius: 100vmax;
+    padding: 10px 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-info-popup-content {
+    text-align: center;
+}
+
+.view-info-popup-product-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.view-info-popup-product-price {
+    font-size: 19px;
+    color: #333;
+    text-align: left;
+    font-weight: 600;
+}
+
+.view-info-popup-product-reasons-to-buy {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #777;
+    text-align: left;
+}
+
+
+
+.addon-slide-over-content {
+    background: #fff;
+    margin-left: 48%;
+    padding: 40px;
+    width: 50%;
+    position: relative;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-btn {
+    position: absolute;
+    top: 45px;
+    right: 10%;
+    font-size: 24px;
+    cursor: pointer;
+    color: #000;
+}
+
+.addon-btn-popup-modal a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #E9E7E2;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.3s ease;
+    text-decoration: none;
+}
+
+.addon-btn-popup-modal a:hover {
+    background: #F1F1ED;
+}
+
+.addon-btn-popup-modal img {
+    width: 55px;
+    height: 46px;
+    margin-right: 5px;
+    border-radius: 3px;
+}
+
+.popup-third-image {
+    position: relative;
+    width: 55px;
+    height: 46px;
+}
+
+.popup-third-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.popup-third-image .third-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 14px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.shop-the-look-btn {
+    font-size: 16px;
+    color: #0a0a0a;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 500;
+    padding: 5px;
+}
+
+i.fa-solid.fa-mattress-pillow {
+    padding-right: 10px;
+}
+
+i.fa.fa-angle-right {
+    padding-left: 420px;
+}
+
+.mattress-addon-product-item img {
+    width: 260px;
+}
+
+.catalog-product-view .addon-btn-popup-modal {
+    width: 100%;
+    margin-block: 10px 25px;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .popup-add-to-cart-btn:hover {
+    cursor: pointer;
+}
+
+.mattress-addon-modal-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s 0.8s;
+}
+
+.mattress-addon-modal-wrapper.active {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn {
+    z-index: 9999;
+    height: 100vh;
+    overflow-x: hidden;
+    display: block !important;
+    opacity: 0 !important;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    background: #fff;
+    right: 0;
+    transform: translateX(100%);
+    transition: transform 0.8s ease-in-out, opacity 0.4s ease-in-out;
+    max-width: 550px;
+    left: unset !important;
+    position: fixed;
+    top: 0;
+}
+
+.catalog-product-view .addon-btn-popup-modal a {
+    box-sizing: border-box;
+    border-radius: 10px;
+    border-color: #dadada;
+    box-sizing: border-box;
+}
+
+.catalog-product-view #slideOverBtn .addon-slide-over-content .mattress-addon-product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.catalog-product-view .addon-btn-popup-modal a:hover {
+    border: 1px solid #999;
+    background: #ffffff;
+}
+
+.catalog-product-view .overlay {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    background: #00000080;
+    top: 0;
+    left: 0;
+    z-index: 1020;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.catalog-product-view .overlay.active {
+    opacity: 1;
+}
+
+.catalog-product-view .addon-btn-popup-modal a span {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Gill Sans Nova';
+    box-sizing: border-box;
+    margin-inline: 0;
+}
+
+.catalog-product-view .addon-btn-popup-modal a span i:nth-child(2) {
+    margin-left: auto;
+    padding-left: 0;
+}
+
+.catalog-product-view .slide-over-btn#slideOverBtn.active {
+    opacity: 1 !important;
+    transform: translateX(0);
+    left: unset !important;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.catalog-product-view #slideOverBtn .addon-slide-over-content {
+    padding-top: 1rem;
+    width: 100%;
+    max-width: 550px;
+    margin: 0;
+    height: auto;
+    box-shadow: unset !important;
+    box-sizing: border-box;
+    padding-inline: 0.75rem;
+}
+
+.catalog-product-view #slideOverBtn .addon-slide-over-content .close-btn {
+    top: 7px;
+    font-size: 2.5rem;
+    right: 1rem;
+}
+
+.catalog-product-view #slideOverBtn .addon-slide-over-content h2 {
+    font-family: 'Gill Sans Nova';
+    margin-bottom: 2.5rem;
+    font-size: 15px !important;
+    font-weight: bold;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item {
+    display: flex;
+    justify-content: start;
+    gap: 1rem;
+    border: 1px solid #cccccc78;
+    padding: 0.75rem;
+    border-radius: 5px;
+    max-width: 100%;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-product-image {
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+    object-fit: cover;
+    border: 2px solid #838383;
+    box-sizing: border-box;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details p {
+    font-family: 'Gill Sans Nova';
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details .mattress-addon-popup-details {
+    display: flex;
+    max-width: 225px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+    font-size: 14px;
+    font-family: 'Gill Sans Nova';
+    font-weight: 700;
+    margin: 0;
+    line-height: normal;
+    max-width: calc(100% - 57px);
+}
+
+.catalog-product-view #slideOverBtn .mattress-addon-product-item .popup-add-to-cart-btn {
+    max-height: 36px;
+    min-width: 81px;
+    font-weight: 600;
+    text-transform: capitalize;
+    box-sizing: border-box;
+    margin: 0 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Gill Sans Nova';
+    background: #434D5B;
+    height: fit-content;
+    padding: 0.75rem;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    margin-left: auto;
+    text-decoration: none;
+}
+
+@media screen and (min-width: 992px) {
+    .catalog-product-view .mattress-addon-popup-info-details {
+        min-width: 215px;
+        max-width: 215px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+
+    .catalog-product-view .slide-over-btn#slideOverBtn {
+        min-width: 100%;
+        right: 0;
+        transform: translateY(100%);
+        transition: transform 0.8s ease-in-out, opacity 0.4s ease-in-out;
+        height: calc(100vh - 70px);
+        top: 70px;
+        position: fixed;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .popup-add-to-cart-btn {
+        min-width: 100% !important;
+    }
+
+    .catalog-product-view #slideOverBtn.active {
+        left: 0;
+        transform: translateY(0);
+        opacity: 1 !important;
+    }
+
+    .catalog-product-view #slideOverBtn .addon-slide-over-content {
+        min-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item {
+        flex-wrap: wrap;
+    }
+
+    .mattress-addon-image-wrapper {
+        width: 33%;
+        max-width: 304px;
+        margin-bottom: 1.25rem;
+    }
+
+    .mattress-addon-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details {
+        flex: 1;
+        position: relative;
+        max-width: unset;
+    }
+
+    .catalog-product-view .mattress-addon-popup-info-details .mattress-addon-view-info {
+        position: absolute;
+        right: 0;
+        margin: 0;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .popup-add-to-cart-btn {
+        min-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .view-info-popup-product-image {
+        max-height: 300px !important;
+    }
+}
+
+@media screen and (min-width: 400px) and (max-width: 480px) {
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details p {
+        bottom: 45% !important;
+        left: 37.5%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mattress-addon-night-ribbon span {
+        font-size: 10px;
+        font-size: clamp(6px, 2vw, 10px);
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+        font-size: 13px;
+        margin-bottom: 0.25rem;
+    }
+
+    .catalog-product-view .selected-mattress-para p {
+        font-size: 14px;
+    }
+
+    .catalog-product-view .selected-mattress-actions a {
+        font-size: 13px;
+    }
+
+    .mattress-addon-product-item>.mattress-addon-product-price {
+        display: flex;
+    }
+
+    .mattress-addon-popup-info-details .mattress-addon-product-price {
+        display: none !important;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details {
+        min-width: 100%;
+    }
+
+    .mattress-addon-product-item>p {
+        font-family: 'Gill Sans Nova';
+        font-weight: 600;
+    }
+
+    .mattress-addon-product-item .mattress-addon-regular-price {
+        font-weight: normal !important;
+        font-size: 0.9rem !important;
+        opacity: 0.7;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-product-image {
+        max-width: 100%;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details {
+        min-width: unset;
+        flex-direction: column;
+        gap: 4px;
+        position: unset;
+        flex: 1;
+        min-width: unset;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item {
+        flex-direction: row;
+        position: relative;
+    }
+
+    .catalog-product-view .mattress-addon-popup-info-details .mattress-addon-view-info {
+        position: unset;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item p {
+        flex: 1;
+        flex-direction: column;
+        margin-block: 0;
+        position: absolute;
+        display: flex !important;
+        bottom: 41%;
+        left: 40%;
+    }
+
+    .catalog-product-view .mattress-addon-product-item p .mattress-addon-savings-main {
+        background: #bb2649;
+        color: white !important;
+        padding: 2px 9px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600 !important;
+        margin-top: 2px;
+    }
+
+    .catalog-product-view .mattress-addon-savings {
+        color: white !important;
+    }
+
+    .catalog-product-view .mattress-addon-product-item p span {
+        gap: 5px;
+        display: flex;
+        width: fit-content;
+        font-family: 'Gill Sans Nova';
+        letter-spacing: 0.3px;
+        align-items: center;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+        max-width: unset;
+    }
+
+    .catalog-product-view .mattress-addon-product-item p span .mattress-addon-special-price {
+        font-size: 1.1rem;
+        font-weight: 700;
+        order: -1;
+        color: #c92222 !important;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+        font-size: 15px;
+    }
+
+}
+
+@media screen and (max-width: 400px) {
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item .mattress-addon-popup-info-details h3 {
+        margin-bottom: 0;
+    }
+
+    .catalog-product-view #slideOverBtn .mattress-addon-product-item p {
+        bottom: 35%;
+        left: 39%;
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content.aside">
+            <block class="Magento\Framework\View\Element\Template" name="custom.block.descriptions">
+                <arguments>
+                    <argument name="template" xsi:type="string">Focus_ProductDescriptions::descriptiontab.phtml
+                    </argument>
+                    <argument name="viewModel" xsi:type="object">Focus\ProductDescriptions\ViewModel\GetProduct
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <move element="custom.block.descriptions" destination="content.aside" before="product.info.additional"/>
+        <referenceBlock name="product.info.options.wrapper.bottom">
+            <block
+                class="Magento\Framework\View\Element\Template"
+                name="payment_logo"
+                template="Focus_ProductDescriptions::payment.phtml"
+                after="product.info.addtocart"/>
+        </referenceBlock>
+    </body>
+</page>

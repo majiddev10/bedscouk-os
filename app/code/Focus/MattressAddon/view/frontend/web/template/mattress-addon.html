@@ -1,0 +1,150 @@
+<div class="mattress-addon-container">
+    <!-- Selected Mattress Summary on PDP -->
+    <div class="selected-mattress-item-container" data-bind="visible: selectedAddonProduct()">
+        <div class="selected-mattress-item" data-bind="with: selectedAddonProduct">
+            <div class="selected-mattress-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40"
+                    height="39" viewBox="0 0 40 39" fill="none">
+                    <rect width="40" height="39" fill="url(#pattern0_1717_3)" />
+                    <defs>
+                        <pattern id="pattern0_1717_3" patternContentUnits="objectBoundingBox" width="1" height="1">
+                            <use xlink:href="#image0_1717_3" transform="scale(0.0125 0.0128205)" />
+                        </pattern>
+                        <image id="image0_1717_3" width="80" height="78"
+                            xlink:href="data:image/png;base64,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" />
+                    </defs>
+                </svg>
+            </div>
+            <div class="selected-mattress-para">
+                <p><strong>Mattress Added</strong></p>
+                <p>
+                    <span data-bind="text: name"></span><br>
+                    <strong>+<span
+                            data-bind="text: $data.special_price ? '£' + special_price : '£' + regular_price"></span></strong>
+                </p>
+            </div>
+            <div class="selected-mattress-actions">
+                <a class="remove-mattress-btn" data-bind="click: $parent.removeAddon.bind($parent)">Remove</a>
+                <a class="change-mattress-btn" data-bind="click: $parent.changeAddon.bind($parent)">Change</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Addon Button -->
+    <div class="addon-btn-popup-modal" data-bind="visible: hasAddonForSelectedSize() && !selectedAddonProduct()">
+        <a id="openSlideOver" data-bind="click: openSlideOver">
+            <span class="shop-the-look-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40"
+                    height="39" viewBox="0 0 40 39" fill="none">
+                    <rect width="40" height="39" fill="url(#pattern0_1717_3)" />
+                    <defs>
+                        <pattern id="pattern0_1717_3" patternContentUnits="objectBoundingBox" width="1" height="1">
+                            <use xlink:href="#image0_1717_3" transform="scale(0.0125 0.0128205)" />
+                        </pattern>
+                        <image id="image0_1717_3" width="80" height="78"
+                            xlink:href="data:image/png;base64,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" />
+                    </defs>
+                </svg>CHOOSE YOUR MATTRESS <i class="fa fa-angle-right"></i>
+            </span>
+        </a>
+    </div>
+
+    <!-- Slide Over Modal -->
+    <div class="mattress-addon-modal-wrapper" data-bind="css: { 'active': isModalVisible }, click: closeSlideOver">
+        <div class="overlay" data-bind="css: { 'active': isModalVisible }"></div>
+        <div class="slide-over-btn" id="slideOverBtn"
+            data-bind="css: { 'active': isModalVisible }, click: function(){}, clickBubble: false">
+            <div class="addon-slide-over-content">
+                <span class="close-btn" id="closeBtn" data-bind="click: closeSlideOver">&times;</span>
+                <h2>Choose Your Mattress</h2>
+                <div class="mattress-addon-product-list" data-bind="foreach: products">
+                    <div class="mattress-addon-product-item"
+                        data-bind="attr: { 'data-popup-image': $data.popup_image || '' }">
+                        <div class="mattress-addon-image-wrapper">
+                            <!-- Ribbon -->
+                            <div class="mattress-addon-night-ribbon" data-bind="visible: night_ribbon">
+                                <span data-bind="text: night_ribbon"></span>
+                            </div>
+                            <img data-bind="attr: { src: image, alt: name }, css: { 'no-border': $data.most_popular }"
+                                class="mattress-addon-product-image" />
+                            <!-- ko if: $data.most_popular -->
+                            <div class="mattress-addon-most-popular" data-bind="text: most_popular"></div>
+                            <!-- /ko -->
+                        </div>
+                        <div class='mattress-addon-popup-info-details'>
+                            <h3 class="mattress-addon-product-name" data-bind="text: name"></h3>
+
+                            <p class="mattress-addon-product-price">
+                                <!-- ko if: $data.save === 0 -->
+                                <span data-bind="text: '£' + regular_price"></span>
+                                <!-- /ko -->
+                                <!-- ko if: $data.save !== 0 -->
+                                <span class='mattress-addon-prices-main-container'>
+                                    <span class="mattress-addon-regular-price"
+                                        data-bind="text: '£' + regular_price"></span>
+                                    <span class="mattress-addon-special-price"
+                                        data-bind="text: '£' + special_price"></span>
+                                </span>
+                                <!-- /ko -->
+                            </p>
+
+                            <a class="mattress-addon-view-info" href="#"
+                                data-bind="click: $parent.viewInfo.bind($parent)">View Info</a>
+                        </div>
+                        <a class="popup-add-to-cart-btn"
+                            data-bind="click: function(data, event) { $parent.popupAddToCart(data); event.stopPropagation(); return false; }">Add</a>
+                    </div>
+                </div>
+
+                <!-- ko if: products().length > 0 -->
+                <div class="pop-description-below">
+                    <p><strong data-bind="text: addonSaveText"></strong> <span
+                            data-bind="text: addonDescription"></span>
+                    </p>
+                </div>
+                <!-- /ko -->
+            </div>
+        </div>
+    </div>
+
+    <!-- View Info Popup -->
+    <!-- ko if: isInfoPopupVisible -->
+    <div id="view-info-popup-wrapper" data-bind="click: closeOnInfoOverlayClick">
+        <div class="view-info-popup-overlay"></div>
+        <div class="view-info-popup-container" data-bind="with: activeInfoProduct, click: closeOnInfoOverlayClick">
+            <div class='view-info-popup-main-parent' data-bind="click: function(){}, clickBubble: false">
+                <div class="view-info-popup-header">
+                    <div class="mattress-addon-night-ribbon" data-bind="visible: night_ribbon">
+                        <span data-bind="text: night_ribbon"></span>
+                    </div>
+                    <img data-bind="attr: { src: $data.popup_image || image, alt: name }"
+                        class="view-info-popup-product-image" />
+                    <h2 data-bind="text: name"></h2>
+                    <button class="view-info-popup-close"
+                        data-bind="click: $parent.closeInfoPopup.bind($parent)">&times;
+                    </button>
+                </div>
+                <div class="view-info-popup-content">
+                    <div class="view-info-popup-product-reasons-to-buy" data-bind="html: $data.reasons_to_buy || ''">
+                    </div>
+                    <div class="view-info-popup-product-price">
+                        <!-- ko if: $data.save === 0 -->
+                        <span data-bind="text: '£' + regular_price"></span>
+                        <!-- /ko -->
+                        <!-- ko if: $data.save !== 0 -->
+                        <span class="mattress-addon-regular-price" data-bind="text: '£' + regular_price"></span>
+                        <span class="mattress-addon-special-price" data-bind="text: '£' + special_price"></span>
+                        <!-- /ko -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+
+    <!-- Preload Images -->
+    <div style="display: none; width: 0; height: 0; overflow: hidden;" data-bind="foreach: preloadedImages">
+        <img data-bind="attr: { src: $data }" />
+    </div>
+
+</div>

@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="default-src">
+            <values>
+                <value id="beds.co.uk" type="host">beds.co.uk</value>
+                <value id="subdomain.beds.co.uk" type="host">*.beds.co.uk</value>
+            </values>
+        </policy>
+        <policy id="script-src">
+            <values>
+                <value id="beds.co.uk" type="host">beds.co.uk</value>
+                <value id="cooladata.com" type="host">*.cooladata.com</value>
+                <value id="adobe" type="host">*.adobe.com</value>
+                <value id="ometria" type="host">*.ometria.com</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="js-agent.newrelic.com" type="host">js-agent.newrelic.com</value>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="google" type="host">*.google.com</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="typekit" type="host">*.typekit.net</value>
+                <value id="newralic" type="host">*.nr-data.net</value>
+                <value id="googlesyndication" type="host">*.googlesyndication.com</value>
+                <value id="s.pinimg" type="host">s.pinimg.com</value>
+                <value id="*.bing.com" type="host">*.bing.com</value>
+                <value id="bing.net" type="host">*.bing.net</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="hotjar.com" type="host">*.hotjar.com</value>
+                <value id="contentsquare.net" type="host">*.contentsquare.net</value>
+                <value id="googleoptimize" type="host">*.googleoptimize.com</value>
+                <value id="www.clarity.ms" type="host">*.clarity.ms</value>
+                <value id="clearpay" type="host">*.clearpay.co.uk</value>
+                <value id="mediaplex" type="host">*.mediaplex.com/</value>
+                <value id="clearpay-staging" type="host">*.sandbox.clearpay.co.uk</value>
+                <value id="facebook.net" type="host">*.facebook.net</value>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="pinterest.com" type="host">*.pinterest.com</value>
+                <value id="smartmetrics.co.uk" type="host">*.smartmetrics.co.uk</value>
+                <value id="salesfire.co.uk" type="host">*.salesfire.co.uk</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="beds.co.uk" type="host">beds.co.uk</value>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="fonts.googleapis.com" type="host">fonts.googleapis.com</value>
+                <value id="fonts.net" type="host">*.fonts.net</value>
+                <value id="cdnjs.cloudflare.com" type="host">*.cloudflare.com</value>
+                <value id="clearpay" type="host">*.clearpay.co.uk</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="typekit" type="host">*.typekit.net</value>
+                <value id="pinterest.com" type="host">*.pinterest.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="beds.co.uk" type="host">beds.co.uk</value>
+                <value id="ometria" type="host">*.ometria.com</value>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="livechat-static" type="host">*.livechat-static.com</value>
+                <value id="clearpay" type="host">*.clearpay.co.uk</value>
+                <value id="www.clarity.ms" type="host">*.clarity.ms</value>
+                <value id="facebook.net" type="host">*.facebook.net</value>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="bing.com" type="host">*.bing.com</value>
+                <value id="bing.net" type="host">*.bing.net</value>
+                <value id="google" type="host">*.google.com</value>
+                <value id="google-analytics" type="host">*.google-analytics.com/</value>
+                <value id="google.pk" type="host">*.google.com.pk</value>
+                <value id="google.uk" type="host">*.google.co.uk</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="typekit" type="host">*.typekit.net</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="mediaplex" type="host">*.mediaplex.com/</value>
+                <value id="contentsquare.net" type="host">*.contentsquare.net</value>
+                <value id="googlesyndication" type="host">*.googlesyndication.com</value>
+            </values>
+        </policy>
+        <policy id="font-src">
+            <values>
+                <value id="beds.co.uk" type="host">beds.co.uk</value>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="fonts.googleapis.com" type="host">fonts.googleapis.com</value>
+                <value id="cdnjs.cloudflare.com" type="host">*.cloudflare.com</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="typekit" type="host">*.typekit.net</value>
+                <value id="fonts.google" type="host">fonts.gstatic.com</value>
+                <value id="google-analytics" type="host">*.google-analytics.com/</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="www.google.com" type="host">www.google.com</value>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="clearpay" type="host">*.clearpay.co.uk</value>
+                <value id="ometria" type="host">*.ometria.com</value>
+                <value id="clearpay-staging" type="host">*.sandbox.clearpay.co.uk</value>
+                <value id="doubleclick" type="host">*.doubleclick.net</value>
+                <value id="newralic" type="host">*.nr-data.net</value>
+                <value id="connect.facebook.net" type="host">connect.facebook.net</value>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="www.clarity.ms" type="host">*.clarity.ms</value>
+                <value id="*.bing.com" type="host">*.bing.com</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="typekit" type="host">*.typekit.net</value>
+                <value id="bing.net" type="host">*.bing.net</value>
+                <value id="google.pk" type="host">*.google.com.pk</value>
+                <value id="google.uk" type="host">*.google.co.uk</value>
+                <value id="google" type="host">*.google.com</value>
+                <value id="pinterest.com" type="host">*.pinterest.com</value>
+                <value id="contentsquare.net" type="host">*.contentsquare.net</value>
+                <value id="googlesyndication" type="host">*.googlesyndication.com</value>
+                <value id="google-analytics" type="host">*.google-analytics.com/</value>
+                <value id="smartmetrics.co.uk" type="host">*.smartmetrics.co.uk</value>
+                <value id="salesfire.co.uk" type="host">*.salesfire.co.uk</value>
+                <value id="trustpilot" type="host">*.trustpilot.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="livechat" type="host">*.livechatinc.com</value>
+                <value id="clearpay" type="host">*.clearpay.co.uk</value>
+                <value id="clearpay-staging" type="host">*.sandbox.clearpay.co.uk</value>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="google" type="host">*.google.com</value>
+                <value id="google-analytics" type="host">*.google-analytics.com/</value>
+                <value id="dotomi.com" type="host">*.dotomi.com</value>
+                <value id="zmags" type="host">*.zmags.com</value>
+                <value id="pinterest.com" type="host">*.pinterest.com</value>
+                <value id="mediaplex" type="host">*.mediaplex.com/</value>
+            </values>
+        </policy>
+        <policy id="form-action">
+            <values>
+                <value id="facebook" type="host">*.facebook.com</value>
+                <value id="ometria" type="host">*.ometria.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\ProductList\Toolbar;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/** @var Toolbar $toolbar */
+$toolbar = $block->getParentBlock();
+
+$currentOrder = $toolbar->getCurrentOrder();
+$currentDir = $toolbar->getCurrentDirection();
+$currentOrderKey = ($currentDir === 'desc') ? $currentOrder . '-desc' : $currentOrder;
+?>
+<label class="flex items-center gap-2 text-secondary tracking-wide uppercase whitespace-nowrap">
+    <span class="hidden md:inline"><?= $escaper->escapeHtml(__('Sort By:')) ?></span>
+    <select class="form-select font-medium border text-secondary-darker border-secondary bg-transparent focus:bg-transparent focus:border-secondary focus:ring-0 focus:outline-none uppercase"
+            data-role="sorter"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Sort By')) ?>"
+            @change="changeUrl(
+                'product_list_order',
+                $event.currentTarget.options[$event.currentTarget.selectedIndex].value,
+                options.orderDefault
+            )">
+        <?php foreach ($toolbar->getAvailableOrders() as $orderCode => $orderLabel): ?>
+            <option class="uppercase" value="<?= $escaper->escapeHtmlAttr($orderCode) ?>"
+                <?php if ($orderCode === $currentOrderKey): ?>selected="selected"<?php endif ?>>
+                <?= $escaper->escapeHtml(__($orderLabel)) ?>
+            </option>
+        <?php endforeach ?>
+    </select>
+</label>

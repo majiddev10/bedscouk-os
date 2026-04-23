@@ -1,0 +1,258 @@
+<?php
+
+use Focus\StorageAddons\Block\StorageAddons;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\SvgIcons;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/**
+ * @var StorageAddons $block
+ * @var ViewModelRegistry $viewModels
+ * @var SecureHtmlRenderer $secureRenderer
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$hyvaCsp    = $viewModels->require(HyvaCsp::class);
+$svgIcons   = $viewModels->require(SvgIcons::class);
+$optionId   = $block->getDivanStorageAddonOptionId();
+$addonsJson = $block->getSerializedStorageAddonsOptions();
+?>
+
+<?php if ($block->canShowStorageAddons()): ?>
+<div x-data="initStorageAddons()">
+
+    <!-- Trigger Button -->
+    <div x-show="!selectedAddon"
+         @click="handleTriggerClick()"
+         role="button"
+         tabindex="0"
+         @keydown.enter="handleTriggerClick()"
+         @keydown.space.prevent="handleTriggerClick()"
+         class="flex items-center gap-4 cursor-pointer py-2.5 px-4 rounded-lg bg-white mb-4 border border-secondary-200 hover:border-secondary-400">
+        <?= $svgIcons->renderHtml('divan-storage', 'text-secondary-400', 30, 30) ?>
+        <span class="flex-1 font-medium uppercase">
+            <?= $escaper->escapeHtml(__('Choose Divan Storage')) ?>
+        </span>
+        <?= $svgIcons->renderHtml('chevron-right', '', 20, 20) ?>
+    </div>
+
+    <!-- Selected State -->
+    <div x-show="selectedAddon" x-cloak
+         class="flex items-center gap-4 border mb-4 border-secondary-200 rounded px-4 py-3">
+        <?= $svgIcons->renderHtml('divan-storage', '', 30, 30) ?>
+        <div class="flex-1">
+            <p class="font-bold text-secondary-darker"><?= $escaper->escapeHtml(__('Storage Added')) ?></p>
+            <p class="text-sm text-secondary-darker [&>strong]:text-base [&>strong]:text-secondary-darker" x-html="selectedLabel"></p>
+        </div>
+        <div class="flex flex-col items-center gap-2 text-sm">
+            <button @click="isOpen = true"
+               type="button"
+               class="btn btn-secondary">
+                <?= $escaper->escapeHtml(__('Change')) ?>
+            </button>
+            <a @click="removeSelection()"
+               class="font-medium cursor-pointer border-b text-secondary-darker hover:text-secondary">
+                <?= $escaper->escapeHtml(__('Remove')) ?>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Validation Error -->
+    <div x-show="showError" x-cloak class="text-red-600 text-sm mt-1 mb-2">
+        <?= $escaper->escapeHtml(__('This is a required field.')) ?>
+    </div>
+
+    <?= $block->getChildHtml('storage_addons.drawer') ?>
+
+</div>
+
+<script>
+function initStorageAddons() {
+    const allAddons      = <?= /* @noEscape */ $addonsJson ?>;
+    const optionId       = <?= (int)$optionId ?>;
+    const optionSelector = `select.product-custom-option[name="options[${optionId}]"]`;
+    const customOrder    = ['OS', 'S6', 'S5', 'S4', 'S3', 'S2', 'S1'];
+
+    return {
+        isOpen: false,
+        selectedAddon: null,
+        selectedLabel: '',
+        selectedSize: '',
+        preselectApplied: false,
+        showError: false,
+        filteredAddons: [],
+
+        init() {
+            this.filteredAddons = [...allAddons];
+            this.addChangeListeners();
+            this.$nextTick(() => this.processPreselection());
+        },
+
+        addChangeListeners() {
+            // configurable-selection-changed fires for ALL swatch changes including
+            // deselection (clearOptionIfActive → changeOption('') → this event).
+            // A plain radio `change` event does NOT fire on deselect, so we cannot
+            // rely on it here.
+            window.addEventListener('configurable-selection-changed', (e) => {
+                const { optionId: attrId } = e.detail;
+
+                // Only react to divan_size / size attribute changes.
+                // Check synchronously (element presence is unaffected by x-model timing).
+                const isSizeAttr = document.querySelector(
+                    `.swatch-attribute.divan_size input[name="super_attribute[${attrId}]"], ` +
+                    `.swatch-attribute.size input[name="super_attribute[${attrId}]"]`
+                );
+                if (!isSizeAttr) return;
+
+                this.preselectApplied = true;
+
+                // The event fires synchronously inside changeOption(), before Alpine
+                // has flushed the x-model update that unchecks the radio in the DOM.
+                // Defer one tick so :checked reflects the new state.
+                setTimeout(() => {
+                    const checked = document.querySelector(
+                        '.swatch-attribute.divan_size input[type=radio]:checked, ' +
+                        '.swatch-attribute.size input[type=radio]:checked'
+                    );
+                    const newSize = checked ? this.normaliseSize(checked.ariaLabel || '') : '';
+
+                    if (newSize === this.selectedSize) return;
+
+                    // Size changed or was cleared — deselect the addon and dispatch
+                    // change on the hidden option select so Magento updates prices.
+                    this.clearAddonSelection(true);
+                    this.selectedSize = newSize;
+
+                    if (newSize) {
+                        this.filterBySize(newSize);
+                    } else {
+                        this.filteredAddons = [...allAddons];
+                    }
+                }, 0);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('#product-addtocart-button')) {
+                    this.showError = !this.getOptionSelect()?.value;
+                }
+            });
+        },
+
+        processPreselection() {
+            this.preselectApplied = true;
+            const selected = document.querySelector(
+                '.swatch-attribute.divan_size input[type=radio]:checked, ' +
+                '.swatch-attribute.size input[type=radio]:checked'
+            );
+            if (selected) {
+                const label = this.normaliseSize(selected.ariaLabel || '');
+                this.selectedSize = label;
+                this.filterBySize(label);
+            }
+        },
+
+        normaliseSize(label) {
+            return label
+                .replace('Kingsize', 'King Size')
+                .replace('KIngsize', 'King Size')
+                .trim();
+        },
+
+        filterBySize(size) {
+            this.filteredAddons = allAddons
+                .filter(a => a.size === size)
+                .sort((a, b) => {
+                    const ai = customOrder.indexOf(a.sku);
+                    const bi = customOrder.indexOf(b.sku);
+                    return (ai === -1 ? customOrder.length : ai) - (bi === -1 ? customOrder.length : bi);
+                });
+        },
+
+        handleTriggerClick() {
+            if (this.selectedSize) {
+                this.isOpen = true;
+            } else if (!this.preselectApplied) {
+                this.processPreselection();
+                this.$nextTick(() => {
+                    if (this.selectedSize) {
+                        this.isOpen = true;
+                    } else {
+                        alert('<?= $escaper->escapeJs(__('Please select a size before selecting storage.')) ?>');
+                    }
+                });
+            } else {
+                alert('<?= $escaper->escapeJs(__('Please select a size before selecting storage.')) ?>');
+            }
+        },
+
+        addItem(addon) {
+            const sel = this.getOptionSelect();
+            if (!sel) return;
+            sel.value = addon.value_id;
+            sel.dispatchEvent(new Event('input', { bubbles: true }));
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            this.selectedAddon = addon;
+            this.wrapPriceInLabel(
+                sel.querySelector(`option[value="${addon.value_id}"]`)?.textContent?.trim()
+                || this.getTitleText(addon.title)
+            );
+            this.showError = false;
+            this.isOpen    = false;
+        },
+
+        wrapPriceInLabel(str) {
+            this.selectedLabel = str.replace(/(\+\s*£[\d,]+(?:\.\d{2})?)/, '<br><strong>$1</strong>');
+        },
+
+        removeSelection() {
+            this.clearAddonSelection(true);
+        },
+
+        clearAddonSelection(dispatchChange = true) {
+            const sel = this.getOptionSelect();
+            if (sel) {
+                sel.value = '';
+                if (dispatchChange) sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            this.selectedAddon  = null;
+            this.selectedLabel  = '';
+        },
+
+        getOptionSelect() {
+            return document.querySelector(optionSelector);
+        },
+
+        getTitleText(title) {
+            const parts = title.split(' - ');
+            return parts.length > 1 ? parts[1].trim() : title;
+        }
+    };
+}
+
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<?php
+$styles = <<<STYLE
+
+    .catalog-product-view #customizable_options > div:has(#options_{$optionId}) {
+        border: none;
+        padding: 0;
+    }
+
+    .catalog-product-view #customizable_options .label[for="options_{$optionId}"] {
+        display: none !important;
+    }
+
+    .catalog-product-view #customizable_options .options-list:has(#options_{$optionId}) {
+        display: block !important;
+        visibility: hidden;
+        height: 0;
+    }
+STYLE;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $styles, false) ?>
+
+<?php endif; ?>

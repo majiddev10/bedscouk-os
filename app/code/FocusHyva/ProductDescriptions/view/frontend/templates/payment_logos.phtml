@@ -1,0 +1,24 @@
+<?php
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+?>
+<!-- Payment method logos -->
+<div class="flex items-center justify-center lg:justify-start gap-2 flex-wrap lg:gap-4 px-4 lg:px-0 pb-3">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/clearpay.svg')) ?>"
+         alt="Clearpay" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/klarna.svg')) ?>"
+         alt="Klarna" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/visa.svg')) ?>"
+         alt="Visa" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/mastercard.svg')) ?>"
+         alt="Mastercard" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/maestro.svg')) ?>"
+         alt="Maestro" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/payment/amex.svg')) ?>"
+         alt="American Express" class="h-4 md:h-5 lg:h-8 w-auto" width="117" height="66" loading="lazy">
+</div>

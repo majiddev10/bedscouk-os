@@ -1,0 +1,7 @@
+{
+    "sales_order": {
+        "column": {
+            "premier_deliveries_url_code": true
+        }
+    }
+}

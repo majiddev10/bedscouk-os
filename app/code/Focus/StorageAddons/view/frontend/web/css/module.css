@@ -1,0 +1,325 @@
+#storage_addons_slide_modal_trigger.addons-btn {
+    width: 100%;
+    margin-block: 10px 25px;
+    border-radius: 10px;
+    border-color: #dadada;
+    cursor: pointer;
+}
+
+.addons-btn .content-wrapper {
+    padding: 10px 15px;
+    display: flex;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #dadada;
+    text-align: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.addons-btn .content-wrapper .icon{
+    display: flex;
+}
+
+.addons-btn .content-wrapper .icon svg{
+    width: 30px;
+    height: 30px;
+}
+
+.addons-btn .content-wrapper .label {
+    font-family: 'Gill Sans Nova';
+    text-transform: uppercase;
+    font-size: 16px;
+    color: #0a0a0a;
+    font-weight: 500;
+    padding: 5px;
+    margin: 0;
+}
+
+.addons-btn .content-wrapper .navigation-arrow {
+    margin-left: auto;
+}
+
+.addons-btn .content-wrapper .navigation-arrow i {
+    padding: 0 !important;
+}
+
+/* Modal Style */
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) {
+    z-index: 1025;
+    right: 0;
+    left: auto;
+    width: 100%;
+    max-width: 550px;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .modal-inner-wrap {
+    transition: transform 0.6s ease-in-out;
+}
+
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) header {
+    padding: 1rem;
+}
+
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .modal-content {
+    padding: 12px;
+}
+
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) header h1{
+    font-family: 'Gill Sans Nova';
+    margin-bottom: 1rem;
+    padding-top: 2px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.addon-error {
+    color: red;
+    font-size: 12px;
+    margin-top: -16px;
+}
+
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) header button.action-close:before {
+    content: '\00d7';
+    height: 32px;
+}
+
+.modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .modals-overlay {
+    z-index: 1024;
+}
+
+/* Modal content*/
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-list {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-list .storage-addon-product-item{
+    display: flex;
+    justify-content: start;
+    gap: 1rem;
+    border: 1px solid #cccccc78;
+    padding: 0.75rem;
+    border-radius: 5px;
+    max-width: 100%;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item .storage-addon-image-wrapper{
+    position: relative;
+    border:2px solid #838383;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-list
+.storage-addon-product-item:last-child .storage-addon-image-wrapper {
+    border-bottom: none;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item .storage-addon-image-wrapper img {
+    overflow: hidden;
+    width: 100%;
+    object-fit: cover;
+}
+
+.storage-addon-most-popular {
+    background-color: #A02341;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 0;
+    border-radius: 0px 0px 10px 10px;
+    font-family: 'Gill Sans Nova';
+    text-transform: uppercase;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item .storage-addon-product-info {
+    min-width: 215px;
+    max-width: 215px;
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item .storage-addon-product-info .price-section{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-info .price-section .special-price{
+    font-size: 1.2rem;
+    color: #c92222;
+    font-weight: bold;
+    font-family: 'Gill Sans Nova';
+}
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-info .price-section .regular-price{
+    text-decoration: line-through;
+    font-family: 'Gill Sans Nova';
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #444;
+    opacity: 0.7;
+}
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item .storage-addon-product-info h3{
+    font-size: 14px;
+    font-family: 'Gill Sans Nova';
+    font-weight: 700;
+    margin: 0;
+    line-height: normal;
+    text-transform: capitalize;
+    max-width: calc(100% - 57px);
+}
+
+.modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-actions button{
+    min-width: 81px;
+    margin: 0 0 0 auto;
+    background: #434D5B;
+    height: fit-content;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    text-transform: capitalize;
+    font-family: 'Gill Sans Nova';
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+}
+
+.selected-storage-item.hidden, #storage_addons_slide_modal_trigger.hidden {
+    display: none !important;
+}
+
+#storage_addon_container .selected-storage-item {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    padding: 15px 10px;
+    border: 1px solid #e7e7e7;
+    gap: 1.5rem;
+}
+
+#storage_addon_container .selected-storage-item .selected-storage-icon svg{
+    width: 30px;
+    height: 30px;
+    padding-left: 2px;
+}
+
+#storage_addon_container .selected-storage-item p{
+    margin: 0;
+}
+
+#storage_addon_container .selected-storage-item .selected-storage-actions{
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-left: 15px;
+}
+#storage_addon_container .selected-storage-item .selected-storage-actions a{
+    width: 70px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    border-radius: 5px;
+    outline: none;
+    border: none !important;
+    font-size: 14px;
+}
+#storage_addon_container .selected-storage-item .selected-storage-actions .remove-storage-btn{
+    background-color: transparent;
+    color: #505050 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    order: 2;
+    padding: 0 !important;
+    height: fit-content !important;
+}
+
+#storage_addon_container .selected-storage-item .selected-storage-actions .change-storage-btn{
+    height: 30px;
+    padding: 8px;
+    background-color: #505050;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+#storage_addon_container .selected-storage-item *{
+    font-family: 'Gill Sans Nova';
+}
+
+@media screen and (max-width: 991px) {
+    .modals-wrapper .modal-slide:has(#storage_addons_slide_modal) {
+        max-width: 100%;
+        bottom: 0;
+        top: unset;
+    }
+
+    .storage-addon-most-popular {
+        padding: 0.5rem 0;
+    }
+    .modal-slide:has(#storage_addons_slide_modal) .modal-inner-wrap {
+        transform: translateY(100%);
+        transition: transform 0.6s ease-in-out;
+        max-height: 90%;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .modal-slide:has(#storage_addons_slide_modal)._show .modal-inner-wrap {
+        transform: translateY(0);
+    }
+
+    .modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-item {
+        flex-wrap: wrap;
+    }
+
+    .addons-image-wrapper-with-label {
+        width: 33%;
+        max-width: 304px;
+        overflow: hidden;
+    }
+
+    .modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .storage-addon-image-wrapper {
+        width: auto;
+        max-width: max-content;
+        max-height: unset;
+    }
+
+    .modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-info{
+        flex: 1;
+        position: relative;
+        max-width: unset;
+        min-width: unset;
+    }
+
+    .modals-wrapper .modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-actions, .modal-slide:has(#storage_addons_slide_modal) .storage-addon-product-actions button {
+        min-width: 100%;
+    }
+
+    .storage-addon-product-info h3{
+        max-width: 100%;
+    }
+
+    .catalog-product-view .product-options-bottom .box-tocart{
+        z-index: 1000 !important;
+    }
+}
+@media screen and (max-width:768px){
+    .storage-addon-most-popular {
+        font-size: 12px;
+    }
+}

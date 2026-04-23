@@ -1,0 +1,22 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Blog Pro for Magento 2
+ */
+use Amasty\Blog\Block\Content\Post\Details;
+use Magento\Framework\Escaper;
+
+/** @var Details $block */
+/** @var Escaper $escaper */
+
+$viewModel = $block->getViewModel();
+?>
+<?php if ($viewModel->isDisplayExtensionLink()): ?>
+<div class="am-powered-by">
+    <span><?= $escaper->escapeHtml(__('Powered by Amasty')) ?></span>
+    <a href="<?= $escaper->escapeHtmlAttr($viewModel->getAmastyBlogMarketLink()) ?>" target="_blank">
+        <?= $escaper->escapeHtml(__('Magento 2 Blog Extension')) ?>
+    </a>
+</div>
+<?php endif; ?>

@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * Mattress addon product list — rendered inside FocusHyva_Components::ui/slide-drawer.phtml.
+ *
+ * Alpine state (from parent initMattressAddon() scope):
+ *   filteredProducts     — array of addon products for the selected size
+ *   saveText             — save text string from admin config
+ *   viewInfo(product)    — open info popup for a product
+ *   selectAddon(product) — select addon, update hidden select, close drawer
+ *
+ * Color mapping to theme tokens:
+ *   Night ribbon     → bg-secondary-600   (≈ #505050 dark charcoal)
+ *   Most popular     → bg-primary         (≈ #A02341 brand maroon)
+ *   Image border     → border-secondary-600 (charcoal) when ribbon present, border-secondary-400 (gray) otherwise
+ *   Special price    → text-primary-700   (≈ dark red)
+ *   Add button       → btn btn-secondary  (secondary-darker bg, white text)
+ *   Save footer      → bg-primary         (brand maroon bg, white text)
+ *
+ * @var Template $block
+ * @var Escaper  $escaper
+ */
+?>
+<div class="p-4 space-y-3">
+
+    <template x-for="product in filteredProducts" :key="product.value">
+        <div class="border border-secondary-200 rounded overflow-hidden">
+
+            <div class="flex flex-wrap lg:flex-nowrap gap-3 p-3">
+
+                <!-- Product image + night ribbon + most-popular badge -->
+                <div class="w-1/3 max-w-48 shrink flex flex-col">
+
+                    <!-- Night ribbon — bg-secondary-600 ≈ #505050 dark charcoal -->
+                    <div x-show="product.night_ribbon"
+                         x-text="product.night_ribbon"
+                         class="bg-secondary-600 text-white text-center  text-tiny md:text-[11px] font-semibold md:font-bold p-1 uppercase">
+                    </div>
+
+                    <!-- Image border: secondary-600 (charcoal) when night_ribbon present, secondary-400 (gray) otherwise.
+                         Bottom border removed (border-b-0) when most_popular so popular badge sits flush. -->
+                    <div class="border-2 aspect-square overflow-hidden"
+                         :class="{
+                             'border-secondary-600': product.night_ribbon,
+                             'border-secondary-400': !product.night_ribbon,
+                             'border-b-0': product.most_popular
+                         }">
+                        <img :src="product.image || ''"
+                             :alt="product.name"
+                             width="196"
+                             height="196"
+                             class="w-full h-full object-cover block"
+                             loading="lazy">
+                    </div>
+
+                    <!-- Most popular badge — bg-primary ≈ #A02341 brand maroon -->
+                    <div x-show="product.most_popular"
+                         x-text="product.most_popular"
+                         class="bg-primary text-on-primary font-bold text-center text-xs py-2 uppercase
+                                rounded-b-2xl border-x-2 border-b-2 border-primary">
+                    </div>
+
+                </div>
+
+                <!-- Product details -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between flex-wrap lg:block">
+                            <h3 class="font-bold text-sm leading-snug text-secondary-darker w-fit"
+                                x-text="product.name">
+                            </h3>
+
+                            <!-- View info link — subtle, neutral underline -->
+                            <button @click="viewInfo(product)"
+                                    type="button"
+                                    class="mt-2 text-sm underline text-secondary-600 hover:text-secondary-darker transition-colors min-w-max">
+                                <?= $escaper->escapeHtml(__('View Info')) ?>
+                            </button>
+                        </div>
+
+
+                        <!-- Pricing -->
+                        <div class="mt-1 flex items-center flex-wrap gap-1.5">
+                            <!-- Special price — text-primary-700 ≈ dark red -->
+                            <span x-show="product.save > 0"
+                                  class="text-xl font-bold text-primary-700"
+                                  x-text="'£' + Number(product.special_price).toFixed(2)">
+                            </span>
+                            <!-- Regular price — muted line-through when saving, full-size otherwise -->
+                            <span :class="product.save > 0
+                                            ? 'text-base line-through opacity-70 text-secondary-darker'
+                                            : 'text-xl font-semibold text-secondary-darker'"
+                                  x-text="'£' + Number(product.regular_price).toFixed(2)">
+                            </span>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Add button — btn btn-secondary gives secondary-darker bg + white text -->
+                <button @click="selectAddon(product)"
+                        type="button"
+                        class="btn btn-secondary w-full lg:w-auto lg:px-6 lg:py-2 self-start">
+                    <?= $escaper->escapeHtml(__('Add')) ?>
+                </button>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- Empty state -->
+    <div x-show="filteredProducts.length === 0"
+         class="text-center text-secondary-400 py-8">
+        <?= $escaper->escapeHtml(__('No mattress options available for this size.')) ?>
+    </div>
+
+    <!-- Save text footer — bg-primary (maroon) + white text, matches .pop-description-below -->
+    <template x-if="filteredProducts.length > 0 && (saveText || addonDescription)">
+        <div class="bg-primary text-on-primary rounded-lg text-center px-4 py-2.5 mx-1">
+            <p class="text-sm m-0">
+                <strong x-show="saveText" x-text="saveText"></strong>
+                <span x-show="addonDescription" x-text="' ' + addonDescription"></span>
+            </p>
+        </div>
+    </template>
+
+</div>

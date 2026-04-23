@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+<default>
+    <carriers>
+        <assembly_shipping>
+            <active>1</active>
+            <name>Shipping</name>
+            <model>Focus\CustomShippingMethod\Model\Carrier\CustomShipping</model>
+            <price>29.95</price>
+            <title>Shipping</title>
+            <method_title>Room of Choice Delivery + Assembly + Packaging Removal (Divan Beds Set only)</method_title>
+        </assembly_shipping>
+    </carriers>
+</default>
+</config>

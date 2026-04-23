@@ -1,0 +1,131 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * Mattress addon — info popup modal.
+ *
+ * Rendered inside the parent initMattressAddon() Alpine scope.
+ * Relies on the following parent state / methods:
+ *   isInfoOpen        (bool)    — controls visibility
+ *   activeInfoProduct (object)  — product being inspected
+ *   closeInfo()                 — closes popup and clears activeInfoProduct
+ *
+ * Z-index: z-60 (defined in hyva.config.json → tokens.values.z.60)
+ * Sits above the shared drawer (z-50); panel above backdrop via DOM order.
+ *
+ * Color mapping to theme tokens:
+ *   Night ribbon  → bg-secondary-600  (≈ #505050 dark charcoal)
+ *   Special price → text-primary-700  (≈ #c92222 dark red)
+ *   Save badge    → bg-primary-800    (≈ #bb2649 dark crimson)
+ *   Regular price → line-through opacity-70 text-secondary-darker (muted)
+ *
+ * Reasons-to-buy content comes from the database (x-html) so Tailwind classes
+ * cannot be applied at template level. Styles for .mattress-info-reasons are
+ * defined in Focus/beds/web/tailwind/components/mattress-addon.css using @apply.
+ *
+ * @var Template $block
+ * @var Escaper  $escaper
+ */
+?>
+<div x-show="isInfoOpen"
+     x-cloak
+     class="fixed inset-0 z-60 overflow-y-auto"
+     @keydown.escape.window="closeInfo()">
+
+    <!-- Backdrop — sits behind the panel, click closes -->
+    <div @click="closeInfo()"
+         class="fixed inset-0 bg-black/50"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         aria-hidden="true">
+    </div>
+
+    <!-- Scroll + centering container (padding-top ≈ 8vh from original) -->
+    <div class="flex min-h-full items-start justify-center p-4 pt-16">
+
+        <!-- Modal panel — renders above backdrop via DOM order (no extra z-index needed) -->
+        <div class="relative bg-white rounded-lg shadow-xl w-full max-w-3xl mb-8"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 scale-90"
+             x-transition:enter-end="opacity-100 scale-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 scale-100"
+             x-transition:leave-end="opacity-0 scale-90"
+             role="dialog"
+             aria-modal="true"
+             :aria-label="activeInfoProduct?.name || ''"
+             @click.stop>
+
+            <template x-if="activeInfoProduct">
+                <div class="pb-8">
+
+                    <!-- Product image — full width, tall -->
+                    <div class="relative">
+                        <img :src="activeInfoProduct.popup_image || activeInfoProduct.image || ''"
+                             :alt="activeInfoProduct.name"
+                             class="w-full object-cover rounded-t-lg h-64 lg:h-96">
+
+                        <!-- Night ribbon — bg-secondary-600 ≈ #505050 dark charcoal -->
+                        <div x-show="activeInfoProduct.night_ribbon"
+                             x-text="activeInfoProduct.night_ribbon"
+                             class="absolute left-0 top-8 z-10 bg-secondary-600 text-white
+                                    px-3 py-1 text-xs font-bold uppercase tracking-wide
+                                    shadow-md rounded-r">
+                        </div>
+
+                        <!-- Close button overlaid on image corner -->
+                        <button @click="closeInfo()"
+                                type="button"
+                                class="absolute top-2.5 right-2.5 rounded-full p-2.5
+                                       bg-black/15 hover:bg-black/45 text-white transition-colors"
+                                aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Title with bottom separator -->
+                    <div class="px-5 pt-3 pb-4 mb-4 border-b border-secondary-200">
+                        <h2 class="text-xl font-semibold text-secondary-darker"
+                            x-text="activeInfoProduct.name">
+                        </h2>
+                    </div>
+
+                    <!-- Reasons to buy (raw HTML via x-html — styled by scoped CSS above) -->
+                    <div x-show="activeInfoProduct.reasons_to_buy"
+                         x-html="activeInfoProduct.reasons_to_buy"
+                         class="px-5 mb-6 text-left mattress-info-reasons">
+                    </div>
+
+                    <div class="px-5 mb-5 flex items-center flex-wrap gap-2">
+                        <!-- Special price — text-primary-700 ≈ dark red #c92222 -->
+                        <span x-show="activeInfoProduct.save > 0"
+                              class="text-2xl font-bold text-primary-700"
+                              x-text="'£' + Number(activeInfoProduct.special_price).toFixed(2)">
+                        </span>
+                        <!-- Regular price — muted when saving, full otherwise -->
+                        <span :class="activeInfoProduct.save > 0
+                                        ? 'text-lg line-through opacity-70 font-medium text-secondary-darker'
+                                        : 'text-2xl font-bold text-secondary-darker'"
+                              x-text="'£' + Number(activeInfoProduct.regular_price).toFixed(2)">
+                        </span>
+                    </div>
+
+                </div>
+            </template>
+
+        </div>
+    </div>
+</div>

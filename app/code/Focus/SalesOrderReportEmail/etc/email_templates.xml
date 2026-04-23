@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="daily_sales_order_report" label="Daily Sales Order Report" file="sales_report.html" type="html"
+              module="Focus_SalesOrderReportEmail" area="frontend"/>
+</config>

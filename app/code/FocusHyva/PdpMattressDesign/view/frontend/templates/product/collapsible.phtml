@@ -1,0 +1,57 @@
+<?php
+/**
+ * Mattress collapsible accordion — Hyvä compatible (Alpine.js, no jQuery).
+ *
+ * @var \Focus\PdpMattressDesign\Block\Product\Collapsible $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+declare(strict_types=1);
+
+use Focus\PdpMattressDesign\Block\Product\Collapsible;
+
+/** @var Collapsible $block */
+
+$des = $block->getProcessedDescription();
+$benifits = $block->getProcessedBenifits();
+$freeFastHtml = (string) $block->getChildHtml('mattress_free_fast_delivery');
+
+$items = [];
+
+if (trim(strip_tags($benifits))) {
+    $items[] = ['label' => __('Benefits'), 'content' => html_entity_decode($benifits)];
+}
+if (trim(strip_tags($des))) {
+    $items[] = ['label' => __('Description'), 'content' => $des];
+}
+if (trim(strip_tags($freeFastHtml))) {
+    $items[] = ['label' => __('Free & Fast Premium Delivery'), 'content' => $freeFastHtml];
+}
+?>
+
+<?php if (!empty($items)): ?>
+    <div class="custom-collapsible-wrapper">
+        <?php foreach ($items as $index => $item): ?>
+            <div class="collapsible-item" x-data="{ open: <?= $index === 0 ? 'true' : 'false' ?> }">
+                <button
+                    class="collapsible-btn"
+                    :class="{ 'active': open }"
+                    @click="open = !open"
+                    :aria-expanded="open"
+                    type="button"
+                >
+                    <?= $escaper->escapeHtml($item['label']) ?>
+                </button>
+                <div
+                    class="collapsible-content"
+                    x-show="open"
+                    x-transition:enter="transition-all duration-200 ease-out"
+                    x-transition:leave="transition-all duration-200 ease-in"
+                    x-cloak
+                >
+                    <?= /* @noEscape */ $item['content'] ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>

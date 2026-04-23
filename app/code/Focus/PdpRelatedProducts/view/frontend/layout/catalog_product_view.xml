@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="catalog.product.related">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Focus_PdpRelatedProducts::related.phtml</argument>
+            </action>
+            <arguments>
+                <argument name="viewModel" xsi:type="object">Focus\PdpRelatedProducts\ViewModel\GetCategories</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

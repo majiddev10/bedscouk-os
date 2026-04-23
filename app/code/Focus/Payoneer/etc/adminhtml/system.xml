@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="payoneer" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Payoneer</label>
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                </field>
+                <field id="merchant_gateway_key" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API username</label>
+                    <backend_model>Focus\Payoneer\Model\Config\Backend\ApiValidate</backend_model>
+                </field>
+                <field id="environment" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Environment</label>
+                    <source_model>Focus\Payoneer\Model\Adminhtml\Source\Fields</source_model>
+                </field>
+                <field id="live_api_key" translate="label" type="password" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Live API token</label>
+                    <depends>
+                        <field id="environment">live</field>
+                    </depends>
+                </field>
+                <field id="live_store_code" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Live Store code</label>
+                    <depends>
+                        <field id="environment">live</field>
+                    </depends>
+                </field>
+                <field id="live_host_name" translate="label" type="text" sortOrder="70" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>Live OPG hostname</label>
+                    <validate>validate-url validate-no-html-tags</validate>
+                    <depends>
+                        <field id="environment">live</field>
+                    </depends>
+                </field>
+                <field id="sandbox_api_key" translate="label" type="password" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Test API token</label>
+                    <depends>
+                        <field id="environment">test</field>
+                    </depends>
+                </field>
+                <field id="sandbox_store_code" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Test Store code</label>
+                    <depends>
+                        <field id="environment">test</field>
+                    </depends>
+                </field>
+                <field id="sandbox_host_name" translate="label" type="text" sortOrder="100" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>Test OPG hostname</label>
+                    <validate>validate-url validate-no-html-tags</validate>
+                    <depends>
+                        <field id="environment">test</field>
+                    </depends>
+                </field>
+                <field id="key_validation" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label></label>
+                    <frontend_model>Focus\Payoneer\Block\Adminhtml\Form\Field\ValidateCredentials</frontend_model>
+                    <comment>Makes a List API call to check if it returns HTTP 200 and the interaction reason is OK</comment>
+                </field>
+                <field id="success_url" translate="label" type="text" sortOrder="111" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return URL</label>
+                    <frontend_model>Focus\Payoneer\Block\Adminhtml\Form\Field\Disable</frontend_model>
+                </field>
+                <field id="cancel_url" translate="label" type="text" sortOrder="112" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cancel URL</label>
+                    <frontend_model>Focus\Payoneer\Block\Adminhtml\Form\Field\Disable</frontend_model>
+                </field>
+                <field id="notification_url" translate="label" type="text" sortOrder="113" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Notification URL</label>
+                </field>
+                <field id="payment_action" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Payment action</label>
+                    <source_model>Focus\Payoneer\Model\Adminhtml\Source\Fields::paymentAction</source_model>
+                </field>
+                <field id="payment_flow" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Payment flow</label>
+                    <source_model>Focus\Payoneer\Model\Adminhtml\Source\Fields::paymentFlow</source_model>
+                </field>
+                <field id="order_reference_message" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order reference message</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="language_mapping" translate="label" type="text" sortOrder="145" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>Magento-Payoneer Language Mapping</label>
+                    <comment>Mapping will be in the format - magento_language_code:payoneer_language_code. Multiple entries should be separated by comma. Eg: en_CA:en_US,en_NL:en_GB...</comment>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Payment method position</label>
+                    <frontend_class>validate-number</frontend_class>
+                </field>
+<!--                <field id="debug" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">-->
+<!--                    <label>Debug</label>-->
+<!--                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>-->
+<!--                </field>-->
+<!--                <field id="download_logs" translate="label" type="label" sortOrder="170" showInDefault="1"-->
+<!--                       showInWebsite="1" showInStore="1">-->
+<!--                    <frontend_model>Focus\Payoneer\Block\Adminhtml\System\Config\Form\Field\Link\DownloadLogs</frontend_model>-->
+<!--                </field>-->
+                <group id="notification_settings" translate="label" showInDefault="0" showInWebsite="0" showInStore="0" sortOrder="170">
+                    <label>Notification Setings</label>
+                    <frontend_model>Magento\Config\Block\System\Config\Form\Fieldset</frontend_model>
+                    <field id="cleanup_days" translate="label" type="text" sortOrder="145" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Notification Cleanup Days</label>
+                        <comment>Cronjob will remove all the processed notifications which are created this much of days before.eg:4, means remove notification created 4 days before.</comment>
+                    </field>
+                    <field id="send_email_days" translate="label" type="text" sortOrder="145" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Email Notification Days</label>
+                        <comment>Send email notifications for the unprocessed notification which are created this much of days before.eg:4, means send email for notification which are created 4 days before.</comment>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

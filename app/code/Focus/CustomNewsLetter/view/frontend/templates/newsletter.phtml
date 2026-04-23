@@ -1,0 +1,352 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var NewsletterPopup $block */
+
+use Focus\CustomNewsLetter\Block\NewsletterPopup;
+
+$isNewsletterEnabled = $block->isNewsletterEnabled();
+
+if ($isNewsletterEnabled): ?>
+    <div id="custom-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <div class="modal-text-content">
+                    <p class="email-error-message"></p>
+                    <h2 class="modal-title"><?= $block->escapeHtml(__('Be the first to know…')) ?></h2>
+                    <p class="modal-description">
+                        <?= $block->escapeHtml(__('Would you like to receive 20% off your first order and be updated with our latest news, offers, and promotions?')) ?>
+                    </p>
+                    <p class="modal-description-two">
+                        <?= $block->escapeHtml(__('Enter your email address below to join our mailing list.')) ?>
+                    </p>
+                    <form class="form subscribe"
+                          novalidate
+                          action="<?= $block->getUrl('subscribe/index/index') ?>"
+                          method="post"
+                          id="newsletter-validate-detail">
+                        <div class="field newsletter">
+                            <div class="control">
+                                <label for="newsletter">
+                                    <input name="email" type="email" id="newsletteremail"
+                                           placeholder="<?= $block->escapeHtml(__('Your email')) ?>"
+                                           data-validate="{required:true, 'validate-email':true}" required/>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button class="action subscribe primary"
+                                    title="<?= $block->escapeHtmlAttr(__('Sign Up')) ?>"
+                                    type="submit"
+                                    id="custom-subscribe"
+                                    aria-label="Sign Up">
+                                <span><?= $block->escapeHtml(__('SIGN UP')) ?></span>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="privacy-policy">
+                        <a href="<?= $block->escapeUrl($block->getUrl('privacy-policy')) ?>">
+                            <?= $block->escapeHtml(__('See our Privacy Policy')) ?>
+                        </a>
+                    </p>
+                </div>
+                <div class="modal-image-content">
+                    <img src="<?= $block->getViewFileUrl('Focus_CustomNewsLetter::images/abc.jpg') ?>"
+                         alt="Newsletter Image" class="desktop-image">
+                    <img src="<?= $block->getViewFileUrl('Focus_CustomNewsLetter::images/bed.png') ?>"
+                         alt="Newsletter Image" class="mobile-image">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="second-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn second-close-btn">&times;</span>
+            <div class="second-modal-content">
+                <h2>Thanks for signing up</h2>
+                <br>
+                <p>Look out for an email in your inbox.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Include CSS for Modals -->
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 10px;
+            border: 1px solid #888;
+            width: 48%;
+            position: relative;
+            display: flex;
+        }
+
+        .modal-body {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-text-content {
+            width: 60%;
+            text-align: center;
+            padding: 45px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+            padding-top: 15px;
+        }
+
+        .modal-description .modal-description-two {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .field.newsletter {
+            margin-bottom: 15px;
+        }
+
+        .control label input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .actions button.action.subscribe.primary {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .actions button.action.subscribe.primary:hover {
+            background-color: #444;
+        }
+
+        .privacy-policy {
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .privacy-policy a {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        .modal-image-content {
+            width: 50%;
+        }
+
+        .modal-image-content img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .close-btn, .second-close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            padding-left: 5px;
+        }
+
+        .close-btn:hover, .close-btn:focus, .second-close-btn:hover, .second-close-btn:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        .second-modal-content {
+            text-align: center;
+            padding-left: 170px;
+            padding-top: 25px;
+            padding-bottom: 25px;
+        }
+
+        .email-error-message {
+            color: red;
+        }
+
+        .desktop-image {
+            display: block;
+        }
+
+        .mobile-image {
+            display: none;
+        }
+
+        .second-modal-content {
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .second-modal-content h2 {
+            font-size: 20px;
+        }
+
+        .second-modal-content p {
+            font-size: 14px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 85%;
+                flex-direction: column; /* Stack items vertically on smaller screens */
+            }
+
+            .modal-body {
+                flex-direction: column-reverse; /* Reverse the order to display the image first */
+                align-items: center;
+            }
+
+            .modal-text-content, .modal-image-content {
+                width: 100%;
+                text-align: center;
+                padding-top: 0px;
+            }
+
+            .modal-image-content img {
+                width: 100%; /* Adjust image width as needed */
+                height: auto; /* Maintain aspect ratio */
+                margin-top: -40px;
+                border-radius: 5px;
+            }
+
+            .modal-description {
+                display: none;
+            }
+
+            .close-btn {
+                z-index: 10000;
+                color: white;
+            }
+
+            .desktop-image {
+                display: none;
+            }
+
+            .mobile-image {
+                display: block;
+            }
+
+        }
+    </style>
+    <!-- Include JavaScript for Modals -->
+    <script>
+        require(['jquery', 'mage/url', 'mage/validation'], function ($, urlBuilder) {
+            $(document).ready(function () {
+                var firstModal = $('#custom-modal');
+                var secondModal = $('#second-modal');
+                var firstCloseBtn = $('.close-btn');
+                var submitBtn = $('#custom-subscribe');
+                var secondCloseBtn = $('.second-close-btn');
+                var form = $('.custom-subscribe');
+                var firstModalContent = $('.email-error-message');
+                var secondModalContent = $('.second-modal-content');
+                var emailInput = $('#newsletteremail');
+
+                function showModal(modal) {
+                    modal.show();
+                }
+
+                function hideModal(modal) {
+                    modal.hide();
+                }
+
+                // Close the first modal on clicking the close button
+                firstCloseBtn.on('click', function () {
+                    hideModal(firstModal);
+                });
+
+                // Close the second modal on clicking the close button
+                secondCloseBtn.on('click', function () {
+                    hideModal(secondModal);
+                });
+
+                // Close modal when clicking outside the modal-content
+                $(window).on('click', function (e) {
+                    if ($(e.target).is('.modal')) {
+                        hideModal(firstModal);
+                        hideModal(secondModal);
+                    }
+                });
+
+                // Show the first modal on page reload
+                if (!sessionStorage.getItem('modalShown')) {
+                    showModal(firstModal);
+                    sessionStorage.setItem('modalShown', 'true');
+                }
+
+                // Handle form submission via AJAX
+                submitBtn.on('click', function (e) {
+                    e.preventDefault(); // Prevent page reload
+
+                    var emailValue = emailInput.val().trim();
+
+                    // Email validation
+                    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(emailValue)) {
+                        // Display invalid email error in the first modal
+                        firstModalContent.html('<p>Please enter a valid email address.</p>');
+                        showModal(firstModal);
+                        return; // Exit here, don't show the second modal
+                    }
+
+                    $.ajax({
+                        url: '<?= $block->getUrl('subscribe/index/index') ?>',
+                        type: 'POST',
+                        global: false,
+                        dataType: 'json',
+                        data: {
+                            email: emailValue
+                        },
+                        success: function (response) {
+                            hideModal(firstModal);
+
+                            if (response.success) {
+                                // Display success message in the second modal
+                                secondModalContent.html('<h2>Thanks for signing up!</h2><br><p>' + response.message + '</p>');
+                            } else if (response.success === false) {
+                                // Display error message in the second modal
+                                secondModalContent.html('<h2>Already Subscribed!</h2><br><p>' + response.message + '</p>');
+                            } else if (response.invalid) {
+                                // Display invalid email error in the first modal
+                                firstModalContent.html('<p>' + response.message + '</p>');
+                                showModal(firstModal); // Keep the first modal open to allow re-entering the email
+                                return; // Exit here, don't show the second modal
+                            }
+                            showModal(secondModal);
+                        },
+                        error: function () {
+                            hideModal(firstModal);
+                            secondModalContent.html('<h2>Subscription Error</h2><br><p>There was an error with your subscription. Please try again later.</p>');
+                            showModal(secondModal);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+<?php endif; ?>

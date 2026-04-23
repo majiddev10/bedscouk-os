@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="related_products_cron_group">
+        <job name="related_products_automatic_update_cron" instance="Focus\PdpRelatedProducts\Cron\RelatedProducts"
+             method="execute">
+            <schedule>59 23 * * *</schedule>
+        </job>
+    </group>
+</config>

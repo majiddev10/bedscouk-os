@@ -1,0 +1,62 @@
+<?php
+/**
+ * Mattress PDP layout — Hyvä compatible.
+ * Wraps gallery column in a relative div for label positioning; omits custom-usp.
+ *
+ * @var \Magento\Catalog\Block\Product\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\View;
+use Magento\Framework\Escaper;
+
+/** @var View $block */
+/** @var Escaper $escaper */
+?>
+
+<section
+    class="pb-6 md:py-6 grid grid-cols-1 gap-4 md:items-start md:grid-cols-[58%_minmax(0px,1fr)] lg:gap-x-10"
+    aria-label="<?= $escaper->escapeHtmlAttr(__('Product Info')) ?>"
+>
+    <?php
+    /*
+     * Mobile (1-col grid):
+     *   `contents` dissolves this div, making gallery (order-1) and mattress-container (order-3)
+     *   direct grid children. product.info (order-2) then slots between them visually.
+     *   Result: gallery → product.info → features/collapsible
+     *
+     * Desktop (md:block):
+     *   This div becomes a normal block in the left grid column. Gallery and mattress-container
+     *   stack naturally inside it — no grid gap between them, mattress sits flush under the gallery.
+     */
+    ?>
+    <div class="contents md:block">
+        <div class="relative order-1">
+            <?= $block->getChildHtml('product.gallery.labels') ?>
+            <?= $block->getChildHtml('product.media') ?>
+        </div>
+        <div class="order-3 md:order-none">
+            <?= $block->getChildHtml('product.mattress.container') ?>
+        </div>
+    </div>
+
+    <?php /* Col 2 on desktop, order-2 on mobile — product info (title, price, swatches, ATC…) */ ?>
+    <div class="order-2 md:order-none">
+        <?= $block->getChildHtml('product.info') ?>
+    </div>
+</section>
+
+<?= $block->getChildHtml('product_options_wrapper_bottom') ?>
+
+<?= $block->getChildHtml('product.info.details') ?>
+
+<?= $block->getChildHtml('related') ?>
+
+<?= $block->getChildHtml('upsell') ?>
+
+<section aria-label="<?= $escaper->escapeHtmlAttr(__('Product Reviews')) ?>">
+    <?= $block->getChildHtml('review_list') ?>
+    <?= $block->getChildHtml('review_form') ?>
+</section>

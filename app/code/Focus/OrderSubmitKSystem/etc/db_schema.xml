@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Add column to premier_deliveries_url_code "sales_order" -->
+    <table name="sales_order">
+        <!-- Add column to Delivery Url "sales_order" -->
+        <column xsi:type="varchar" name="premier_deliveries_url_code" length="255" nullable="false"
+                comment="K System Consignment Number"/>
+    </table>
+</schema>

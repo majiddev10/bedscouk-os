@@ -1,0 +1,31 @@
+{
+    "name": "amasty/module-blog-pro-subscription-package",
+    "description": "Blog Pro Subscription Package by Amasty",
+    "require": {
+        "php": ">=7.3",
+        "amasty/base": ">=1.17.0",
+        "amasty/blog": ">=2.11.2"
+    },
+    "suggest": {
+        "amasty/module-blog-hyva": "Install this package to ensure the Blog Pro extension works with Hyv\u00e4 Theme.",
+        "amasty/module-ai-blog-pro-content-generator": "Install this package for ChatGPT AI Content Generator compatibility.",
+        "amasty/blog-sitemap": "Install this package to add the compatibility with Magento 2 XML sitemap functionality for Blog Posts.",
+        "amasty/module-blog-xml-sitemap": "This package provides the possibility of adding hreflang tags to the Blog posts, categories and author pages.",
+        "amasty/module-blog-export-entity": "Install this package for compatibility with Blog Export Entity subscription features.",
+        "amasty/module-blog-import-entity": "Install this package for compatibility with Blog Import Entity subscription features.",
+        "amasty/module-blog-pro-subscription-functionality": "Install this package for compatibility with subscription features.",
+        "amasty/module-blog-api": "Install this package for REST API compatibility."
+    },
+    "homepage": "https://amasty.com/",
+    "type": "magento2-module",
+    "version": "2.14.0",
+    "license": "proprietary",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Amasty\\BlogProSubscriptionPackage\\": ""
+        }
+    }
+}

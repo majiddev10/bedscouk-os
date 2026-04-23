@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="coxandcox" translate="label" sortOrder="105">
+            <label>Cox and Cox</label>
+        </tab>
+        <section id="cox_and_cox_canonical" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="0" showInStore="0">
+            <tab>coxandcox</tab>
+            <label>Canonical</label>
+            <resource>CoxAndCox_Canonical::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="is_cms_canonical_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable CMS canonical</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable/disable CMS canonical. The canonical will be added only if robots tag didn't set to 'NOINDEX,FOLLOW' or 'NOINDEX,NOFOLLOW]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

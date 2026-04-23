@@ -1,0 +1,209 @@
+<?php
+/**
+ * @var $block GetAttributeSet
+ */
+
+use Focus\GardenModa\Block\GetAttributeSet;
+
+$product = $block->getProduct();
+
+if ($block->isGardenModa()): ?>
+<div class="garden-moda">
+    <?=
+    $this->getLayout()
+        ->createBlock('Magento\Cms\Block\Block')
+        ->setBlockId('garden_moda')
+        ->toHtml();
+    ?>
+</div>
+<?php if ($product->getTypeId() == 'simple') { ?>
+<style>
+    .garden-moda {
+        position: absolute;
+        top: -53px;
+        left: 64%;
+        width: 80px;
+    }
+
+    .product-info-stock-sku {
+        position: relative;
+    }
+
+    /* Media Queries */
+
+    @media screen and (max-width: 991px) {
+        .garden-moda {
+            width: 65px;
+            top: -47px;
+        }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 991px) {
+        .garden-moda {
+            left: 73%;
+        }
+    }
+
+
+
+    @media screen and (min-width:501px) and (max-width: 520px) {
+        .garden-moda {
+            width: 60px;
+            left: 60%;
+        }
+    }
+
+    @media screen and (min-width:481px) and (max-width: 500px) {
+        .garden-moda {
+            width: 60px;
+            left: 63%;
+        }
+    }
+
+    @media screen and (min-width:461px) and (max-width: 480px) {
+        .garden-moda {
+            width: 60px;
+            left: 67%;
+        }
+    }
+
+    @media screen and (min-width:441px) and (max-width: 460px) {
+        .garden-moda {
+            right: 17%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+    @media screen and (min-width:426px) and (max-width: 440px) {
+        .garden-moda {
+            right: 13%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+
+    @media screen and (min-width:410px) and (max-width: 425px) {
+        .garden-moda {
+            right: 10%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+    @media screen and (min-width:396px) and (max-width: 410px) {
+        .garden-moda {
+            right: 22px;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+
+    @media screen and (max-width:395px) {
+        .garden-moda {
+            right: 0;
+            width: 60px;
+            left: unset;
+            margin-right: 12px;
+        }
+    }
+</style>
+<?php } ?>
+<?php if ($product->getTypeId() == 'configurable') { ?>
+<style>
+    .garden-moda {
+        position: absolute;
+        top: -53px;
+        left: 64%;
+        width: 80px;
+    }
+
+    .product-info-stock-sku {
+        position: relative;
+    }
+
+    /* Media Queries */
+
+    @media screen and (max-width: 991px) {
+        .garden-moda {
+            width: 65px;
+            top: -47px;
+        }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 991px) {
+        .garden-moda {
+            left: 73%;
+        }
+    }
+
+
+
+    @media screen and (min-width:501px) and (max-width: 520px) {
+        .garden-moda {
+            width: 60px;
+            left: 60%;
+        }
+    }
+
+    @media screen and (min-width:481px) and (max-width: 500px) {
+        .garden-moda {
+            width: 60px;
+            left: 63%;
+        }
+    }
+
+    @media screen and (min-width:461px) and (max-width: 480px) {
+        .garden-moda {
+            width: 60px;
+            left: 67%;
+        }
+    }
+
+    @media screen and (min-width:441px) and (max-width: 460px) {
+        .garden-moda {
+            right: 17%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+    @media screen and (min-width:426px) and (max-width: 440px) {
+        .garden-moda {
+            right: 13%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+
+    @media screen and (min-width:410px) and (max-width: 425px) {
+        .garden-moda {
+            right: 10%;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+    @media screen and (min-width:396px) and (max-width: 410px) {
+        .garden-moda {
+            right: 22px;
+            width: 60px;
+            left: unset;
+        }
+    }
+
+
+    @media screen and (max-width:395px) {
+        .garden-moda {
+            right: 0;
+            width: 60px;
+            left: unset;
+            margin-right: 12px;
+        }
+    }
+</style>
+<?php } ?>
+<?php endif; ?>

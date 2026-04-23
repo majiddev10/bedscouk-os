@@ -1,0 +1,40 @@
+{
+    "extensions": [
+        {
+            "src": "vendor/hyva-themes/magento2-theme-module/src"
+        },
+        {
+            "src": "app/code/FocusHyva/Components"
+        },
+        {
+            "src": "app/code/FocusHyva/LayeredNavigation"
+        },
+        {
+            "src": "app/code/FocusHyva/StorageAddons"
+        },
+        {
+            "src": "app/code/FocusHyva/PdpMostPopularColorFabric"
+        },
+        {
+            "src": "app/code/FocusHyva/PdpRelatedProducts"
+        },
+        {
+            "src": "app/code/FocusHyva/PdpMattressDesign"
+        },
+        {
+            "src": "app/code/FocusHyva/ProductDescriptions"
+        },
+        {
+            "src": "app/code/FocusHyva/ProductLabels"
+        },
+        {
+            "src": "app/code/FocusHyva/MattressAddon"
+        },
+        {
+            "src": "vendor/mollie/magento2-hyva-compatibility/src/Mollie_HyvaCompatibility"
+        },
+        {
+            "src": "app/code/FocusHyva/QuickCart"
+        }
+    ]
+}

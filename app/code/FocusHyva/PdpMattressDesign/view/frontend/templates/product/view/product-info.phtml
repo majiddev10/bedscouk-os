@@ -1,0 +1,86 @@
+<?php
+/**
+ * Mattress PDP info column — Hyvä compatible.
+ * Mattress-specific ordering: breadcrumbs → title → price → trust_pilot →
+ * highlights → form (swatches/ATC) → klarna.osm → bestsellers → kec → additional.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductPage;
+use Magento\Catalog\Model\Product;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ProductPage $productViewModel */
+$productViewModel = $viewModels->require(ProductPage::class);
+
+/** @var Product $product */
+$product = $productViewModel->getProduct();
+?>
+<div class="mb-6">
+    <?= $block->getChildHtml('breadcrumbs') ?>
+    <div aria-hidden="true"
+         class="page-title text-secondary-darker text-2xl lg:text-3xl font-semibold tracking-wider mb-3 md:block"
+         data-ui-id="page-title-wrapper">
+        <?= $escaper->escapeHtml($product->getName()) ?>
+    </div>
+
+    <div class="flex flex-col sm:flex-row justify-between my-2">
+        <div class="inline-flex flex-wrap items-center [&>*+*]:before:content-['–'] [&>*+*]:before:mx-1.5">
+            <?= $block->getChildHtml('product.info.stockstatus') ?>
+            <span class="text-gray-900"><?= $escaper->escapeHtml($product->getSku()) ?></span>
+        </div>
+    </div>
+
+    <?= $block->getChildHtml('product.highlights') ?>
+
+    <?= $block->getChildHtml('trust_pilot') ?>
+
+    <div class="bg-white rounded-lg p-5 my-4">
+        <div role="group" aria-label="<?= $escaper->escapeHtmlAttr('Price') ?>">
+            <?= $block->getChildHtml('product.info.price') ?>
+        </div>
+
+        <?= $block->getChildHtml('product.info.form') ?>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-center my-4 flex-wrap gap-4">
+        <?php if ($product->isSaleable()): ?>
+            <?= $block->getChildHtml('product.info.quantity') ?>
+            <?= $block->getChildHtml('product.info.addtocart') ?>
+        <?php endif; ?>
+    </div>
+
+    <?= $block->getChildHtml('coupon_message') ?>
+    <?= $block->getChildHtml('mattress.payment.logos') ?>
+
+    <?= $block->getChildHtml('klarna.osm.product') ?>
+
+    <?= $block->getChildHtml('mattress.best_seller.products') ?>
+
+    <?= $block->getChildHtml('klarna.kec.product') ?>
+
+    <?php if ($product->isSaleable() && $block->getChildHtml('addtocart.shortcut.buttons')): ?>
+        <div class="flex mt-4 justify-end">
+            <?= $block->getChildHtml('addtocart.shortcut.buttons') ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($additionalActions = $block->getChildHtml('product.info.additional.actions')): ?>
+        <div class="flex mt-4 justify-end">
+            <?= /** @noEscape */ $additionalActions ?>
+        </div>
+    <?php endif; ?>
+
+    <?= $block->getChildHtml('product.info.additional') ?>
+</div>

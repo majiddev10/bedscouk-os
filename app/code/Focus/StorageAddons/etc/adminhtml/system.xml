@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="storage_addons" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1"
+                 showInStore="1" canRestore="1">
+            <label>Storage Addons</label>
+            <tab>focus</tab>
+            <resource>Focus_StorageAddons::config_setting</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Storage Addons Configuration</label>
+                <field id="attribute_set_list" translate="label" type="multiselect" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Select Attribute Sets to Display Storage Addons</label>
+                    <source_model>Focus\StorageAddons\Model\Config\AttributeSetList</source_model>
+                </field>
+                <field id="special_case_skus" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Special Case Skus</label>
+                    <comment>Add Comma-separated SKUs, e.g., DS506,DS507,DS508,DS505 (special case SKUs refer to products that display only limited storage options, such as: No Drawers, 2 Drawers Left Side, 2 Drawers Right Side, and 4 Drawers).</comment>
+                </field>
+                <field id="ottoman_storage_allowed_product_skus" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Ottoman Storage Allowed on Products</label>
+                    <comment>Add Comma-separated SKUs, e.g., DS506,DS507,DS508,DS505 (If this field is empty If this field is empty, the Ottoman storage addon will be displayed for all products. If the field contains SKUs, then only those products will show the ottoman storage addon).</comment>
+                </field>
+            </group>
+            <group id="popular" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Storage Addons Most Popular Configuration</label>
+                <field id="popular_text" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Popular Text</label>
+                    <comment>Text to display on most popular storage addon products (e.g., "MOST POPULAR")</comment>
+                </field>
+                <field id="configurable_product" translate="label" type="multiselect" sortOrder="2" showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Display Popular Text on Storage Addon Products</label>
+                    <source_model>Focus\StorageAddons\Model\Config\ConfigurableProducts</source_model>
+                    <comment>Select child products from StorageAddons configurable product to display "MOST POPULAR" text</comment>
+                </field>
+            </group>
+            <group id="storage_addons_cron" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Cron Settings</label>
+                <field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When it is disabled: The cron job will continue to execute on schedule, but no product data will be modified during execution</comment>
+                </field>
+                <field id="frequency" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Frequency</label>
+                    <source_model>Magento\Cron\Model\Config\Source\Frequency</source_model>
+                    <backend_model>Focus\StorageAddons\Model\Config\CronConfig</backend_model>
+                </field>
+                <field id="time" translate="label comment" sortOrder="30" type="time" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Start Time</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

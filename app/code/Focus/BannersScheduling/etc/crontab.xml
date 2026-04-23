@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="banners_scheduling_cron_group">
+        <job name="focus_cronforbannersscheduling" instance="Focus\BannersScheduling\Cron\BannersScheduler"
+             method="execute">
+            <config_path>crontab/banners_scheduling_cron_group/jobs/focus_cronforbannersscheduling/schedule/cron_expr
+            </config_path>
+        </job>
+    </group>
+</config>

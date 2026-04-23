@@ -1,0 +1,199 @@
+<?php
+
+declare(strict_types=1);
+
+use FocusHyva\LayeredNavigation\ViewModel\PriceFilter;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var PriceFilter $priceFilter */
+$priceFilter = $block->getData('view_model_price_filter');
+
+$minPrice   = (int) $priceFilter->getMinPrice();
+$maxPrice   = (int) $priceFilter->getMaxPrice();
+$currentMin = (int) $priceFilter->getCurrentMinPrice();
+$currentMax = (int) $priceFilter->getCurrentMaxPrice();
+$currencySymbol = $escaper->escapeJs($priceFilter->getCurrencySymbol());
+
+// Step: divide range into ~100 positions, matching the old slider behaviour
+$step = max(1, (int) floor(($maxPrice - $minPrice) / 100));
+
+$hasPriceFilter = $priceFilter->hasPriceFilter();
+?>
+<?php if ($maxPrice > $minPrice): ?>
+    <style>
+        .price-range-input {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+        .price-range-input::-webkit-slider-runnable-track { background: transparent; }
+        .price-range-input::-moz-range-track             { background: transparent; }
+        .price-range-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            pointer-events: all;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 1px solid #4b5357;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: grab;
+        }
+        .price-range-input::-moz-range-thumb {
+            pointer-events: all;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 1px solid #4b5357;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            cursor: grab;
+        }
+        .price-range-input:active::-webkit-slider-thumb { cursor: grabbing; }
+        .price-range-input:active::-moz-range-thumb     { cursor: grabbing; }
+    </style>
+
+    <script>
+        function priceSlider({ min, max, low, high, step, currency }) {
+            return {
+                min, max, low, high, step, currency,
+                timer: null,
+                init() {
+                    const sync = () => {
+                        this.$refs.lowInput.value  = this.low;
+                        this.$refs.highInput.value = this.high;
+                    };
+
+                    // Use rAF so we run AFTER the browser's session-history form
+                    // restoration, which overwrites input values even on a normal
+                    // Back navigation (not just bfcache). $nextTick fires too early.
+                    requestAnimationFrame(sync);
+
+                    // Also handle bfcache restores (e.persisted = true).
+                    // Guard against duplicate listeners if Alpine re-mounts the component.
+                    if (!this.$el._pageshowBound) {
+                        this.$el._pageshowBound = true;
+                        window.addEventListener('pageshow', (e) => { if (e.persisted) requestAnimationFrame(sync); });
+                    }
+                },
+                get clearUrl() {
+                    let params = new URLSearchParams(window.location.search);
+                    params.delete('price');
+                    params.delete('p');
+                    return window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+                },
+                get fillLeft() {
+                    return ((this.low - this.min) / (this.max - this.min)) * 100 + '%';
+                },
+                get fillRight() {
+                    return ((this.max - this.high) / (this.max - this.min)) * 100 + '%';
+                },
+                updateLow(v) {
+                    this.low = Math.min(Number(v), this.high - this.step);
+                    this.$refs.lowInput.value = this.low;
+                    this.navigate();
+                },
+                updateHigh(v) {
+                    this.high = Math.max(Number(v), this.low + this.step);
+                    this.$refs.highInput.value = this.high;
+                    this.navigate();
+                },
+                navigate() {
+                    clearTimeout(this.timer);
+                    this.timer = setTimeout(() => {
+                        let params = new URLSearchParams(window.location.search);
+                        params.set('price', this.low + '-' + this.high);
+                        params.delete('p');
+                        window.location.href = window.location.pathname + '?' + params.toString();
+                    }, 600);
+                }
+            }
+        }
+
+        window.addEventListener('alpine:init', () => Alpine.data('priceSlider', priceSlider), { once: true });
+    </script>
+    <?php $hyvaCsp->registerInlineScript() ?>
+
+    <div x-data="priceSlider({
+            min: <?= $minPrice ?>,
+            max: <?= $maxPrice ?>,
+            low: <?= $currentMin ?>,
+            high: <?= $currentMax ?>,
+            step: <?= $step ?>,
+            currency: '<?= /* @noEscape */ $currencySymbol ?>'
+         })"
+         class="flex flex-col gap-1 flex-1 min-w-0 sm:min-w-xs max-w-full mx-auto">
+
+        <div class="text-center">
+            <span class="label text-sm text-secondary uppercase"><?= $escaper->escapeHtml(__('Price')) ?></span>
+        </div>
+
+        <!-- Slider row: min label + track + max label -->
+        <div class="flex items-center gap-1 sm:gap-4">
+            <!-- Current min label -->
+            <span class="text-secondary whitespace-nowrap w-fit sm:w-16 text-right text-xs sm:text-sm"
+                  x-text="currency + low"></span>
+
+            <!-- Track + handles -->
+            <div class="relative flex-1 min-w-0 h-6 flex items-center">
+                <div class="absolute inset-x-0 h-2 bg-gray-300 rounded-full"></div>
+                <div class="absolute h-2 bg-secondary rounded-full"
+                     :style="'left:' + fillLeft + ';right:' + fillRight"></div>
+
+                <!-- Low handle — static value avoids Alpine overriding native drag -->
+                <input type="range"
+                       class="price-range-input"
+                       x-ref="lowInput"
+                       min="<?= $minPrice ?>"
+                       max="<?= $maxPrice ?>"
+                       step="<?= $step ?>"
+                       value="<?= $currentMin ?>"
+                       autocomplete="off"
+                       :style="{ zIndex: low >= max - step ? 11 : 3 }"
+                       @input="updateLow($event.target.value)"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Minimum price')) ?>">
+
+                <!-- High handle -->
+                <input type="range"
+                       class="price-range-input z-10"
+                       x-ref="highInput"
+                       min="<?= $minPrice ?>"
+                       max="<?= $maxPrice ?>"
+                       step="<?= $step ?>"
+                       value="<?= $currentMax ?>"
+                       autocomplete="off"
+                       @input="updateHigh($event.target.value)"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Maximum price')) ?>">
+            </div>
+
+            <!-- Current max label -->
+            <span class="text-secondary whitespace-nowrap w-fit sm:w-16 text-xs sm:text-sm"
+                  x-text="currency + high"></span>
+        </div>
+
+        <!-- Clear filter link — only shown when a price filter is active -->
+        <?php if ($hasPriceFilter): ?>
+            <a :href="clearUrl"
+               class="text-xs underline-offset-2 underline whitespace-nowrap text-secondary hover:text-secondary-darker text-center"
+               title="<?= $escaper->escapeHtmlAttr(__('Remove price filter')) ?>">
+                <?= $escaper->escapeHtml(__('Clear')) ?>
+            </a>
+        <?php endif ?>
+    </div>
+<?php endif ?>

@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="sales_email_sender_cron_group">
+        <job name="focus_salesemailsender" instance="Focus\SalesOrderReportEmail\Cron\EmailSender"
+             method="execute">
+            <config_path>crontab/sales_email_sender_cron_group/jobs/focus_salesemailsender/schedule/cron_expr
+            </config_path>
+        </job>
+    </group>
+</config>

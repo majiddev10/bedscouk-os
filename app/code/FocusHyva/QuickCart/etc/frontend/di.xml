@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\CustomerData\DefaultItem">
+        <plugin name="focushyva_quickcart_default_item"
+                type="FocusHyva\QuickCart\Plugin\Checkout\CustomerData\DefaultItemPlugin"
+                sortOrder="20"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\Cart">
+        <plugin name="focushyva_quickcart_cart"
+                type="FocusHyva\QuickCart\Plugin\Checkout\CustomerData\CartPlugin"
+                sortOrder="20"/>
+    </type>
+</config>

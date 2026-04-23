@@ -1,0 +1,28 @@
+<?php
+/**
+ * This file is part of the Awin AdvertiserTracking module
+ */
+
+/** @var Awin\AdvertiserTracking\Block\AllPageTemplate $block */
+if ($block->isConfigured() && $block->getImgTagIfApplicable()) {
+    echo $secureRenderer->renderTag(
+        'script',
+        [
+            'type' => 'text/javascript'
+        ],
+        $block->getImgTagIfApplicable(),
+        false
+    );    
+}
+if ($block->isConfigured()) {
+    echo $secureRenderer->renderTag(
+        'script',
+        [
+            'defer' => true,
+            'src' => "https://www.dwin1.com/" . $block->getAdvertiserId() . ".js"
+        ],
+        '',
+        false
+    );
+?>
+<?php } ?>

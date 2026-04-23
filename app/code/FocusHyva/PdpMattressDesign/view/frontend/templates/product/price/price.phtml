@@ -1,0 +1,129 @@
+<?php
+/**
+ * Mattress PDP price — Hyvä compatible.
+ * Uses ProductPrice ViewModel + Alpine reactive to update-prices-{id} event.
+ * CSS class names mirror the Luma final_price.phtml so mattress.css selectors apply.
+ *
+ * @var \Magento\Catalog\Block\Product\AbstractProduct $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+
+declare(strict_types=1);
+
+use FocusHyva\Pricing\ViewModel\SavingPrice;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\ProductPage;
+use Hyva\Theme\ViewModel\ProductPrice;
+use Magento\Catalog\Pricing\Price\FinalPrice;
+use Magento\Catalog\Pricing\Price\RegularPrice;
+
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Hyva\Theme\Model\ViewModelRegistry $viewModels */
+
+$productPriceViewModel = $viewModels->require(ProductPrice::class);
+$productViewModel      = $viewModels->require(ProductPage::class);
+$savingViewModel       = $viewModels->require(SavingPrice::class);
+$hyvaCsp               = $viewModels->require(HyvaCsp::class);
+
+$product         = $block->getProduct();
+$regularPrice    = $productPriceViewModel->getPriceValue(RegularPrice::PRICE_CODE, $product);
+$finalPrice      = $productPriceViewModel->getPriceValue(FinalPrice::PRICE_CODE, $product);
+$initialSaving   = $savingViewModel->getSavingAmount($product);
+$displayTax      = $productPriceViewModel->displayPriceIncludingTax();
+$hasSpecialPrice = $finalPrice < $regularPrice;
+?>
+<script>
+    function initMattressPrice<?= (int)$product->getId() ?>() {
+        const regularPriceInclTaxKey = 'oldPrice',
+              regularPriceExclTaxKey = 'baseOldPrice',
+              finalPriceInclTaxKey   = 'finalPrice',
+              finalPriceExclTaxKey   = 'basePrice';
+
+        return {
+            regularPriceKey:         <?= $displayTax ? 'regularPriceInclTaxKey' : 'regularPriceExclTaxKey' ?>,
+            finalPriceKey:           <?= $displayTax ? 'finalPriceInclTaxKey'   : 'finalPriceExclTaxKey' ?>,
+            activeProductsPriceData: false,
+            initialFinalPrice:       <?= (float)$finalPrice ?>,
+            initialRegularPrice:     <?= (float)$regularPrice ?>,
+            calculatedFinalPrice:    false,
+            getSaving() {
+                const regular = this.activeProductsPriceData
+                    ? this.activeProductsPriceData[this.regularPriceKey].amount
+                    : this.initialRegularPrice;
+                const final = this.calculatedFinalPrice || this.initialFinalPrice;
+                return Math.max(0, regular - final);
+            },
+            hasSaving() { return this.getSaving() > 0; },
+            getFormattedSaving()       { return hyva.formatPrice(this.getSaving()); },
+            getFormattedFinalPrice()   { return hyva.formatPrice(this.calculatedFinalPrice || this.initialFinalPrice); },
+            getFormattedRegularPrice() {
+                return this.activeProductsPriceData
+                    ? hyva.formatPrice(this.activeProductsPriceData[this.regularPriceKey].amount)
+                    : hyva.formatPrice(this.initialRegularPrice);
+            },
+            eventListeners: {
+                ['@update-prices-<?= (int)$product->getId() ?>.window'](event) {
+                    this.activeProductsPriceData = event.detail;
+                    this.calculatedFinalPrice    = event.detail[this.finalPriceKey].amount;
+                }
+            }
+        }
+    }
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<div x-data="initMattressPrice<?= (int)$product->getId() ?>()"
+     x-bind="eventListeners"
+     class="price-box price-final_price mb-5 flex flex-col gap-1"
+     data-role="priceBox"
+     data-product-id="<?= (int)$product->getId() ?>">
+
+    <?php if ($hasSpecialPrice): ?>
+        <?php /* RRP / old price row */ ?>
+        <span class="old-price sly-old-price no-display rrp-orig-price flex items-baseline gap-2">
+            <span class="in-store text-sm font-bold text-black">RRP</span>
+            <span class="price-container">
+                <span class="price text-sm font-semibold text-black"
+                      x-html="getFormattedRegularPrice()">
+                    <?= /** @noEscape */ $productViewModel->format($regularPrice) ?>
+                </span>
+            </span>
+        </span>
+
+        <?php /* from / sale price row */ ?>
+        <span class="normal-price configurable-products-plp special-price flex flex-wrap items-baseline gap-2">
+            <span class="text-primary font-bold">from</span>
+            <span class="price-container price-final_price">
+                <span class="price text-primary text-5xl font-bold leading-none"
+                      x-html="getFormattedFinalPrice()">
+                    <?= /** @noEscape */ $productViewModel->format($finalPrice) ?>
+                </span>
+            </span>
+            <?php /* Save badge — block with overflow:hidden stops margin-collapse */ ?>
+            <div class="save overflow-hidden" x-show="hasSaving()">
+                <div class="amount-saved text-primary font-bold text-base !m-0"
+                     x-html="'Save ' + getFormattedSaving()">
+                    <?php if ($initialSaving > 0): ?>
+                        Save <?= /** @noEscape */ $savingViewModel->getFormattedSaving($product) ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </span>
+
+
+
+    <?php else: ?>
+        <?php /* No special price — show RRP only */ ?>
+        <span class="normal-price configurable-products-plp flex items-baseline gap-2">
+            <span class="font-bold text-black">RRP</span>
+            <span class="price-container price-final_price">
+                <span class="price text-primary text-5xl font-bold leading-none"
+                      x-html="getFormattedFinalPrice()">
+                    <?= /** @noEscape */ $productViewModel->format($finalPrice) ?>
+                </span>
+            </span>
+        </span>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,101 @@
+<?php
+/**
+ * @var View $block
+ *
+ * @var GetAttributeSet $viewModel
+ **/
+
+use Magento\Catalog\Block\Product\View;
+use Focus\PdpMostPopularColorFabric\ViewModel\GetAttributeSet;
+
+$viewModel = $block->getData('viewModel');
+
+$product = $block->getProduct();
+
+$productId = $product->getId();
+
+$moduleStatus = $viewModel->getMostPopularModuleStatus();
+$attributeSetId = $product->getAttributeSetId();
+$selectedAttributeSetIdsFromConfig = $viewModel->getSelectedAttributeSetIdsFromConfig();
+$mostPopular = $viewModel->mostPopularColorFabricText();
+
+$extensionAttributes = $product->getExtensionAttributes();
+$configurableProductOptions = $extensionAttributes->getConfigurableProductOptions();
+
+$assignedProductColors = [];
+
+if ($configurableProductOptions) {
+    foreach ($configurableProductOptions as $option) {
+        if ($option->getProductAttribute('attribute_code') === 'divan_colour') {
+            $productColors = $option->getOptions();
+
+            foreach ($productColors as $productColor) {
+                $assignedProductColors[] = [
+                    'value_index' => $productColor['value_index'] ?? null,
+                    'default_label' => $productColor['label'] ?? null,
+                ];
+            }
+        }
+    }
+}
+
+$assignedProductColorIds = array_column($assignedProductColors, 'value_index');
+$selectedMostPopularColor = $product->getData('most_popular_colours');
+$selectedMostPopularColorIds = array_filter(explode(',', (string)$selectedMostPopularColor));
+$matchingColors = array_intersect($selectedMostPopularColorIds, $assignedProductColorIds);
+$hasMatchingColors = !empty($matchingColors);
+
+if ($moduleStatus) {
+    if (in_array($attributeSetId, $selectedAttributeSetIdsFromConfig)) {
+        if ($hasMatchingColors) { ?>
+            <script type="text/javascript">
+                require(['jquery'], function ($) {
+                    $(document).ready(function () {
+                        var mostPopularColorIds = <?= json_encode($selectedMostPopularColorIds) ?>;
+                        var mostPopularText = "<?= $mostPopular ?>";
+
+                        var interval = setInterval(function () {
+                            var $swatches = $('.swatch-attribute.divan_colour .swatch-option');
+
+                            if ($swatches.length) {
+                                clearInterval(interval);
+
+                                $swatches.each(function () {
+                                    var optionId = $(this).data('option-id');
+
+                                    if (mostPopularColorIds.includes(String(optionId))) {
+                                        $(this).append(
+                                            '<span class="most-popular-label">' + mostPopularText + '</span>'
+                                        );
+                                    }
+                                });
+                            }
+                        }, 300);
+                    });
+                });
+            </script>
+
+            <style>
+                .most-popular-label {
+                    display: inline-block;
+                    background: #A02341;
+                    color: #fff;
+                    font-size: 10px;
+                    padding: 2px 6px;
+                    margin-top: 4px;
+                    border-radius: 3px;
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    white-space: nowrap;
+                    bottom: 0px;
+                    width: 100%;
+                    font-weight: 600;
+                }
+
+            </style>
+            <?php
+        }
+    }
+}
+?>

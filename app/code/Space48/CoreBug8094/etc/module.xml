@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+ * Space48_CoreBug8094
+ *
+ * @category    Space48
+ * @package     Space48_CoreBug8094
+ * @Date        06/2017
+ * @license     http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
+ * @author      @diazwatson
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Space48_CoreBug8094" setup_version="1.0.0">
+        <sequence>
+        </sequence>
+    </module>
+</config>

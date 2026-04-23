@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp/etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="assets-optile-script" type="host">https://assets.optile.net</value>
+                <value id="oscato-payment-script" type="host">*.oscato.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="oscato-payment-src" type="host">*.oscato.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="oscato-payment-api-frame" type="host">*.oscato.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="sandbox-paypal-image" type="host">https://hnd.stats.paypal.com</value>
+                <value id="oscato-payment-api-img" type="host">*.oscato.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

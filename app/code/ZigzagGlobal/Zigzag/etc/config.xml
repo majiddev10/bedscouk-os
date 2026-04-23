@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <!-- Set default values for system varablses -->
+    <default>
+        <zigzagglobal>
+            <zigzag_api_group>
+                <zigzagglobal_zigzag_check_first>1</zigzagglobal_zigzag_check_first>
+            </zigzag_api_group>
+        </zigzagglobal>
+    </default>
+</config>

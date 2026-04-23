@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+?>
+<template x-if="cart.quickcart_coupon_enabled">
+    <div class="pb-3">
+        <p class="uppercase font-medium tracking-wider text-secondary-darker mb-2">
+            <?= $escaper->escapeHtml(__('Apply Discount Code')) ?>
+        </p>
+
+        <div class="flex gap-2">
+            <!-- Input: always visible, disabled when coupon is applied -->
+            <input
+                type="text"
+                x-model="couponInput"
+                @keydown.enter.prevent="!cart.has_coupon && applyCoupon()"
+                placeholder="<?= $escaper->escapeHtmlAttr(__('Enter discount code')) ?>"
+                :disabled="cart.has_coupon || couponLoading"
+                class="flex-1 text-xs border border-gray-300 rounded px-3 py-3 outline-none focus:border-gray-500 uppercase placeholder:normal-case disabled:bg-gray-50 disabled:text-gray-500"
+            />
+
+            <!-- "Apply Discount" when no coupon; "Cancel Coupon" when applied -->
+            <button
+                type="button"
+                @click="cart.has_coupon ? removeCoupon() : applyCoupon()"
+                :disabled="couponLoading"
+                class="shrink-0 px-2 xs:px-6 py-3 bg-secondary-darker text-white text-xs font-semibold uppercase tracking-wide rounded hover:bg-secondary-950 transition-colors disabled:opacity-50"
+            >
+                <template x-if="!cart.has_coupon && !couponLoading">
+                    <span><?= $escaper->escapeHtml(__('Apply Discount')) ?></span>
+                </template>
+                <template x-if="cart.has_coupon && !couponLoading">
+                    <span><?= $escaper->escapeHtml(__('Cancel Coupon')) ?></span>
+                </template>
+                <template x-if="couponLoading">
+                    <span><?= $escaper->escapeHtml(__('Please wait...')) ?></span>
+                </template>
+            </button>
+        </div>
+
+        <!-- Flash message (auto-dismissed after 2s via flashCouponMessage) -->
+        <template x-if="couponMessage">
+            <p class="mt-1.5 text-xs uppercase font-medium"
+               :class="couponMessageType === 'success' ? 'text-green-600' : 'text-primary'"
+               x-text="couponMessage"></p>
+        </template>
+    </div>
+</template>

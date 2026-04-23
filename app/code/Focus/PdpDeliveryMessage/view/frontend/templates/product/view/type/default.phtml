@@ -1,0 +1,51 @@
+<?php
+
+use Magento\Catalog\Block\Product\View\AbstractView;
+
+/* @var $block AbstractView */
+
+?>
+
+<?php
+$_product = $block->getProduct();
+$deliveryMessage = $_product->getData('delivery_message');
+?>
+
+<?php if ($block->displayProductStockStatus()): ?>
+    <?php if ($_product->isAvailable()): ?>
+        <?php if ($deliveryMessage) { ?>
+            <div class="stock available" title="<?php /* @escapeNotVerified */
+            echo __('Availability') ?>">
+            <span class="stock-text"
+                  data-default-text="<?php echo $block->escapeHtml(__('In stock')); ?>">
+                <?php echo $deliveryMessage; ?>
+            </span>
+            </div>
+        <?php } else { ?>
+            <div class="stock available" title="<?php /* @escapeNotVerified */
+            echo __('Availability') ?>">
+            <span class="stock-text"
+                  data-default-text="<?php echo $block->escapeHtml(__('In stock')); ?>">
+                <?php echo $block->escapeHtml(__('In stock')); ?>
+            </span>
+            </div>
+        <?php } ?>
+    <?php else: ?>
+        <div class="stock unavailable" title="<?php /* @escapeNotVerified */
+        echo __('Availability') ?>">
+            <span class="stock-text"><?php /* @escapeNotVerified */
+                echo __('Out of stock') ?></span>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
+
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Focus_PdpDeliveryMessage/js/delivery-message": {
+                "ajaxUrl": "<?php echo $block->getUrl('delivery_message/index/deliverymessage'); ?>",
+            "productId": <?php echo $_product->getId(); ?>
+    }
+}
+}
+</script>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="coxandcox" translate="label" sortOrder="105">
+            <label>Cox and Cox</label>
+        </tab>
+        <section id="cox_and_cox_robots" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="0" showInStore="0">
+            <tab>coxandcox</tab>
+            <label>Robots</label>
+            <resource>CoxAndCox_Robots::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="is_robots_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable robots</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable/disable robots for particular pages.]]></comment>
+                </field>
+                <field id="robots_noindex_urls" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Robots noindex URLs</label>
+                    <depends>
+                        <field id="is_robots_enabled">1</field>
+                    </depends>
+                    <comment>Add new URL or part of URL to next line. Noindex will be added to every URL which contains text in line.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

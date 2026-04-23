@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+ * Space48_CoreBug8094
+ *
+ * @category    Space48
+ * @package     Space48_CoreBug8094
+ * @Date        06/2017
+ * @license     http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
+ * @author      @diazwatson
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Email\Model\Template">
+        <plugin name="mail_subject" type="Space48\CoreBug8094\Plugin\Template" sortOrder="100" disabled="false" />
+    </type>
+</config>

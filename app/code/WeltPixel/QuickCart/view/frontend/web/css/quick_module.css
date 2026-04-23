@@ -1,0 +1,1038 @@
+.block-quickcart div.mage-error {
+    display: none !important;
+}
+
+body:has(.minicart-wrapper.quickcart-wrapper.minicart-weltpixel.active) {
+    position: fixed;
+    top: 0;
+    overflow-y: scroll;
+    width: 100%;
+}
+
+.block-quickcart .subtitle.empty {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: normal;
+    font-weight: 600;
+    font-family: 'Gill Sans Nova';
+    padding: 0;
+    width: calc(100% - 20px);
+}
+
+.block-quickcart .block-content:has(.subtitle.empty) {
+    position: relative;
+}
+
+.block-quickcart .minicart-footer-image-wrapper {
+    max-width: 350px;
+    margin: auto;
+    margin-bottom: 3px;
+}
+
+.block-quickcart .discount-amount,
+.block-quickcart .grand-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem .5rem;
+    color: #000;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+    max-width: 220px;
+    /*text-overflow: ellipsis;*/
+    /*overflow: hidden*/
+}
+
+.block-quickcart .block.discount .input-text:focus {
+    border-color: #cdcdcd !important;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container .minicart-price {
+    display: flex;
+    flex-direction: column;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list {
+    /*position: absolute;*/
+    /*top: 4rem*/
+    margin-top: 0.5rem;
+}
+
+.minicart-wrapper.quickcart-wrapper.minicart-weltpixel.active {
+    z-index: 11111;
+}
+
+.block-quickcart .action.close:before {
+    content: 'X' !important;
+    height: 30px !important;
+    width: 30px !important;
+    font-size: 19px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background-color: #eaedef !important;
+    border-radius: 50% !important;
+    color: #00000085 !important;
+    margin-top: 5px !important;
+    font-weight: 500 !important
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .details-qty .spinner {
+    display: none;
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+    margin: 4px 12px 4px 13px;
+    float: left;
+    border: 1px solid #000;
+    border-radius: 50%;
+    border-bottom: 0 none;
+    border-top: 0 none;
+    top: -2px;
+    position: relative;
+    -webkit-animation: sk-rotateplane 1.2s infinite ease-in-out;
+    animation: sk-rotateplane 1.2s infinite ease-in-out;
+}
+
+@-webkit-keyframes sk-rotateplane {
+    0% {
+        -webkit-transform: rotate(0deg);
+    }
+
+    50% {
+        -webkit-transform: rotate(-180deg);
+    }
+
+    100% {
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+@keyframes sk-rotateplane {
+    0% {
+        transform: rotate(0deg);
+        -webkit-transform: rotateX(0deg);
+    }
+
+    50% {
+        transform: rotate(-180deg);
+        -webkit-transform: rotate(-180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper::-webkit-scrollbar {
+    width: 12px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper::-webkit-scrollbar-track {
+    background: #f4f4f4;
+    border-radius: 10px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f4f4f4;
+}
+
+.minicart-wrapper.active .block-minicart {
+    transition: all .5s cubic-bezier(.25, .1, .25, 1);
+    height: 100vh;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-viewcart {
+    background: 0 0;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-viewcart .secondary {
+    padding: 15px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout {
+    margin: 0;
+    padding: 0 10px;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout button.checkout {
+    display: block;
+    margin: 0 auto 10px;
+    min-width: 200px;
+    padding: 15px 0;
+    width: 100%;
+    background: 0 0;
+    color: #000;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container {
+    margin-top: auto;
+    width: 100%;
+    background-color: #eaedef;
+    position: relative;
+}
+
+.quickcart-bottom-container:before {
+    content: '';
+    position: absolute;
+    width: 100vw;
+    top: 0;
+    height: 100%;
+    background-color: #eaedef;
+    left: -12%;
+    z-index: -1;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal {
+    margin: 0;
+    padding: 5px 16px 8px;
+    width: 100%;
+}
+
+.block-content-quickcart .quickcart-bottom-container .subtotal {
+    background: 0 0;
+    color: #000;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal span.label {
+    float: left;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal span.label span {
+    font-size: 16px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal .price-container span.price {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper {
+    border: 0 none;
+    height: calc(100% - 306px) !important;
+    margin: 0;
+    overflow-y: auto;
+    width: calc(100% - 19px);
+    padding: 0 .75rem;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item:last-child {
+    border-bottom: 1px solid #ccc;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item {
+    padding-bottom: 0;
+    margin-inline: 0 !important;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-name {
+    display: flex !important;
+    max-width: 90%;
+    margin-bottom: 0;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.block-quickcart .product-category-name span {
+    font-size: 14px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout button,
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout a.viewcart {
+    border-radius: 5px !important;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout a.viewcart {
+    box-shadow: 0 0 2px #0202022e;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-name a {
+    font-weight: 600 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #444 !important;
+}
+
+.block-quickcart .product-item-pricing .details-qty .item-minus,
+.block-quickcart .product-item-pricing .details-qty .item-plus {
+    font-weight: 700;
+    color: #00000091 !important;
+}
+
+.minicart-items .product-item-name {
+    font-weight: 400;
+    margin: 0 0 10px;
+}
+
+.quickcart-wrapper .block-quickcart .quickcart-content-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+.quickcart-wrapper.active .block-quickcart {
+    right: 0 !important;
+    flex-direction: column;
+    display: flex;
+    visibility: visible;
+    padding-bottom: 0 !important;
+    overflow-x: hidden;
+}
+
+.minicart-wrapper * {
+    text-transform: uppercase;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-top span {
+    font-family: 'Gill Sans Nova';
+}
+
+.minicart-wrapper.active .block-minicart {
+    display: block;
+}
+
+.quickcart-wrapper .block-quickcart {
+    border-top: 0 none;
+    visibility: hidden;
+    border-bottom: 0 none;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+    min-width: 560px;
+    position: fixed !important;
+    right: -500px !important;
+    top: -4px;
+    -webkit-transition: all .3s ease;
+    -moz-transition: all .3s ease;
+    -o-transition: all .3s ease;
+    transition: all .3s ease;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.quickcart-wrapper .block-quickcart .quickcart-content-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-top {
+    min-height: 50px;
+    width: 100%;
+    z-index: 1;
+    -webkit-box-sizing: border-box;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-top button.close {
+    min-height: 30px;
+    min-width: 54px;
+    right: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.block-content-quickcart .quickcart-top button.close {
+    height: 50px;
+}
+
+.minicart-wrapper .action.close {
+    height: 30px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 25px;
+    background-image: none;
+    background: 0 0;
+    -moz-box-sizing: content-box;
+    border: 0;
+    box-shadow: none;
+    line-height: inherit;
+    margin: 0;
+    padding: 0;
+    text-shadow: none;
+    font-weight: 400;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-details {
+    position: relative;
+    min-width: 415px;
+    max-width: 420px;
+    padding: 0 0 0 15px !important;
+}
+
+.minicart-items .product-item-details .product.options .product.options.list dt.label {
+    display: block;
+}
+
+.minicart-items .product-item-details .product.options .product.options.list .option-wrapper .label,
+.minicart-items .product-item-details .product.options .product.options.list .option-wrapper span {
+    font-size: .57rem !important;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .options {
+    margin: 0;
+    min-height: 18px;
+}
+
+.block-quickcart .product-item-pricing .label {
+    display: none;
+}
+
+.block-quickcart .product-item-pricing .details-qty {
+    display: flex;
+    align-items: center;
+    height: 25px;
+    overflow: hidden;
+    border-block: 1px solid #ccc;
+}
+
+.block-quickcart .product-item-pricing .details-qty input {
+    width: 100px;
+    height: 100%;
+    margin: 0;
+    outline: none;
+    border-radius: 0 !important;
+    opacity: 1;
+    border-color: #ccc;
+    border: none !important;
+}
+
+.minicart-wrapper .product .actions {
+    position: absolute;
+    top: 22px;
+    right: 15px;
+}
+
+.minicart-wrapper .product .actions span {
+    font-size: 10px;
+    font-weight: 500;
+    border: none !important;
+}
+
+.block-quickcart .product-item-pricing .details-qty span {
+    border: 1px solid #ccc;
+    width: 23px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.block-quickcart .product-item-pricing .details-qty .item-minus {
+    border-inline: 1px solid #ccc;
+    border-block: unset;
+}
+
+.block-quickcart .product-item-pricing .details-qty .item-plus {
+    border-inline: 1px solid #ccc;
+    border-block: unset;
+}
+
+.block-quickcart {
+    min-width: 560px;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart {
+    background: #fff;
+}
+
+.quickcart-top {
+    text-align: start;
+}
+
+.quickcart-top {
+    text-align: start !important;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item {
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1rem;
+    position: relative;
+    margin-bottom: .75rem;
+    flex-direction: column;
+    padding: .75rem !important;
+    min-height: 155px;
+}
+
+.quickcart-wrapper .block-quickcart .product {
+    display: flex !important;
+    align-items: flex-start;
+}
+
+.quickcart-wrapper .block-quickcart .product-item-photo {
+    width: 120px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quickcart-wrapper .block-quickcart span.product-image-container {
+    display: flex;
+    flex: 1;
+    width: 100% !important;
+    min-height: 120px !important;
+}
+
+.quickcart-wrapper .block-quickcart span.product-image-wrapper {
+    display: flex;
+    flex: 1;
+    max-width: unset !important;
+}
+
+.quickcart-wrapper .block-quickcart span.product-image-wrapper img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+}
+
+.quickcart-wrapper .block-quickcart strong.product-item-name a {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.quickcart-wrapper .block-quickcart .product-item-details {
+    position: unset !important;
+}
+
+.quickcart-wrapper .block-quickcart .product-item-details .price-container span.price {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .025rem;
+}
+
+.block-quickcart .product-item-pricing .details-qty span.item-minus.qty-update {
+    background: #f3e8e0;
+    border-radius: 100vmax;
+    margin-right: -30px;
+}
+
+.block-quickcart .product-item-pricing .details-qty span.item-plus.qty-update {
+    border-radius: 100vmax;
+    background: #f3e8e0;
+    margin-left: -30px;
+}
+
+.block-quickcart .product-item-pricing .details-qty input {
+    border-radius: 0 !important;
+    width: 50px;
+}
+
+.quickcart-wrapper .block-quickcart .items-total {
+    display: none;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal .label {
+    font-weight: 500;
+    letter-spacing: .025rem;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal .price-container span.price {
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: #444;
+    letter-spacing: .025rem;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container {
+    position: absolute;
+    top: 1.35rem;
+    right: 1rem;
+    margin-top: 10px;
+}
+
+.quickcart-wrapper .block-quickcart .product .actions .action.delete {
+    border: none;
+    position: relative;
+    z-index: 2;
+    display: flex;
+}
+
+.quickcart-wrapper .block-quickcart .product .actions .action.delete:before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: -5px;
+    background-color: #ffffffc4;
+    width: 17px;
+    height: 17px;
+    z-index: 1;
+    border-radius: 50%;
+}
+
+.quickcart-wrapper .block-quickcart .product .actions .action.delete span {
+    color: #0000005e;
+    z-index: 2;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .details-qty.qty.details-wrapper {
+    position: absolute;
+    bottom: .35rem;
+    right: .5rem;
+}
+
+.message.notice {
+    padding: 1px 10px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    padding-left: 31px !important;
+    margin-top: 1rem !important;
+}
+
+.message.notice>*:first-child:before {
+    width: 20px !important;
+    height: 20px !important;
+    background-size: 20px 20px !important;
+}
+
+.actions.action-checkout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 4%) !important;
+    gap: 1rem !important;
+}
+
+.actions.action-checkout #top-cart-btn-checkout {
+    background: #444;
+    color: #fff;
+    border-radius: 50px;
+    padding: .5rem 1rem;
+    margin-bottom: 0;
+}
+
+.actions.action-checkout .primary {
+    display: flex;
+    flex: 1 1 50%;
+}
+
+.actions.action-checkout .secondary.actions.action-viewcart.bottom-aligned {
+    display: flex;
+    flex: 1 1 50%;
+}
+
+.actions.action-checkout .secondary.actions.action-viewcart.bottom-aligned a {
+    display: block;
+    width: 100%;
+    background: #fff;
+    border-radius: 50px;
+    text-decoration: none;
+    border-bottom: none;
+    padding: .5rem;
+}
+
+.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .options {
+    flex-direction: column;
+}
+
+.quickcart-wrapper .block-quickcart .mi.minicart-items .product-item-details .product.options .product.options.list .option-wrapper spannicart-items .product-item-details .product.options .product.options.list {
+    display: block;
+    position: absolute;
+    bottom: 30px;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper {
+    display: flex;
+    gap: .5rem;
+    align-items: end;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dt.label {
+    font-size: .57rem;
+    margin-bottom: auto;
+    white-space: nowrap;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+    display: flex;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .025rem;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dt {
+    margin: 0;
+}
+
+.quickcart-wrapper .block-quickcart .minicart-items .product-item-pricing .label {
+    width: 2.1rem;
+    font-size: 13px !important;
+}
+
+.block-quickcart .product-item-pricing .details-qty input {
+    width: 45px;
+    height: 25px !important;
+    padding-inline: 5px;
+}
+
+.quickcart-wrapper .block-quickcart .block.discount {
+    margin-bottom: 0;
+    padding: 15px 10px 5px;
+}
+
+.quickcart-wrapper .block-quickcart .fieldset.coupon {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0;
+}
+
+.quickcart-wrapper .block-quickcart .fieldset.coupon .field {
+    margin-bottom: 0;
+    flex: 1 1 50%;
+}
+
+.quickcart-wrapper .block-quickcart .fieldset.coupon .actions-toolbar {
+    flex: 1 1 20%;
+    margin-bottom: 0 !important;
+    max-height: 50px;
+}
+
+.quickcart-wrapper .block-quickcart .fieldset.coupon .primary {
+    width: 100%;
+}
+
+.custom-normal-price {
+    text-decoration: unset !important;
+    overflow: hidden;
+}
+
+.custom-normal-price .price {
+    position: relative;
+    opacity: 0.7;
+}
+
+.custom-normal-price .price::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 1px;
+    top: 50%;
+    left: 0;
+    background: #444;
+}
+
+@media screen and (min-width: 1200px) {
+    .block-quickcart {
+        top: 0 !important;
+        margin-top: 0 !important;
+        min-width: 560px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-name {
+        width: 100% !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-details {
+        min-width: 280px !important;
+        max-width: 281px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list {
+        position: unset;
+        gap: 1px;
+    }
+}
+
+@media only screen and (max-width: 1199px) {
+    .block-quickcart .product-item-details {
+        padding-top: 0;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper ol {
+        padding-right: 5px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+        max-width: unset;
+    }
+}
+
+@media screen and (max-width: 769px) and (max-width: 1199px) {
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-details {
+        max-width: unset !important;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .block-quickcart {
+        min-width: calc(100% - 50px) !important;
+        max-width: 660px
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .details-qty.qty.details-wrapper {
+        right: 1rem;
+        width: fit-content;
+        bottom: .5rem;
+        height: fit-content
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-pricing .label {
+        font-size: .85rem;
+        width: 40%
+    }
+
+    /*.quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list {*/
+    /*    top: 4rem*/
+    /*}*/
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item {
+        padding-bottom: 2rem
+    }
+
+    .block-quickcart .product-item-pricing .details-qty input {
+        width: 40px;
+        height: 22px !important;
+        padding: 0
+    }
+
+    .block-quickcart .product-item-pricing .details-qty .item-plus,
+    .block-quickcart .product-item-pricing .details-qty .item-minus {
+        width: 25px;
+        height: 22px;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-name a {
+        font-size: 1rem;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container {
+        margin-right: -10px;
+        margin-top: 0;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container .price {
+        font-size: 13px;
+    }
+
+    .block-quickcart .product-category-name span {
+        font-size: 12px
+    }
+
+    .quickcart-wrapper .block-quickcart .product-item-photo {
+        width: 20%;
+        max-width: 110px;
+        min-width: 99px;
+        aspect-ratio: unset !important;
+        height: auto;
+    }
+
+    .quickcart-wrapper .block-quickcart span.product-image-container {
+        min-height: auto !important
+    }
+
+    .minicart-items .product-item-details .product.options .product.options.list .option-wrapper .label,
+    .minicart-items .product-item-details .product.options .product.options.list .option-wrapper span {
+        /*font-size: .6rem !important;*/
+        margin-bottom: 0
+    }
+
+    .minicart-items .product-item-details .product.options .product.options.list .option-wrapper span {
+        display: flex;
+        /*display: -webkit-box;*/
+        /*-webkit-line-clamp: 1;*/
+        /*-webkit-box-orient: vertical;*/
+        /*overflow: hidden*/
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout button.checkout span,
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout a.viewcart {
+        font-size: .75rem !important
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-details {
+        max-width: 350px;
+        min-width: 200px;
+        box-sizing: border-box;
+        padding-top: 0 !important
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-name a {
+        -webkit-line-clamp: 1
+    }
+}
+
+@media screen and (min-width: 580px) and (max-width:768px) {
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .product-item-details {
+        min-width: 320px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .details-qty.qty.details-wrapper {
+        left: .7rem;
+        right: unset !important;
+        bottom: .4rem !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .fieldset.coupon {
+        gap: .5rem;
+    }
+
+    .quickcart-wrapper .block-quickcart .fieldset.coupon .field,
+    .quickcart-wrapper .block-quickcart .fieldset.coupon .actions-toolbar {
+        width: 100%;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+        max-width: 170px;
+    }
+
+    .quickcart-wrapper .block-quickcart .fieldset.coupon .actions-toolbar .primary span {
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .quickcart-wrapper .block-quickcart .product-item-photo {
+        max-width: 80px;
+        min-width: 80px;
+        aspect-ratio: 1 !important;
+    }
+
+    .block-quickcart .product-category-name span {
+        font-size: 11px !important;
+        line-height: 1;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+        max-width: 160px;
+        white-space: unset;
+    }
+
+    .quickcart-wrapper .block-quickcart .fieldset.coupon .actions-toolbar .primary span {
+        font-size: 12px;
+    }
+
+    .minicart-wrapper.active .viewcart span {
+        font-size: 13px;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container .price {
+        font-size: 13px !important;
+    }
+
+    /*.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item {*/
+    /*    height: 155px*/
+    /*}*/
+
+    .quickcart-wrapper .block-quickcart .product {
+        width: auto !important;
+    }
+
+    .block-quickcart .minicart-footer-image-wrapper {
+        max-width: 220px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .subtotal {
+        font-size: .7rem;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout {
+        flex-direction: column;
+        gap: 8px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-bottom-container .actions.action-checkout .primary {
+        width: 100%;
+    }
+
+    .quickcart-wrapper.active .block-quickcart {
+        width: 100%;
+    }
+
+    .minicart-wrapper.quickcart-wrapper.minicart-weltpixel.active {
+        z-index: 9999;
+    }
+
+    .minicart-open .minicart-wrapper .action.close {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 375px) {
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .details-qty.qty.details-wrapper {
+        left: .7rem;
+        right: unset !important;
+        bottom: .4rem !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dt.label {
+        display: none !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list .option-wrapper dd.values {
+        font-weight: 600;
+    }
+
+    /*.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item {*/
+    /*    height: 155px*/
+    /*}*/
+
+    .quickcart-wrapper .block-quickcart .block.discount .input-text::placeholder {
+        font-size: 12px;
+    }
+
+    .minicart-wrapper.active .viewcart span {
+        font-size: 13px;
+    }
+
+    /*.quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container {*/
+    /*    top: unset;*/
+    /*    bottom: .7rem;*/
+    /*    right: 1.2rem;*/
+    /*    width: fit-content*/
+    /*}*/
+
+    .quickcart-wrapper .block-quickcart .block-content-quickcart .quickcart-items-wrapper .quickcart-items .quickcart-product-item .price-container .price {
+        font-size: 12px !important;
+    }
+
+    .quickcart-wrapper .block-quickcart .minicart-items .product-item-details .product.options .product.options.list {
+        top: 4rem;
+    }
+}

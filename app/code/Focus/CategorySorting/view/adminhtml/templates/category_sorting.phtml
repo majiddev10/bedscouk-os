@@ -1,0 +1,384 @@
+<?php
+/** @var $block CategorySorting */
+
+use Focus\CategorySorting\Block\Adminhtml\CategorySorting;
+
+$categories = $block->getCategories();
+
+?>
+
+<div class="admin__page-section">
+    <div class="category-sorting-report-form">
+        <div id="sorting-loader" style="display: none;">
+            <div class="loader-backdrop"></div>
+            <div class="loader-box">
+                <div class="admin__control-loading-mask"></div>
+                <div class="loader-text">Please wait...</div>
+            </div>
+        </div>
+        <div class="categories">
+            <input type="hidden" id="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <h2 class="admin__page-title">Export/Import Category Sorting Report</h2>
+            <div class="custom-category-dropdown">
+                <div class="dropdown-trigger" onclick="toggleDropdown()">Select Category</div>
+                <div class="dropdown-menu" id="categoryDropdown">
+                    <div class="search-container">
+                        <div class="search-wrapper">
+                            <input type="text" id="dropdownSearch" placeholder="Search..."/>
+                            <span class="clear-search" onclick="clearSearch()">×</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-options" id="dropdownOptions">
+                        <?php
+                        function renderCategoryTree($categoriesByParent, $parentId = 1, $level = 0)
+                        {
+                            if (!isset($categoriesByParent[$parentId])) return;
+
+                            foreach ($categoriesByParent[$parentId] as $category) {
+                                $hasChildren = isset($categoriesByParent[$category->getId()]);
+                                echo '<div class="dropdown-option parent-category"
+                                     data-id="' . $category->getId() . '"
+                                     data-name="' . strtolower(htmlspecialchars($category->getName())) . '"
+                                     data-level="' . $level . '">';
+                                echo '<div style="display: flex; align-items: center; gap: 8px;">';
+                                if ($hasChildren) {
+                                    echo '<span class="toggle-children" onclick="toggleChildren(event, this)" style="cursor: pointer; width: 16px;">▼</span>';
+                                } else {
+                                    echo '<span style="width: 16px; display: inline-block;"></span>';
+                                }
+                                echo '<label style="display: flex; align-items: center; gap: 6px; margin: 0;">';
+                                echo '<input type="checkbox" class="category-checkbox" value="' . $category->getId() . '">';
+                                echo htmlspecialchars($category->getName());
+                                echo '</label>';
+                                echo '</div>';
+
+                                echo '</div>';
+
+                                if ($hasChildren) {
+                                    echo '<div class="child-categories-container" style="display: block;">';
+                                    renderCategoryTree($categoriesByParent, $category->getId(), $level + 1);
+                                    echo '</div>';
+                                }
+                            }
+                        }
+
+                        $categoriesByParent = [];
+                        foreach ($categories as $category) {
+                            $categoriesByParent[$category->getParentId()][] = $category;
+                        }
+
+                        renderCategoryTree($categoriesByParent, 1);
+                        ?>
+                    </div>
+                </div>
+                <input type="hidden" name="category_id" id="category_id"/>
+            </div>
+        </div>
+        <div class="import-export-cont">
+            <div class="export">
+                <h2 class="export-heading">Export Category Sorting Report</h2>
+                <div class="export-category-sorting-container">
+                    <div class="export-button">
+                        <div class="admin__field-control" style="margin-top: 24px;">
+                            <button title="<?= $block->escapeHtml(__('Export')) ?>" onclick="exportCategoryReport()"
+                                    type="button"
+                                    class="action-default scalable save primary">
+                                <span><?= $block->escapeHtml(__('Export')) ?></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="import">
+                <h2 class="import-heading">Import Category Sorting Report</h2>
+                <div class="import-category-sorting-container">
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="csv_file">Upload CSV File</label>
+                        <div class="admin__field-control">
+                            <input type="file" name="csv_file" id="csv_file" accept=".csv" required/>
+                        </div>
+                    </div>
+                    <div class="import-button">
+                        <div class="admin__field-control" style="margin-top: 24px;">
+                            <button id="import-button" title="<?= $block->escapeHtml(__('Import')) ?>"
+                                    type="button"
+                                    class="action-default scalable save primary">
+                                <span><?= $block->escapeHtml(__('Import')) ?></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    //Export Functionality
+    function exportCategoryReport() {
+        var categoryId = document.getElementById('category_id').value;
+        const loader = document.getElementById('sorting-loader');
+
+        if (!categoryId) {
+            alert('Please select a category.');
+            return;
+        }
+
+        loader.style.display = 'flex';
+
+        var url = '<?= $block->getUrl('sort/index/export') ?>?category_id=' + categoryId;
+
+        var existing = document.getElementById('download_frame');
+        if (existing) existing.remove();
+
+        var iframe = document.createElement('iframe');
+        iframe.id = 'download_frame';
+        iframe.style.display = 'none';
+        iframe.src = url;
+
+        document.body.appendChild(iframe);
+
+        setTimeout(function () {
+            loader.style.display = 'none';
+
+            require(['Magento_Ui/js/modal/alert'], function (alert) {
+                alert({
+                    title: 'Export Complete',
+                    content: 'CSV export completed successfully.',
+                    actions: {
+                        always: function () {
+                            location.reload();
+                        }
+                    }
+                });
+            });
+        }, 500);
+    }
+
+    //Import Functionality
+    document.getElementById('import-button').addEventListener('click', function () {
+        const loader = document.getElementById('sorting-loader');
+        const categoryId = document.getElementById('category_id').value;
+        const fileInput = document.getElementById('csv_file');
+        const file = fileInput.files[0];
+        const formKey = FORM_KEY;
+
+        loader.style.display = 'flex';
+
+        if (!categoryId) {
+            alert('Please select a category.');
+            return;
+        }
+
+        if (!file) {
+            alert('Please choose a CSV file.');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('category_id', categoryId);
+        formData.append('csv_file', file);
+        formData.append('form_key', formKey);
+
+        fetch('<?= $block->getUrl("sort/index/import") ?>', {
+            method: 'POST',
+            body: formData,
+            credentials: 'same-origin'
+        })
+            .then(response => response.json())
+            .then(data => {
+                loader.style.display = 'none';
+                require(['Magento_Ui/js/modal/alert'], function (alert) {
+                    alert({
+                        title: data.success ? 'Import Successful' : 'Import Failed',
+                        content: data.message || 'CSV import finished.',
+                        actions: {
+                            always: function () {
+                                if (data.success) {
+                                    location.reload();
+                                }
+                            }
+                        }
+                    });
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loader.style.display = 'none';
+
+                require(['Magento_Ui/js/modal/alert'], function (alert) {
+                    alert({
+                        title: 'Import Error',
+                        content: 'An error occurred during import.',
+                    });
+                });
+            });
+    });
+
+    // Clear search functionality
+    function clearSearch() {
+        const searchInput = document.getElementById('dropdownSearch');
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        document.querySelector('.clear-search').style.display = 'none';
+    }
+
+    //display import and export on click on category
+    document.addEventListener('DOMContentLoaded', function () {
+        const categoryDropdown = document.getElementById('category_id');
+        const exportSection = document.querySelector('.export');
+        const importSection = document.querySelector('.import');
+        const searchInput = document.getElementById('dropdownSearch');
+        const clearButton = document.querySelector('.clear-search');
+
+        exportSection.style.display = 'none';
+        importSection.style.display = 'none';
+
+        searchInput.addEventListener('input', function () {
+            clearButton.style.display = this.value ? 'block' : 'none';
+
+            const filter = this.value.toLowerCase();
+            const options = document.querySelectorAll('.dropdown-option');
+
+            options.forEach(function (option) {
+                const name = option.getAttribute('data-name');
+                const level = parseInt(option.getAttribute('data-level'));
+                const parent = option.closest('.child-categories-container');
+                const isChild = parent !== null;
+
+                if (name.includes(filter)) {
+                    option.style.display = 'flex';
+                    if (isChild) {
+                        let currentParent = parent;
+                        while (currentParent) {
+                            currentParent.style.display = 'block';
+                            const parentOption = currentParent.previousElementSibling;
+                            if (parentOption) {
+                                parentOption.style.display = 'flex';
+                                const toggle = parentOption.querySelector('.toggle-children');
+                                if (toggle) toggle.textContent = '▼';
+                            }
+                            currentParent = currentParent.parentElement.closest('.child-categories-container');
+                        }
+                    }
+                } else {
+                    option.style.display = 'none';
+                }
+            });
+        });
+
+        categoryDropdown.addEventListener('change', function () {
+            if (this.value) {
+                exportSection.style.display = 'block';
+                importSection.style.display = 'block';
+            } else {
+                exportSection.style.display = 'none';
+                importSection.style.display = 'none';
+            }
+        });
+    });
+
+    // toggle child categories
+    function toggleChildren(event, element) {
+        event.stopPropagation();
+        const parentOption = element.closest('.parent-category');
+        const childContainer = parentOption.nextElementSibling;
+
+        if (childContainer.style.display === 'none') {
+            childContainer.style.display = 'block';
+            element.textContent = '▼';
+        } else {
+            childContainer.style.display = 'none';
+            element.textContent = '▶';
+        }
+    }
+
+    document.querySelectorAll('.toggle-children').forEach(toggle => {
+        toggle.textContent = '▼';
+    });
+
+    function toggleDropdown() {
+        const dropdown = document.getElementById('categoryDropdown');
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const dropdown = document.getElementById('categoryDropdown');
+        const trigger = document.querySelector('.dropdown-trigger');
+        const hiddenInput = document.getElementById('category_id');
+        const searchInput = document.getElementById('dropdownSearch');
+        const options = document.querySelectorAll('.dropdown-option');
+        const checkboxes = document.querySelectorAll('.category-checkbox');
+
+        checkboxes.forEach(function (checkbox) {
+            checkbox.addEventListener('change', function () {
+                checkboxes.forEach(cb => {
+                    if (cb !== this) cb.checked = false;
+                });
+
+                if (this.checked) {
+                    const label = this.closest('.dropdown-option').getAttribute('data-name');
+                    const id = this.value;
+
+                    trigger.textContent = this.closest('.dropdown-option').textContent.replace(/^▶|▼/, '').trim();
+                    hiddenInput.value = id;
+
+                    document.querySelector('.export').style.display = 'block';
+                    document.querySelector('.import').style.display = 'block';
+
+                    dropdown.style.display = 'none';
+                } else {
+                    trigger.textContent = 'Select Category';
+                    hiddenInput.value = '';
+
+                    document.querySelector('.export').style.display = 'none';
+                    document.querySelector('.import').style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelectorAll('.category-checkbox').forEach(function (checkbox) {
+            checkbox.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                document.querySelectorAll('.category-checkbox').forEach(cb => {
+                    if (cb !== this) cb.checked = false;
+                });
+
+                if (this.checked) {
+                    const option = this.closest('.dropdown-option');
+                    const label = option.getAttribute('data-name');
+                    const id = this.value;
+
+                    trigger.textContent = option.textContent.replace(/^▶|▼/, '').trim();
+                    hiddenInput.value = id;
+
+                    document.querySelector('.export').style.display = 'block';
+                    document.querySelector('.import').style.display = 'block';
+
+                    dropdown.style.display = 'none';
+                } else {
+                    trigger.textContent = 'Select Category';
+                    hiddenInput.value = '';
+
+                    document.querySelector('.export').style.display = 'none';
+                    document.querySelector('.import').style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelectorAll('.dropdown-option').forEach(function (opt) {
+            opt.addEventListener('click', function (e) {
+                if (!e.target.closest('label')) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!document.querySelector('.custom-category-dropdown').contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+    });
+</script>

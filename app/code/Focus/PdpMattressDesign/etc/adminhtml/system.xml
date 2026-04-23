@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="customdesign" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>PDP Custom Mattress Design</label>
+            <tab>focus</tab>
+             <resource>Focus_PdpMattressDesign::config_mattresscustomdesign</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0"
+                   showInStore="0">
+                <label>PDP Mattress Design Configuration</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Module Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <field id="express_delivery_label" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Express Delivery Text</label>
+                    <comment>Set the label text to show for Express Delivery</comment>
+                </field>
+
+                <field id="mattress_skus" translate="label" type="textarea" sortOrder="4" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Allowed Mattress SKUs</label>
+                    <comment>Enter a comma-separated list of SKUs that are allowed.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

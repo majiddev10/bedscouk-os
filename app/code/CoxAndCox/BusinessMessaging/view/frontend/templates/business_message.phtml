@@ -1,0 +1,10 @@
+<?php /** @var $block \CoxAndCox\BusinessMessaging\Block\Message */ ?>
+<?php if ($block->isEnabled() && $block->getMessage()): ?>
+    <div class="business-messaging">
+        <div class="business-messaging-wrapper">
+            <img src="<?php echo $block->getViewFileUrl('icons/svg/info.svg'); ?>" alt="">
+            <span><?php echo $block->getMessage(); ?></span>
+        </div>
+    </div>
+<?php endif; ?>
+

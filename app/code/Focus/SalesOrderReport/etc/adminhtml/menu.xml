@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Focus_SalesOrderReport::report1" title="Sales Order Report " module="Focus_SalesOrderReport"
+             sortOrder="10" resource="Focus_SalesOrderReport::report1"/>
+        <add id="Focus_SalesOrderReport::report2" title="Sales Order Report" module="Focus_SalesOrderReport"
+             parent="Focus_SalesOrderReport::report1" sortOrder="10" action="salesorderreport/report/index"
+             resource="Focus_SalesOrderReport::report2"/>
+    </menu>
+</config>

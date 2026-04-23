@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Focus_PdpMattressDesign::css/mattress.css"/>
+      
+    </head>
+
+    <body>
+        <referenceBlock name="product.info.media.image">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Focus_PdpMattressDesign::product/view/gallery.phtml
+                </argument>
+            </action>
+            
+        </referenceBlock>
+
+        <referenceContainer name="product.info.main">
+            <block class="Focus\PdpMattressDesign\Block\Product\Highlights" name="product.highlights" template="Focus_PdpMattressDesign::product/highlights.phtml"/>
+
+            <block class="Focus\PdpMattressDesign\Block\Product\BestSellerList" name="mattress.best_seller.products" template="Focus_PdpMattressDesign::product/bestseller-list.phtml"/>
+        </referenceContainer>
+
+        <referenceContainer name="product.info.media">
+            <block class="Focus\PdpMattressDesign\Block\Product\MattressCustomLabels" name="product.gallery.labels" template="Focus_PdpMattressDesign::product/labels.phtml" before="-"/>
+        </referenceContainer>
+
+        <referenceContainer name="content">
+
+            <container name="product.mattress.container" htmlTag="div" htmlClass="mattress-custom-container" after="-">
+                 <container name="product.mattress.features" htmlTag="div" htmlClass="mattress-features" before="-">
+                     <block class="Focus\PdpMattressDesign\Block\Product\Features" name="mattress.product.features"  template="Focus_PdpMattressDesign::product/features.phtml" after="-" />
+                </container>
+                <container name="product.mattress.collapsible" htmlTag="div" htmlClass="mattress-collapsible" after="-">
+                    <block class="Focus\PdpMattressDesign\Block\Product\Collapsible" name="product.collapsible" template="Focus_PdpMattressDesign::product/collapsible.phtml">
+                        <!-- CMS Free Fast block as child -->
+                        <block class="Magento\Cms\Block\Block"
+                               name="mattress_free_fast_delivery">
+                            <arguments>
+                                <argument name="block_id" xsi:type="string">mattress_free_fast_delivery</argument>
+                            </arguments>
+                        </block>
+                    </block>
+                </container>
+            </container>
+
+            <container name="product.mattress.trustpilot" htmlTag="div" htmlClass="mattress-trustpilot-container" after="-">
+                <block class="Magento\Cms\Block\Block" name="mattress_trustpilot_block">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">mattress-product-trustpilot</argument>
+                    </arguments>
+                </block>
+            </container>
+
+        </referenceContainer>
+
+        <referenceBlock name="pdp_custom_delivery" remove="true"/>
+        <referenceBlock name="custom-usp" remove="true"/>
+        <referenceBlock name="custom.block.descriptions" remove="true"/>
+        <referenceBlock name="product.attributes" remove="true"/>
+        <move element="coupon_message" destination="product.info.options.wrapper.bottom" after="product.info.addtocart"/>
+        <move element="product.info.stock.sku" destination="product.info.main" after="page.main.title"/>
+        <move element="trust_pilot" destination="product.info.main" after="product.info.stock.sku"/>
+        <move element="product.highlights" destination="product.info.main" after="trust_pilot"/>
+        <move element="klarna.osm.product" destination="product.info.main" after="product.info"/>
+        <move element="mattress.best_seller.products" destination="product.info.main" after="klarna.osm.product"/>
+
+    </body>
+</page>

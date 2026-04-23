@@ -1,0 +1,206 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\StoreConfig;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$storeConfig     = $viewModels->require(StoreConfig::class);
+$moduleEnabled   = (bool) $storeConfig->getStoreConfig('focushyva_quickcart/general/enable');
+$openOnAdd       = $moduleEnabled && (bool) $storeConfig->getStoreConfig('focushyva_quickcart/open_cart/open_on_add');
+$openOnAddDevice = $escaper->escapeJs(
+    (string) ($storeConfig->getStoreConfig('focushyva_quickcart/open_cart/open_on_add_device') ?: 'all')
+);
+
+$buttonLabel = $block->getData('is_cart_configure')
+    ? __('Update item')
+    : __('Add to Basket');
+
+$buttonLabelAdding = $block->getData('is_cart_configure') ?  __('Updating...') : __('Adding...');
+$buttonLabelAdded  = $block->getData('is_cart_configure') ? __('Updated') : __('Added');
+?>
+
+<div x-data="initAddToCartButton()" class="contents">
+    <button
+        type="button"
+        @click="submitCart()"
+        :disabled="isAdding || isAdded"
+        :aria-label="isAdding
+            ? '<?= $escaper->escapeJs($buttonLabelAdding) ?>'
+            : (isAdded
+                ? '<?= $escaper->escapeJs($buttonLabelAdded) ?>'
+                : '<?= $escaper->escapeJs($buttonLabel) ?>')"
+        class="w-full btn btn-primary rounded-full uppercase tracking-widest flex-1"
+        id="product-addtocart-button"
+        data-addto="cart"
+    >
+        <span x-show="!isAdding && !isAdded"><?= $escaper->escapeHtml($buttonLabel) ?></span>
+        <span x-show="isAdding" x-cloak><?= $escaper->escapeHtml($buttonLabelAdding) ?></span>
+        <span x-show="isAdded" x-cloak><?= $escaper->escapeHtml($buttonLabelAdded) ?></span>
+    </button>
+</div>
+
+<script>
+    function initAddToCartButton() {
+        return {
+            isAdding: false,
+            isAdded: false,
+            autoOpenCart: <?= $openOnAdd ? 'true' : 'false' ?>,
+            autoOpenDevice: '<?= $openOnAddDevice ?>',
+
+            shouldOpenCart() {
+                if (!this.autoOpenCart) return false;
+                const mq = window.matchMedia('(min-width: 769px)');
+                if (this.autoOpenDevice === 'desktop') return mq.matches;
+                if (this.autoOpenDevice === 'mobile') return !mq.matches;
+                return true;
+            },
+
+            submitCart() {
+                let validationHandled = false;
+
+                const onValidationResult = (event) => {
+                    validationHandled = true;
+                    if (event.detail.valid) {
+                        this.doAjaxSubmit();
+                    }
+                };
+
+                window.addEventListener('swatch-validation-result', onValidationResult, { once: true });
+                window.dispatchEvent(new CustomEvent('validate-swatch-options'));
+
+                // Fallback for simple products (no swatch renderer listening)
+                setTimeout(() => {
+                    if (!validationHandled) {
+                        window.removeEventListener('swatch-validation-result', onValidationResult);
+                        this.doAjaxSubmit();
+                    }
+                }, 0);
+            },
+
+            /**
+             * Dispatch ajax:addToCart custom event so js.phtml can push the GTM event.
+             * Mirrors the data shape that Luma's catalogAddToCart widget sends.
+             * For configurable products, reads the selected variant from the Alpine
+             * swatch component (productIndex → simpleSkus / optionPrices).
+             */
+            dispatchGtmAddToCart(form) {
+                try {
+                    let sku = '', name = '', price = 0;
+                    const swatchEl = document.querySelector('[x-data*="initConfigurableSwatchOptions"]');
+                    if (swatchEl) {
+                        const d = Alpine.$data(swatchEl);
+                        const entityId = d.productIndex;
+                        if (entityId) {
+                            sku   = ((d.optionConfig || {}).simpleSkus || {})[entityId] || '';
+                            price = ((d.optionConfig || {}).optionPrices || {})[entityId]
+                                  && d.optionConfig.optionPrices[entityId].finalPrice
+                                  ? d.optionConfig.optionPrices[entityId].finalPrice.amount : 0;
+                        }
+                    }
+                    // Fallback: parent product from productDetail dataLayer event
+                    const pdEvent = (window.dataLayer || []).find(e => e.event === 'productDetail');
+                    const parent  = pdEvent && pdEvent.ecommerce && pdEvent.ecommerce.detail
+                                    && pdEvent.ecommerce.detail.products && pdEvent.ecommerce.detail.products[0];
+                    if (!sku)   sku  = parent && parent.id   || '';
+                    if (!name)  name = parent && parent.name || '';
+                    const qty = parseFloat((form && form.querySelector('[name="qty"]') || {}).value || '1') || 1;
+                    if (!sku && !name) return;
+                    window.dispatchEvent(new CustomEvent('ajax:addToCart', {
+                        detail: { products: [{ id: sku, name, price, quantity: qty }] }
+                    }));
+                } catch (e) {}
+            },
+
+            doAjaxSubmit() {
+                const form = document.getElementById('product_addtocart_form');
+                if (!form) return;
+
+                // Validate required custom options (storage addon, mattress addon, etc.)
+                // Swatch attributes are already validated before this method is called,
+                // so their radio inputs will not trigger errors here.
+                if (!form.reportValidity()) return;
+
+                this.isAdding = true;
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(response => {
+                    if (response.redirected) {
+                        window.location.assign(response.url);
+                        return null;
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (!data) return;
+                    if (data.backUrl) {
+                        window.location.assign(data.backUrl);
+                        return;
+                    }
+                    this.isAdding = false;
+                    this.isAdded = true;
+                    this.dispatchGtmAddToCart(form);
+                    const willOpenCart = this.shouldOpenCart();
+                    if (willOpenCart) {
+                        window.__suppressNextCartSuccessMessages = true;
+                    }
+                    window.dispatchEvent(new CustomEvent('reload-customer-section-data'));
+                    if (willOpenCart) {
+                        window.dispatchEvent(new CustomEvent('product-added-to-cart'));
+                        if (data.messages) {
+                            const nonSuccess = data.messages.filter(m => m.type !== 'success');
+                            if (nonSuccess.length) {
+                                window.dispatchEvent(new CustomEvent('messages', {
+                                    detail: { messages: nonSuccess }
+                                }));
+                            }
+                        }
+                    } else if (data.messages) {
+                        window.dispatchEvent(new CustomEvent('messages', {
+                            detail: { messages: data.messages }
+                        }));
+                    }
+                    setTimeout(() => {
+                        this.isAdded = false;
+                    }, 2000);
+                })
+                .catch(() => {
+                    this.isAdding = false;
+                    window.dispatchEvent(new CustomEvent('messages', {
+                        detail: {
+                            messages: [{
+                                type: 'error',
+                                text: '<?= $escaper->escapeJs(__('An error occurred. Please try again.')) ?>'
+                            }]
+                        }
+                    }));
+                });
+            }
+        };
+    }
+
+    window.addEventListener('alpine:init', () => {
+        Alpine.data('initAddToCartButton', initAddToCartButton);
+    }, { once: true });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<?= $block->getChildHtml('', true) ?>

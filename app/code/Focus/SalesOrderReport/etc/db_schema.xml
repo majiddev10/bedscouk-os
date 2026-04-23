@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework/Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order_item">
+        <column name="rrp_inc_vat" xsi:type="decimal" scale="2" precision="12" nullable="true" comment="RRP Inc VAT"/>
+    </table>
+
+    <table name="focus_sales_order_report_export_grid" resource="default" engine="innodb" comment="Sales Order Report">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column name="file_path" xsi:type="text" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="report_from_to_date" nullable="false" length="255" comment="Report From-To Date"/>
+        <column xsi:type="varchar" name="report_type" nullable="false" length="255" comment="Report Type"/>
+        <column xsi:type="varchar" name="user_id" nullable="false" length="255" comment="Report Type"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+</schema>

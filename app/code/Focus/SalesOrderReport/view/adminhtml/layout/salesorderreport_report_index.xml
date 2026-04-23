@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<page layout="admin-1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Focus_SalesOrderReport::css/style.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Focus\SalesOrderReport\Block\Adminhtml\ReportLink" name="Sales.Order.report.export"
+                   template="Focus_SalesOrderReport::report/export.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

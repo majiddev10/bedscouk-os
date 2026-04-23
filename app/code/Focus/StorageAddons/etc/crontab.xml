@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="addons_cron_group">
+        <job name="storage_addons_options_cron" instance="Focus\StorageAddons\Cron\StorageAddonsOptions" method="execute">
+            <config_path>storage_addons_job/schedule/cron_expr</config_path>
+        </job>
+    </group>
+</config>

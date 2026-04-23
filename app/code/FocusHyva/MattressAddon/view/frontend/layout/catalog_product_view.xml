@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <remove src="Focus_MattressAddon::css/mattress-addon.css"/>
+    </head>
+    <body>
+        <move element="mattress_addon" destination="product.info.form" before="product.info.options.wrapper"/>
+
+        <referenceBlock name="mattress_addon">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_MattressAddon::mattress_addon.phtml</argument>
+            </action>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="mattress_addon.drawer"
+                   template="FocusHyva_Components::ui/slide-drawer.phtml">
+                <arguments>
+                    <argument name="title" xsi:type="string" translate="true">Choose Your Mattress</argument>
+                </arguments>
+                <block class="Magento\Framework\View\Element\Template"
+                       name="mattress_addon.drawer.content"
+                       as="content"
+                       template="FocusHyva_MattressAddon::mattress_addon/drawer-content.phtml"/>
+            </block>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="mattress_addon.info_popup"
+                   template="FocusHyva_MattressAddon::mattress_addon/info-popup.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

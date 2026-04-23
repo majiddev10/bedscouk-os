@@ -1,0 +1,60 @@
+<?php
+/**
+ * @var $block GetProduct
+ */
+
+use Focus\PdpUpdatePriceText\Block\GetProduct;
+
+$product = $block->getCurrentProduct();
+$oldPrice = $product->getFinalPrice();
+$specialPrice = $product->getCost();
+
+?>
+
+<?php if ($specialPrice) { ?>
+    <div class="custom-regular-price">
+        <?php echo "In-Store Price " . '£' . number_format($oldPrice, 2, '.', ''); ?><br>
+    </div>
+    <div class="custom-special-price">
+        <?php echo "Summer Sale Price " . '£' . number_format($specialPrice, 2, '.', '') ?>
+    </div>
+    <style>
+        .special-price {
+            display: none !important;
+        }
+
+        .old-price {
+            display: none !important;
+        }
+
+        .custom-special-price {
+            font-size: 35px;
+            font-weight: bold;
+            font-family: "Baskerville URW", "Baskerville URW", Georgia, "Times New Roman", Times, serif;
+            color: #e13b3f;
+        }
+
+        .custom-regular-price {
+            font-size: 32px;
+            font-weight: 300;
+            font-family: "Baskerville URW", "Baskerville URW", Georgia, "Times New Roman", Times, serif;
+            text-decoration: line-through;
+            color: #a7a7a7;
+        }
+
+        .custom-regular-price-config {
+            font-size: 18px !important;
+            font-family: "Baskerville URW", "Baskerville URW", Georgia, "Times New Roman", Times, serif !important;
+            color: #434D5B !important;
+        }
+
+        .custom-special-price-config {
+            margin-right: 15px !important;
+        }
+
+        .custom-regular-price-config .price {
+            font-size: 16px !important;
+        }
+
+    </style>
+<?php } ?>

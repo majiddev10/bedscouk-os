@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\ProductList\Toolbar;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/** @var Toolbar $toolbar */
+$toolbar = $block->getParentBlock();
+?>
+<p id="toolbar-amount" class="toolbar-amount text-center text-sm tracking-wide uppercase mb-4 text-secondary-700">
+    <?= $escaper->escapeHtml(
+        __(
+            '%1 Products',
+            '<span class="toolbar-number">' . $toolbar->getTotalNum() . '</span>'
+        ),
+        ['span']
+    ) ?>
+</p>

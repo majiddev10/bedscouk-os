@@ -1,0 +1,122 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Catalog\Block\Product\ProductList\Toolbar;
+use Magento\Framework\Escaper;
+
+/** @var Toolbar $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$uniqueId = '_' . uniqid();
+$additionalOptions = ['page' => 'p'];
+?>
+
+<?php if ($block->getIsBottom()): ?>
+    <?php if ($block->getCollection()->getSize()): ?>
+        <div class="flex justify-center py-6">
+            <?= $block->getPagerHtml() ?>
+        </div>
+    <?php endif ?>
+    <?php return ?>
+<?php endif ?>
+
+<script>
+    function initToolbar<?= /** @noEscape */ $uniqueId ?>() {
+        return {
+            options: <?= /* @noEscape */ $block->getWidgetOptionsJson($additionalOptions) ?>.productListToolbarForm || {},
+            getUrlParams() {
+                let decode = window.decodeURIComponent,
+                    urlPaths = this.options.url.split('?'),
+                    urlParams = urlPaths[1] ? urlPaths[1].split('&') : [],
+                    params = {};
+
+                for (let i = 0; i < urlParams.length; i++) {
+                    let parameters = urlParams[i].split('=');
+                    params[decode(parameters[0])] = parameters[1] !== undefined
+                        ? decode(parameters[1].replace(/\+/g, '%20'))
+                        : '';
+                }
+
+                return params;
+            },
+            getCurrentLimit() {
+                return this.getUrlParams()[this.options.limit] || this.options.limitDefault;
+            },
+            getCurrentPage() {
+                return this.getUrlParams()[this.options.page] || 1;
+            },
+            changeUrl(paramName, paramValue, defaultValue) {
+                let urlPaths = this.options.url.split('?'),
+                    baseUrl = urlPaths[0],
+                    paramData = this.getUrlParams(),
+                    currentPage = this.getCurrentPage();
+
+                if (currentPage > 1 && paramName === this.options.limit) {
+                    let newPage = Math.floor(this.getCurrentLimit() * (currentPage - 1) / paramValue) + 1;
+                    if (newPage > 1) {
+                        paramData[this.options.page] = newPage;
+                    } else {
+                        delete paramData[this.options.page];
+                    }
+                }
+
+                if (paramName === 'product_list_order' && paramValue.endsWith('-desc')) {
+                    paramData['product_list_order'] = paramValue.slice(0, -5);
+                    paramData['product_list_dir'] = 'desc';
+                } else if (paramName === 'product_list_order') {
+                    paramData['product_list_order'] = paramValue;
+                    delete paramData['product_list_dir'];
+                } else {
+                    paramData[paramName] = paramValue;
+                }
+
+                if (this.options.post) {
+                    hyva.postForm({ action: baseUrl, data: paramData, skipUenc: true });
+                } else {
+                    if (paramValue === defaultValue.toString()) {
+                        delete paramData[paramName];
+                    }
+                    let query = Object.keys(paramData).length === 0
+                        ? ''
+                        : '?' + (new URLSearchParams(paramData));
+                    location.href = baseUrl + query;
+                }
+            }
+        }
+    }
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<?php if ($block->getCollection()->getSize()): ?>
+    <div x-data="initToolbar<?= /** @noEscape */ $uniqueId ?>()"
+         class="toolbar-products w-full shadow bg-primary-lighter rounded-lg p-6 mb-6 flex flex-wrap items-center gap-4 lg:grid lg:grid-cols-3">
+
+        <!-- Counter: full width in flex / spans all 3 cols in grid -->
+        <div class="w-full lg:col-span-3">
+            <?= $block->getChildHtml('toolbar_amount') ?>
+        </div>
+
+        <!-- Limiter: hidden on mobile, visible md+ (grid col 1 on lg) -->
+        <div class="hidden md:flex items-center">
+            <?= $block->getChildHtml('toolbar_limiter') ?>
+        </div>
+
+        <!-- Sorter: full-width centered on mobile; ml-auto right on md; grid col 3 on lg -->
+        <div class="w-full flex justify-center md:w-auto md:ml-auto lg:ml-0 lg:justify-end lg:order-3">
+            <?= $block->getChildHtml('toolbar_sorter') ?>
+        </div>
+
+        <!-- Slider: full width on mobile+md; grid col 2 centered on lg -->
+        <div class="w-full lg:flex lg:justify-center lg:order-2">
+            <?= $block->getChildHtml('toolbar_price_slider') ?>
+        </div>
+
+    </div>
+<?php endif ?>

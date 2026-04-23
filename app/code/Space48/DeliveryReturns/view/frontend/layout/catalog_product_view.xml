@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.details">
+            <block class="Space48\DeliveryReturns\Block\Catalog\Product\View\SizeInfo" name="product.info.size" as="size" template="Space48_DeliveryReturns::product/view/attribute.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="at_call" xsi:type="string">getSizeInfo</argument>
+                    <argument name="at_code" xsi:type="string">size_info</argument>
+                    <argument name="css_class" xsi:type="string">size_info</argument>
+                    <argument name="at_label" xsi:type="string">none</argument>
+                    <argument translate="true" name="title" xsi:type="string">Size &amp; Info</argument>
+                </arguments>
+            </block>
+            <block class="Space48\DeliveryReturns\Block\Catalog\Product\View\Delivery" name="product.info.delivery" as="delivery" template="Space48_DeliveryReturns::product/view/attribute.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="at_call" xsi:type="string">getDeliveriesReturns</argument>
+                    <argument name="at_code" xsi:type="string">deliveries_returns</argument>
+                    <argument name="css_class" xsi:type="string">deliveries-returns</argument>
+                    <argument name="at_label" xsi:type="string">none</argument>
+                    <argument translate="true" name="title" xsi:type="string">Delivery &amp; Returns</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceContainer name="product.info.stock.sku">
+            <block class="Space48\DeliveryReturns\Block\Catalog\Product\View\Delivery"
+                name="product.info.delivery.icon" as="deliveryIcon"
+                template="Space48_DeliveryReturns::product/view/delivery-icon.phtml"
+                after="product.info.sku" />
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,37 @@
+.catalog-product-view .old-price:before {
+    top: 50% !important;
+    transform: translateY(-50%);
+}
+
+.catalog-product-view .product-info-main .price-box .old-price {
+      height: 28.56px;
+}
+
+.catalog-product-view .normal-price, .catalog-product-view .special-price {
+    margin-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-bottom: 0 !important;
+    height: 31px;
+}
+
+.catalog-product-view .special-price .price {
+    font-family: 'Gill Sans Nova' !important;
+    font-weight: 600 !important;
+}
+.catalog-product-view .product-info-main .product-info-price .price-box .price-wrapper .price {
+     font-weight: 600 !important;
+}
+
+.catalog-product-view .product-add-form .box-tocart .fieldset {
+    display: flex;
+    gap: 1rem;
+}
+
+@media screen and (max-width: 1200px) {
+    .catalog-product-view .product-add-form .box-tocart .fieldset {
+      flex-direction: column;
+  }
+}
+

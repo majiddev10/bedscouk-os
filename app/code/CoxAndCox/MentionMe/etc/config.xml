@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mentionme>
+            <general>
+                <enabled>1</enabled>
+                <demo_mode>1</demo_mode>
+                <partner_code>mm3413d0b6</partner_code>
+                <demo_domain>tag-demo.mention-me.com</demo_domain>
+                <live_domain>tag.mention-me.com</live_domain>
+            </general>
+            <referrer_integration>
+                <referrer_path>api/v2/referreroffer</referrer_path>
+                <referrer_implementation_method>popup</referrer_implementation_method>
+            </referrer_integration>
+            <referee_integration>
+                <referee_path>api/v2/refereefind</referee_path>
+                <referee_implementation_method>form</referee_implementation_method>
+            </referee_integration>
+        </mentionme>
+    </default>
+</config>

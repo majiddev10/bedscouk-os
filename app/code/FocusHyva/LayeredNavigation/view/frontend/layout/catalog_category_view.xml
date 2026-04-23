@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Remove Space48 price slider block -->
+        <referenceBlock name="catalog.price.slider" remove="true"/>
+
+        <!-- Remove Space48 sibling categories block -->
+        <referenceBlock name="sibling.categories" remove="true"/>
+
+        <!-- Hide the sidebar — catalog.leftnav stays so its _prepareLayout() applies layer filters -->
+        <referenceContainer name="sidebar.main" htmlTag="div" htmlClass="hidden"/>
+
+        <!-- Replace toolbar template and add child blocks -->
+        <referenceBlock name="product_list_toolbar">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">
+                    FocusHyva_LayeredNavigation::toolbar.phtml
+                </argument>
+            </action>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="focushyva.toolbar.amount"
+                   as="toolbar_amount"
+                   template="FocusHyva_LayeredNavigation::toolbar/amount.phtml"/>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="focushyva.toolbar.limiter"
+                   as="toolbar_limiter"
+                   template="FocusHyva_LayeredNavigation::toolbar/limiter.phtml"/>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="focushyva.toolbar.price_slider"
+                   as="toolbar_price_slider"
+                   template="FocusHyva_LayeredNavigation::toolbar/price-slider.phtml">
+                <arguments>
+                    <argument name="view_model_price_filter" xsi:type="object">
+                        FocusHyva\LayeredNavigation\ViewModel\PriceFilter
+                    </argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template"
+                   name="focushyva.toolbar.sorter"
+                   as="toolbar_sorter"
+                   template="FocusHyva_LayeredNavigation::toolbar/sorter.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

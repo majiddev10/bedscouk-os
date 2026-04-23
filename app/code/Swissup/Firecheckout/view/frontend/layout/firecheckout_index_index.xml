@@ -1,0 +1,801 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="checkout_index_index"/>
+    <body>
+        <referenceContainer name="after.body.start">
+            <block class="Swissup\Firecheckout\Block\Html\Head\Xrayquire" name="firecheckout-xrayquire"/>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Swissup\Firecheckout\Block\CustomCssJs" name="firecheckout.custom_css_js"/>
+        </referenceContainer>
+        <referenceBlock name="page.main.title">
+            <block class="Magento\Framework\View\Element\Html\Link" name="firecheckout.continue_shopping" after="-">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">Back to Store</argument>
+                    <argument name="title" xsi:type="string" translate="true">Continue Shopping</argument>
+                    <argument name="path" xsi:type="string">/</argument>
+                    <argument name="class" xsi:type="string">continue-shopping</argument>
+                    <argument name="template" xsi:type="string">Swissup_Firecheckout::link.phtml</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="Magento\Cms\Block\Widget\Block" name="firecheckout.additional_content.top" before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::getTopCmsBlockId"/>
+                    <argument name="template" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::getTemplate"/>
+                    <argument name="block_css" xsi:type="string">firecheckout-content-top</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Widget\Block" name="firecheckout.additional_content.bottom" after="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::getBottomCmsBlockId"/>
+                    <argument name="template" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::getTemplate"/>
+                    <argument name="block_css" xsi:type="string">firecheckout-content-bottom</argument>
+                </arguments>
+            </block>
+            <container name="firecheckout.hidden" htmlTag="div" htmlClass="fc-hidden">
+                <block class="Magento\Framework\View\Element\Template" name="ajax.message.placeholder" template="Magento_Theme::html/messages.phtml"/>
+                <block class="Magento\Framework\View\Element\Messages" name="messages" as="messages" template="Magento_Theme::messages.phtml"/>
+                <block class="Magento\Cms\Block\Widget\Block" name="firecheckout.additional_content.popup">
+                    <arguments>
+                        <argument name="block_id" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::getIntroPopupCmsBlockId"/>
+                        <argument name="template" xsi:type="string">Swissup_Firecheckout::intro.phtml</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="firecheckout" xsi:type="array">
+                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/firecheckout</item>
+                            <item name="config" xsi:type="array">
+                                <item name="plugins" xsi:type="array">
+                                    <item name="field_watcher" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/field-watcher</item>
+                                    </item>
+                                    <item name="field_choice" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/field-choice</item>
+                                    </item>
+                                    <item name="field_label" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/fieldset-label</item>
+                                    </item>
+                                    <item name="field_placeholder" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/field-placeholder</item>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="array">
+                                                <item name="0" xsi:type="string">.block-authentication</item>
+                                                <item name="1" xsi:type="string">.form-shipping-address</item>
+                                                <item name="2" xsi:type="string">.checkout-shipping-address</item>
+                                                <item name="3" xsi:type="string">.checkout-billing-address</item>
+                                                <item name="4" xsi:type="string">.form-login</item>
+                                            </item>
+                                        </item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::getShowLabels"/>
+                                    </item>
+                                    <item name="step_cart" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/step-cart</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::getDisableProgressBar"/>
+                                    </item>
+                                    <item name="storage_triggers" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/ajax-triggers</item>
+                                    </item>
+                                    <item name="container_size" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/container-size</item>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="string"><![CDATA[.opc > li, .opc-sidebar, .form-shipping-address]]></item>
+                                        </item>
+                                    </item>
+                                    <item name="field_tooltip" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/field-tooltip</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::getDisableTooltips"/>
+                                    </item>
+                                    <item name="cc_icons" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/form/field-cc-type</item>
+                                    </item>
+                                    <item name="cleanup_titles" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/cleanup-title</item>
+                                    </item>
+                                    <item name="shipping_information" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/shipping-information</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\OrderSummary::isDisabled"/>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\OrderSummary::getJsConfig"/>
+                                        </item>
+                                    </item>
+                                    <item name="auth_button" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/auth-button</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::isMultistepLayout"/>
+                                    </item>
+                                    <item name="collapsible" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/collapsible</item>
+                                        <!-- See usage example in module-firecheckout-integrations/view/frontend/layout/firecheckout_magento_reward.xml -->
+                                    </item>
+                                    <item name="payment_popup_unblock" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/payment/popup-unblocker</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::isMultistepLayout"/>
+                                        <!-- See usage example in module-firecheckout-integrations/view/frontend/layout/firecheckout_magento_braintree.xml -->
+                                    </item>
+                                    <item name="payment_address" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/payment/address</item>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\Payment::getBillingAddressJsConfig"/>
+                                        </item>
+                                    </item>
+                                    <item name="payment_address_save" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/payment/address-instant-save</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\Payment::isBillingAddressInstantSaveDisabled"/>
+                                    </item>
+                                    <item name="agreements_mover" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/agreements-mover</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\Agreements::isMoverDisabled"/>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\Agreements::getMoverJsConfig"/>
+                                        </item>
+                                    </item>
+                                    <item name="placeorder_mover" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/placeorder-mover</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\PlaceOrder::isMoverDisabled"/>
+                                        <item name="params" xsi:type="array">
+                                            <item name="0" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\PlaceOrder::getMoverJsConfig"/>
+                                        </item>
+                                    </item>
+                                    <item name="google_analytics" xsi:type="array">
+                                        <item name="plugin" xsi:type="string">Swissup_Firecheckout/js/plugin/google-analytics</item>
+                                        <item name="pluginDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\GoogleAnalytics::isDisabled"/>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="progressBar" xsi:type="array">
+                                    <item name="componentDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Data::getDisableProgressBar"/>
+                                </item>
+                                <item name="estimation" xsi:type="array">
+                                    <item name="componentDisabled" xsi:type="boolean">true</item>
+                                </item>
+                                <item name="sidebar" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="summary" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="itemsAfter" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="before-place-order" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/additional-content</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="content" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::render">
+                                                                    <param name="block_id">Swissup\Firecheckout\Helper\AdditionalContent::getBelowOrderSummaryCmsBlockId</param>
+                                                                    <param name="block_css">firecheckout-content-below-order-summary</param>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+
+                                                        <item name="after-place-order" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/additional-content</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="content" xsi:type="helper" helper="Swissup\Firecheckout\Helper\AdditionalContent::render">
+                                                                    <param name="block_id">Swissup\Firecheckout\Helper\AdditionalContent::getBelowPlaceOrderCmsBlockId</param>
+                                                                    <param name="block_css">firecheckout-content-below-place-order</param>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                                <item name="cart_items" xsi:type="array">
+                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/summary/cart-items</item>
+                                                    </item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="details" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary/item/details</item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                                <item name="summary-discount" xsi:type="array">
+                                                    <item name="sortOrder" xsi:type="string">20</item>
+                                                    <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/payment/discount</item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="errors" xsi:type="array">
+                                                            <item name="sortOrder" xsi:type="string">0</item>
+                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/discount-messages</item>
+                                                            <item name="displayArea" xsi:type="string">messages</item>
+                                                        </item>
+                                                        <item name="captcha" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/captcha</item>
+                                                            <item name="displayArea" xsi:type="string">captcha</item>
+                                                            <item name="formId" xsi:type="string">sales_rule_coupon_request</item>
+                                                            <item name="configSource" xsi:type="string">checkoutConfig</item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                                <item name="totals" xsi:type="array">
+                                                    <item name="sortOrder" xsi:type="string">30</item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="subtotal" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/summary/subtotal</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary/subtotal</item>
+                                                                <item name="title" xsi:type="string" translate="true">Subtotal</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="shipping" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="notCalculatedMessage" xsi:type="string" translate="true">Enter shipping address</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="grand-total" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="title" xsi:type="string" translate="true">Total</item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                            <item name="config" xsi:type="array">
+                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary</item>
+                                            </item>
+                                        </item>
+                                        <item name="shipping-information" xsi:type="array">
+                                            <item name="componentDisabled" xsi:type="helper" helper="Swissup\Firecheckout\Helper\Config\OrderSummary::isDisabled"/>
+                                        </item>
+                                    </item>
+                                </item>
+                                <item name="steps" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="shipping-step" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="checkout-header" xsi:type="array">
+                                                    <item name="component" xsi:type="string">
+                                                        Swissup_Firecheckout/js/checkout/header
+                                                    </item>
+                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                    <item name="dataScope" xsi:type="string">checkoutHeader</item>
+                                                    <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                </item>
+                                                <item name="estimation" xsi:type="array">
+                                                    <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/estimation</item>
+                                                    <item name="displayArea" xsi:type="string">estimation</item>
+                                                    <item name="sortOrder" xsi:type="string">1</item>
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/estimation</item>
+                                                        <item name="deps" xsi:type="array">
+                                                            <item name="0" xsi:type="string">checkout.sidebar</item>
+                                                        </item>
+                                                    </item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="estimate-summary" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary</item>
+                                                            <item name="displayArea" xsi:type="string">estimate-summary</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary</item>
+                                                            </item>
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="itemsBefore" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">uiComponent</item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <!-- merge your components here -->
+                                                                    </item>
+                                                                </item>
+                                                                <item name="cart_items" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/cart-items</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/summary/cart-items</item>
+                                                                    </item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="details" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary/item/details</item>
+                                                                            </item>
+                                                                            <item name="children" xsi:type="array">
+                                                                                <item name="thumbnail" xsi:type="array">
+                                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/thumbnail</item>
+                                                                                    <item name="displayArea" xsi:type="string">before_details</item>
+                                                                                </item>
+                                                                                <item name="subtotal" xsi:type="array">
+                                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/subtotal</item>
+                                                                                    <item name="displayArea" xsi:type="string">after_details</item>
+                                                                                </item>
+                                                                                <item name="message" xsi:type="array">
+                                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/message</item>
+                                                                                    <item name="displayArea" xsi:type="string">item_message</item>
+                                                                                </item>
+                                                                            </item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="itemsAfter" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">uiComponent</item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <!-- merge your components here -->
+                                                                    </item>
+                                                                </item>
+                                                                <item name="estimate-discount" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">20</item>
+                                                                    <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/payment/discount</item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="errors" xsi:type="array">
+                                                                            <item name="sortOrder" xsi:type="string">0</item>
+                                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/discount-messages</item>
+                                                                            <item name="displayArea" xsi:type="string">messages</item>
+                                                                        </item>
+                                                                        <item name="captcha" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/captcha</item>
+                                                                            <item name="displayArea" xsi:type="string">captcha</item>
+                                                                            <item name="formId" xsi:type="string">sales_rule_coupon_request</item>
+                                                                            <item name="configSource" xsi:type="string">checkoutConfig</item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="totals" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/totals</item>
+                                                                    <item name="displayArea" xsi:type="string">totals</item>
+                                                                    <item name="sortOrder" xsi:type="string">30</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">Magento_Checkout/summary/totals</item>
+                                                                    </item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="before_grandtotal" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">uiComponent</item>
+                                                                            <item name="sortOrder" xsi:type="string">30</item>
+                                                                            <item name="children" xsi:type="array">
+                                                                                <item name="gift-wrapping-order-level" xsi:type="array">
+                                                                                    <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                                    <item name="config" xsi:type="array">
+                                                                                        <item name="title" xsi:type="string">Gift Wrapping for Order</item>
+                                                                                        <item name="level" xsi:type="string">order</item>
+                                                                                    </item>
+                                                                                </item>
+                                                                                <item name="gift-wrapping-item-level" xsi:type="array">
+                                                                                    <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                                    <item name="config" xsi:type="array">
+                                                                                        <item name="title" xsi:type="string">Gift Wrapping for Items</item>
+                                                                                        <item name="level" xsi:type="string">item</item>
+                                                                                    </item>
+                                                                                </item>
+                                                                                <item name="printed-card" xsi:type="array">
+                                                                                    <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                                    <item name="config" xsi:type="array">
+                                                                                        <item name="title" xsi:type="string">Printed Card</item>
+                                                                                        <item name="level" xsi:type="string">printed-card</item>
+                                                                                    </item>
+                                                                                </item>
+                                                                                <item name="reward" xsi:type="array">
+                                                                                    <item name="component"  xsi:type="string">Magento_Reward/js/view/summary/reward</item>
+                                                                                    <item name="config" xsi:type="array">
+                                                                                        <item name="title" xsi:type="string">Reward points</item>
+                                                                                    </item>
+                                                                                </item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="custom-fees" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_AdminUiSdkCustomFees/js/view/summary/custom-fees</item>
+                                                                            <item name="sortOrder" xsi:type="string">50</item>
+                                                                        </item>
+                                                                        <item name="customerbalance" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_CustomerBalance/js/view/summary/customer-balance</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" translate="true" xsi:type="string">Store Credit</item>
+                                                                            </item>
+                                                                            <item name="sortOrder" xsi:type="string">95</item>
+                                                                        </item>
+                                                                        <item name="discount" xsi:type="array">
+                                                                            <item name="sortOrder" xsi:type="string">20</item>
+                                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/summary/discount</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string" translate="true">Discount</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="future_subscriptions" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">StripeIntegration_Payments/js/view/checkout/future_subscriptions</item>
+                                                                            <item name="after" xsi:type="string">grand-total</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="template" xsi:type="string">StripeIntegration_Payments/checkout/future_subscriptions</item>
+                                                                                <item name="title" xsi:type="string">Trial Subscription(s)</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="giftCardAccount" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_GiftCardAccount/js/view/summary/gift-card-account</item>
+                                                                            <item name="sortOrder" xsi:type="string">10</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" translate="true" xsi:type="string">Gift Card</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="grand-total" xsi:type="array">
+                                                                            <item name="sortOrder" xsi:type="string">100</item>
+                                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/grand-total</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string" translate="true">Total</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="initial_fee" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">StripeIntegration_Payments/js/view/checkout/cart/totals/initial_fee</item>
+                                                                            <item name="sortOrder" xsi:type="string">20</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="template" xsi:type="string">StripeIntegration_Payments/checkout/cart/totals/initial_fee</item>
+                                                                                <item name="title" xsi:type="string">Initial Fee</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="shipping" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Tax/js/view/checkout/summary/shipping</item>
+                                                                            <item name="sortOrder" xsi:type="string">30</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="excludingTaxMessage" xsi:type="string" translate="true">Excl. Tax</item>
+                                                                                <item name="includingTaxMessage" xsi:type="string" translate="true">Incl. Tax</item>
+                                                                                <item name="title" xsi:type="string" translate="true">Shipping</item>
+                                                                                <item name="notCalculatedMessage" xsi:type="string" translate="true">Enter shipping address</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="subtotal" xsi:type="array">
+                                                                            <item name="sortOrder" xsi:type="string">10</item>
+                                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/summary/subtotal</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary/subtotal</item>
+                                                                                <item name="title" xsi:type="string" translate="true">Subtotal</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="tax" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Tax/js/view/checkout/summary/tax</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string" translate="true">Tax</item>
+                                                                                <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="weee" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Weee/js/view/checkout/summary/weee</item>
+                                                                            <item name="sortOrder" xsi:type="string">35</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" translate="true" xsi:type="string">FPT</item>
+                                                                            </item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                                <item name="stripe_express_top" xsi:type="array">
+                                                  <item name="component" xsi:type="string">uiComponent</item>
+                                                  <item name="sortOrder" xsi:type="string">2</item> <!-- ensures top -->
+                                                  <item name="children" xsi:type="array">
+                                                    <item name="stripe_payments_express_checkout" xsi:type="array">
+                                                      <item name="component" xsi:type="string">StripeIntegration_Payments/js/view/payment/express_checkout</item>
+                                                      <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/payment/express_checkout</item>
+                                                      </item>
+                                                      <item name="children" xsi:type="array">
+                                                        <item name="agreementss" xsi:type="array">
+                                                          <item name="componentDisabled" xsi:type="boolean">false</item>
+                                                          <item name="component" xsi:type="string">Magento_CheckoutAgreements/js/view/checkout-agreements</item>
+                                                          <item name="sortOrder" xsi:type="string">100</item>
+                                                          <item name="dataScope" xsi:type="string">checkoutAgreements</item>
+                                                          <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                        </item>
+                                                      </item>
+                                                    </item>
+                                                  </item>
+                                                 </item>
+                                                <item name="shippingAddress" xsi:type="array">
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/shipping</item>
+                                                        <item name="shippingMethodListTemplate" xsi:type="string">Swissup_Firecheckout/shipping-address/shipping-method-list</item>
+                                                        <item name="shippingMethodItemTemplate" xsi:type="string">Swissup_Firecheckout/shipping-address/shipping-method-item</item>
+                                                    </item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="compact-address-list" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/shipping-address/compact-list-button</item>
+                                                            <item name="displayArea" xsi:type="string">address-list</item>
+                                                        </item>
+                                                        <item name="before-fields" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="shipping-address-header" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">uiComponent</item>
+                                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/shipping/address/header</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="customer-email" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/form/element/email</item>
+                                                                <item name="checkDelay" xsi:type="number">500</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="shipping-address-fieldset" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="country_id" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">10</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="disabled" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="city" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">70</item>
+                                                                </item>
+                                                                <item name="postcode" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">100</item>
+                                                                </item>
+                                                                <item name="telephone" xsi:type="array">
+                                                                    <item name="validation" xsi:type="array">
+                                                                        <item name="required-entry" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                        <item name="final-order-summary-mobile" xsi:type="array">
+                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/sidebar</item>
+                                            <item name="displayArea" xsi:type="string">sidebar</item>
+                                            <item name="config" xsi:type="array">
+                                                <item name="template" xsi:type="string">Swissup_Firecheckout/sidebar-mobile</item>
+                                                <item name="deps" xsi:type="array">
+                                                    <item name="0" xsi:type="string">checkout.steps</item>
+                                                </item>
+                                            </item>
+                                            <item name="children" xsi:type="array">
+                                                <item name="summary" xsi:type="array">
+                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary</item>
+                                                    <item name="displayArea" xsi:type="string">summary</item>
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/summary</item>
+                                                    </item>
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="itemsBefore" xsi:type="array">
+                                                            <item name="component" xsi:type="string">uiComponent</item>
+                                                            <item name="children" xsi:type="array">
+                                                                <!-- merge your components here -->
+                                                            </item>
+                                                        </item>
+                                                        <item name="cart_items" xsi:type="array">
+                                                            <item name="sortOrder" xsi:type="string">0</item>
+                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/cart-items</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Swissup_Firecheckout/summary/cart-items-mobile</item>
+                                                            </item>
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="details" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/summary/item/details</item>
+                                                                    </item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="thumbnail" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/thumbnail</item>
+                                                                            <item name="displayArea" xsi:type="string">before_details</item>
+                                                                        </item>
+                                                                        <item name="subtotal" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/subtotal</item>
+                                                                            <item name="displayArea" xsi:type="string">after_details</item>
+                                                                        </item>
+                                                                        <item name="message" xsi:type="array">
+                                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/item/details/message</item>
+                                                                            <item name="displayArea" xsi:type="string">item_message</item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="itemsAfter" xsi:type="array">
+                                                            <item name="component" xsi:type="string">uiComponent</item>
+                                                            <item name="children" xsi:type="array">
+                                                                <!-- merge your components here -->
+                                                            </item>
+                                                        </item>
+                                                        <item name="bottom-discount" xsi:type="array">
+                                                            <item name="sortOrder" xsi:type="string">20</item>
+                                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/payment/discount</item>
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="errors" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                                    <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/discount-messages</item>
+                                                                    <item name="displayArea" xsi:type="string">messages</item>
+                                                                </item>
+                                                                <item name="captcha" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/captcha</item>
+                                                                    <item name="displayArea" xsi:type="string">captcha</item>
+                                                                    <item name="formId" xsi:type="string">sales_rule_coupon_request</item>
+                                                                    <item name="configSource" xsi:type="string">checkoutConfig</item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="totals" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/totals</item>
+                                                            <item name="displayArea" xsi:type="string">totals</item>
+                                                            <item name="sortOrder" xsi:type="string">30</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Magento_Checkout/summary/totals</item>
+                                                            </item>
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="before_grandtotal" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">uiComponent</item>
+                                                                    <item name="sortOrder" xsi:type="string">30</item>
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="gift-wrapping-order-level" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string">Gift Wrapping for Order</item>
+                                                                                <item name="level" xsi:type="string">order</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="gift-wrapping-item-level" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string">Gift Wrapping for Items</item>
+                                                                                <item name="level" xsi:type="string">item</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="printed-card" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_GiftWrapping/js/view/summary/totals</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string">Printed Card</item>
+                                                                                <item name="level" xsi:type="string">printed-card</item>
+                                                                            </item>
+                                                                        </item>
+                                                                        <item name="reward" xsi:type="array">
+                                                                            <item name="component"  xsi:type="string">Magento_Reward/js/view/summary/reward</item>
+                                                                            <item name="config" xsi:type="array">
+                                                                                <item name="title" xsi:type="string">Reward points</item>
+                                                                            </item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="custom-fees" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_AdminUiSdkCustomFees/js/view/summary/custom-fees</item>
+                                                                    <item name="sortOrder" xsi:type="string">50</item>
+                                                                </item>
+                                                                <item name="customerbalance" xsi:type="array">
+                                                                    <item name="component"  xsi:type="string">Magento_CustomerBalance/js/view/summary/customer-balance</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" translate="true" xsi:type="string">Store Credit</item>
+                                                                    </item>
+                                                                    <item name="sortOrder" xsi:type="string">95</item>
+                                                                </item>
+                                                                <item name="discount" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">20</item>
+                                                                    <item name="component" xsi:type="string">Magento_SalesRule/js/view/summary/discount</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" xsi:type="string" translate="true">Discount</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="future_subscriptions" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">StripeIntegration_Payments/js/view/checkout/future_subscriptions</item>
+                                                                    <item name="after" xsi:type="string">grand-total</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">StripeIntegration_Payments/checkout/future_subscriptions</item>
+                                                                        <item name="title" xsi:type="string">Trial Subscription(s)</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="giftCardAccount" xsi:type="array">
+                                                                    <item name="component"  xsi:type="string">Magento_GiftCardAccount/js/view/summary/gift-card-account</item>
+                                                                    <item name="sortOrder" xsi:type="string">10</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" translate="true" xsi:type="string">Gift Card</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="grand-total" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">100</item>
+                                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/grand-total</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" xsi:type="string" translate="true">Total</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="initial_fee" xsi:type="array">
+                                                                    <item name="component"  xsi:type="string">StripeIntegration_Payments/js/view/checkout/cart/totals/initial_fee</item>
+                                                                    <item name="sortOrder" xsi:type="string">20</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">StripeIntegration_Payments/checkout/cart/totals/initial_fee</item>
+                                                                        <item name="title" xsi:type="string">Initial Fee</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="shipping" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_Tax/js/view/checkout/summary/shipping</item>
+                                                                    <item name="sortOrder" xsi:type="string">30</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="excludingTaxMessage" xsi:type="string" translate="true">Excl. Tax</item>
+                                                                        <item name="includingTaxMessage" xsi:type="string" translate="true">Incl. Tax</item>
+                                                                        <item name="title" xsi:type="string" translate="true">Shipping</item>
+                                                                        <item name="notCalculatedMessage" xsi:type="string" translate="true">Enter shipping address</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="subtotal" xsi:type="array">
+                                                                    <item name="sortOrder" xsi:type="string">10</item>
+                                                                    <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/summary/subtotal</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="template" xsi:type="string">Swissup_Firecheckout/summary/subtotal</item>
+                                                                        <item name="title" xsi:type="string" translate="true">Subtotal</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="tax" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_Tax/js/view/checkout/summary/tax</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" xsi:type="string" translate="true">Tax</item>
+                                                                        <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="weee" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Magento_Weee/js/view/checkout/summary/weee</item>
+                                                                    <item name="sortOrder" xsi:type="string">35</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="title" translate="true" xsi:type="string">FPT</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                        <item name="place-order" xsi:type="array">
+                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/view/place-order</item>
+                                        </item>
+                                        <item name="checkout-footer" xsi:type="array">
+                                            <item name="component" xsi:type="string">Swissup_Firecheckout/js/checkout/footer</item>
+                                            <item name="sortOrder" xsi:type="string">500</item>
+                                            <item name="dataScope" xsi:type="string">checkoutFooter</item>
+                                            <item name="provider" xsi:type="string">checkoutProvider</item>
+                                        </item>
+                                        <item name="billing-step" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="payment" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="beforeMethods" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="stripe_payments_express_checkout" xsi:type="array">
+                                                                    <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="afterMethods" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="discount" xsi:type="array">
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="componentDisabled"
+                                                                              xsi:type="boolean">true
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="billing-address-form" xsi:type="array">
+                                                                    <item name="children" xsi:type="array">
+                                                                        <item name="form-fields" xsi:type="array">
+                                                                            <item name="children" xsi:type="array">
+                                                                                <item name="telephone" xsi:type="array">
+                                                                                    <item name="validation" xsi:type="array">
+                                                                                        <item name="required-entry" xsi:type="boolean">false</item>
+                                                                                    </item>
+                                                                                    <item name="config" xsi:type="array">
+                                                                                        <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                                                    </item>
+                                                                                </item>
+                                                                            </item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

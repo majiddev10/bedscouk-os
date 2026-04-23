@@ -1,0 +1,48 @@
+<?php
+/** @var \Focus\PdpMattressDesign\Block\Product\Collapsible $block */
+
+$des = $block->getProcessedDescription();
+$benifits = $block->getProcessedBenifits();
+$freeFastHtml = (string) $block->getChildHtml('mattress_free_fast_delivery');
+
+$items = [];
+
+// Build content array with label and content
+if (trim(strip_tags($benifits))) {
+    $items[] = ['label' => 'Benefits', 'content' => html_entity_decode($benifits)];
+}
+if (trim(strip_tags($des))) {
+    $items[] = ['label' => 'Description', 'content' => $des];
+}
+if (trim(strip_tags($freeFastHtml))) {
+    $items[] = ['label' => 'Free & Fast Premium Delivery', 'content' => $freeFastHtml];
+}
+
+?>
+
+<?php if (!empty($items)): ?>
+<div class="custom-collapsible-wrapper">
+    <?php foreach ($items as $index => $item): ?>
+        <div class="collapsible-item">
+            <button class="collapsible-btn <?= $index === 0 ? 'active' : '' ?>">
+                <?= $item['label'] ?>
+            </button>
+            <div class="collapsible-content" <?= $index === 0 ? 'style="display:block;"' : '' ?>>
+                <?= /* @noEscape */ $item['content'] ?>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<script type="text/javascript">
+require(['jquery'], function($) {
+    $(document).ready(function() {
+        $('.collapsible-btn').on('click', function () {
+            $(this).toggleClass('active');
+            var content = $(this).next('.collapsible-content');
+            content.slideToggle(200);
+        });
+    });
+});
+</script>
+<?php endif; ?>

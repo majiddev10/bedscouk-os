@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="dailysalesconfig" translate="label" sortOrder="140" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>Daily Sales Report</label>
+            <tab>focus</tab>
+            <resource>Focus_SalesOrderReportEmail::sales_config</resource>
+            <group id="sales_email" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0"
+                   showInStore="0">
+                <label>Sales Order Report Email Configuration</label>
+                <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Module Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="frequency" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Frequency</label>
+                    <source_model>Magento\Cron\Model\Config\Source\Frequency</source_model>
+                    <backend_model>Focus\SalesOrderReportEmail\Model\Config\CronConfig</backend_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="time" translate="label comment" sortOrder="20" type="time" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Start Time</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="sender_email" translate="label" type="textarea" sortOrder="30" showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Sender Email</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="email" translate="label" type="textarea" sortOrder="40" showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Recipients Email</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                    <comment>Comma-separated email addresses</comment>
+                </field>
+                <field id="bcc_email" translate="label" type="text" sortOrder="50" showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Bcc Email</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                    <comment>Comma-separated Bcc email addresses</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

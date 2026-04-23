@@ -1,0 +1,56 @@
+<?php
+/**
+ * Mattress gallery labels — Hyvä compatible (Alpine.js, no jQuery/Fotorama).
+ * Image count is resolved server-side; `gallery-have-nav` class applied via Alpine.
+ *
+ * @var \Focus\PdpMattressDesign\Block\Product\MattressCustomLabels $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+declare(strict_types=1);
+
+use Focus\PdpMattressDesign\Block\Product\MattressCustomLabels;
+
+/** @var MattressCustomLabels $block */
+
+$expressLabel = $block->getExpressDeliveryLabel();
+$labelImageUrl = $block->getProductLabelImageUrl();
+
+// Resolve image count server-side from the Hyvä gallery block (product.media = Gallery block)
+$galleryBlock = $block->getLayout()->getBlock('product.media');
+$imageCount = 0;
+if ($galleryBlock && method_exists($galleryBlock, 'getGalleryImages')) {
+    $galleryImages = $galleryBlock->getGalleryImages();
+    $imageCount = $galleryImages ? count($galleryImages->getItems()) : 0;
+}
+
+if (!$expressLabel && !$labelImageUrl) {
+    return;
+}
+?>
+
+<div x-data="{ hasNav: <?= $imageCount > 1 ? 'true' : 'false' ?> }">
+    <?php if ($expressLabel): ?>
+        <div class="express-label">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="31" height="16" viewBox="0 0 31 16" fill="none">
+                    <g clip-path="url(#clip0_33_1109)">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.29886 3.09077H2.83631C2.54517 3.09077 2.31641 3.32584 2.31641 3.61547C2.31641 3.90511 2.54517 4.14017 2.83631 4.14017H6.29886V6.367H1.33899C1.05825 6.367 0.819092 6.60206 0.819092 6.8917C0.819092 7.18133 1.05825 7.4164 1.33899 7.4164H6.29886V9.64322H2.83631C2.54517 9.64322 2.31641 9.87829 2.31641 10.1679C2.31641 10.4576 2.54517 10.6926 2.83631 10.6926H6.29886V11.742C6.29886 12.1041 6.44443 12.4504 6.69399 12.7064C6.94354 12.9625 7.28667 13.1052 7.65061 13.1052H9.52225C9.76141 14.312 10.822 15.2208 12.0906 15.2208C13.3487 15.2208 14.4093 14.312 14.6485 13.1052H22.6238C22.8629 14.312 23.9235 15.2208 25.1921 15.2208C26.4607 15.2208 27.5109 14.312 27.75 13.1052H29.4345C29.84 13.1052 30.2352 12.9415 30.5263 12.6497C30.8174 12.357 30.9734 11.9613 30.9734 11.5479V7.1404C30.9734 6.72799 30.8174 6.33132 30.5263 6.03958C30.2352 5.7468 29.84 5.5831 29.4345 5.5831H26.887L23.7364 1.68983C23.2269 1.06439 22.4678 0.701294 21.6672 0.701294H7.65061C7.28667 0.701294 6.94354 0.845062 6.69399 1.10007C6.44443 1.35612 6.29886 1.70242 6.29886 2.06446V3.09077ZM13.6607 12.5805C13.6607 13.4588 12.9536 14.1714 12.0906 14.1714C11.2171 14.1714 10.5101 13.4588 10.5101 12.5805C10.5101 11.7021 11.2171 10.9906 12.0906 10.9906C12.9536 10.9906 13.6607 11.7032 13.6607 12.5805ZM26.7622 12.5805C26.7622 13.4588 26.0551 14.1714 25.1921 14.1714C24.3187 14.1714 23.6116 13.4588 23.6116 12.5805C23.6116 11.7021 24.3187 10.9906 25.1921 10.9906C26.0551 10.9906 26.7622 11.7032 26.7622 12.5805ZM22.9669 2.40657L22.9253 2.3541C22.6238 1.97212 22.1559 1.75069 21.6672 1.75069H7.65061C7.56742 1.75069 7.48424 1.78322 7.43225 1.84199C7.36986 1.90181 7.33867 1.98156 7.33867 2.06446V6.367H10.8636C11.1443 6.367 11.3835 6.60206 11.3835 6.8917C11.3835 7.18133 11.1443 7.4164 10.8636 7.4164H7.33867V11.742C7.33867 11.826 7.36986 11.9057 7.43225 11.9645C7.48424 12.0233 7.56742 12.0558 7.65061 12.0558H9.52225C9.76141 10.85 10.822 9.94125 12.0906 9.94125C13.3487 9.94125 14.4093 10.85 14.6485 12.0558H22.6238C22.8629 10.85 23.9235 9.94125 25.1921 9.94125C26.4607 9.94125 27.5109 10.85 27.75 12.0558H29.4345C29.5697 12.0558 29.6945 12.0023 29.788 11.9078C29.8816 11.8123 29.9336 11.6833 29.9336 11.5479V7.1404C29.9336 7.00608 29.8816 6.87701 29.788 6.78151C29.6945 6.68601 29.5697 6.63249 29.4345 6.63249H20.2842C20.0035 6.63249 19.7643 6.39743 19.7643 6.1078V2.93127C19.7643 2.64163 20.0035 2.40657 20.2842 2.40657H22.9669ZM23.7988 3.43498C23.7572 3.44862 23.7052 3.45597 23.6532 3.45597H20.8041V5.5831H25.5456L23.7988 3.43498ZM10.8636 3.09077H8.81519C8.52404 3.09077 8.29529 3.32584 8.29529 3.61547C8.29529 3.90511 8.52404 4.14017 8.81519 4.14017H10.8636C11.1443 4.14017 11.3835 3.90511 11.3835 3.61547C11.3835 3.32584 11.1443 3.09077 10.8636 3.09077Z" fill="white"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_33_1109">
+                            <rect width="30.1558" height="14.5195" fill="white" transform="translate(0.818054 0.701294)"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+            </span>
+            <?= $block->escapeHtml($expressLabel) ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($labelImageUrl): ?>
+        <div class="product-hundred-hight-label" :class="{ 'gallery-have-nav': hasNav }">
+            <img src="<?= $block->escapeUrl($labelImageUrl) ?>" alt="<?= $escaper->escapeHtmlAttr(__('100 Nights Label')) ?>"/>
+        </div>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Hyva\CompatModuleFallback\Model\CompatModuleRegistry">
+        <arguments>
+            <argument name="compatModules" xsi:type="array">
+                <item name="focus_pdp_mattress_design" xsi:type="array">
+                    <item name="original_module" xsi:type="string">Focus_PdpMattressDesign</item>
+                    <item name="compat_module" xsi:type="string">FocusHyva_PdpMattressDesign</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        PdpGalleryThumb only modifies image.thumb URLs. Our Hyva custom gallery template uses
+        image.img (not image.thumb), so this plugin is harmless on Hyva and must remain active
+        for Luma. No action needed — do NOT disable it here.
+
+        FinalPricePlugin swaps in a Luma-specific template containing jQuery require() calls
+        which throw "ReferenceError: require is not defined" on Hyva. Instead of disabling it
+        globally (which would also break Luma), we neutralize it on Hyva via an around plugin
+        that reverts the template swap when CurrentTheme::isHyva() is true.
+    -->
+    <type name="Magento\Catalog\Pricing\Render\FinalPriceBox">
+        <plugin name="focushyva_pdpmattressdesign_neutralize_final_price"
+                type="FocusHyva\PdpMattressDesign\Plugin\NeutralizeOnHyva\FinalPricePlugin"
+                sortOrder="100"/>
+    </type>
+
+    <!-- After plugin: adds hyva_catalog_product_view_mattress_layout handle when Hyva is active -->
+    <type name="Focus\PdpMattressDesign\Observer\AddLayoutHandleObserver">
+        <plugin name="focushyva_pdpmattressdesign_add_hyva_handle"
+                type="FocusHyva\PdpMattressDesign\Plugin\AddHyvaLayoutHandle"
+                sortOrder="10"/>
+    </type>
+</config>

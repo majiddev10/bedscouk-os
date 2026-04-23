@@ -1,0 +1,31 @@
+{
+    "name": "amasty/blog",
+    "description": "Amasty Blog Pro",
+    "require": {
+        "php": ">=7.3.0",
+        "amasty/base": ">=1.17.0",
+        "amasty/email-unsubscribe": "*",
+        "magento/framework": ">=102.0.0",
+        "magento/module-catalog": "*"
+    },
+    "suggest": {
+        "amasty/blog-page-builder": "Install blog-page-builder module to activate PageBuilder and Blog Pro integration.",
+        "amasty/blog-graphql": "Install blog-graphql module to activate Graphql and Blog Pro integration.",
+        "amasty/module-blog-pro-to-builder": " Install this package for compatibility with Custom Reports Builder and create valuable reports about your blog posts. To ensure successful installation and integration, the Blog Pro and Custom Reports Builder modules are required.",
+        "amasty/cron-schedule-list": "*",
+        "amasty/module-mage-2.4.7-fix": "Install this module to fix bugs related to UI elements that were added in the release version 2.4.7."
+    },
+    "type": "magento2-module",
+    "version": "2.14.1",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Amasty\\Blog\\": ""
+        }
+    }
+}

@@ -1,0 +1,60 @@
+<?php
+/**
+ * @var View $block
+ */
+
+use Focus\MattressAddon\ViewModel\ProductCollection;
+use Magento\Catalog\Block\Product\View;
+
+/** @var ProductCollection $viewModel */
+
+$viewModel = $block->getData('viewModel');
+
+$product = $block->getProduct();
+$options = $product->getOptions();
+
+foreach ($options as $option) {
+    if (strtolower($option->getTitle()) === 'mattress addon') {
+        $attributeSetId = $product->getAttributeSetId();
+        $selectedAttributeSetIds = array_unique(array_merge(
+            (array)$viewModel->getDivanSelectedAttributeSets(),
+            (array)$viewModel->getFabricBedsSelectedAttributeSets()
+        ));
+
+        $addonOptionId = $viewModel->getMattressAddonOptionId($product);
+
+        $attributeSetName = $viewModel->getAttributeSetName($attributeSetId);
+
+        $addonSaveText = $viewModel->getAddonSaveText($attributeSetName);
+        $addonDescription = $viewModel->getAddonDescription($attributeSetName);
+
+        if (in_array($attributeSetId, $selectedAttributeSetIds)) {
+            $addonProducts = $viewModel->getAddonProducts($product);
+            ?>
+            <link rel="stylesheet" type="text/css" media="all" href="<?= $block->getViewFileUrl('Focus_MattressAddon::css/mattress-addon.css') ?>">
+            <div id="mattress-addon-scope" data-bind="scope: 'mattress-addon-component'">
+                <!-- ko stopBinding: true -->
+                <!-- The template will be rendered here -->
+                <div data-bind="template: getTemplate()"></div>
+                <!-- /ko -->
+            </div>
+            <script type="text/x-magento-init">
+                {
+                    "#mattress-addon-scope": {
+                        "Magento_Ui/js/core/app": {
+                            "components": {
+                                "mattress-addon-component": {
+                                    "component": "Focus_MattressAddon/js/view/mattress-addon",
+                                    "addonOptionId": "<?= $addonOptionId ?>",
+                                    "addonProducts": <?= json_encode($addonProducts) ?>,
+                                    "addonSaveText": "<?= $addonSaveText ?>",
+                                    "addonDescription": "<?= $addonDescription ?>"
+                                }
+                            }
+                        }
+                    }
+                }
+            </script>
+        <?php } ?>
+    <?php }
+} ?>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+ * Space48_StoreSetup
+ *
+ * @category    Space48
+ * @package     Space48_StoreSetup
+ * @Date        01/2019
+ * @license     http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
+ * @author      @christopherwilson
+ */-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Space48_StoreSetup" setup_version="1.0.0">
+        <sequence>
+        </sequence>
+    </module>
+</config>

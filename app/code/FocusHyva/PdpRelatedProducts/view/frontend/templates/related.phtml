@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\ProductList;
+use Hyva\Theme\ViewModel\ProductListItem;
+use Hyva\Theme\ViewModel\Store;
+use Hyva\Theme\ViewModel\StoreConfig;
+use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Catalog\Block\Product\View;
+use Magento\Catalog\Model\Product\Visibility as ProductVisibility;
+use Magento\Framework\Escaper;
+
+/** @var View $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ProductListItem $productListItemViewModel */
+$productListItemViewModel = $viewModels->require(ProductListItem::class);
+
+/** @var HyvaCsp $hyvaCsp */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+/** @var ProductList $productListViewModel */
+$productListViewModel = $viewModels->require(ProductList::class);
+
+/** @var Store $storeViewModel */
+$storeViewModel = $viewModels->require(Store::class);
+
+/** @var StoreConfig $storeConfigViewModel */
+$storeConfigViewModel = $viewModels->require(StoreConfig::class);
+
+// Apply same base filters as product-slider.phtml
+$productListViewModel->addFilter('website_id', $storeViewModel->getWebsiteId());
+$productListViewModel->addFilter(
+    'visibility',
+    [ProductVisibility::VISIBILITY_IN_CATALOG, ProductVisibility::VISIBILITY_BOTH],
+    'in'
+);
+
+$items = $productListViewModel->getLinkedItems('related', $block->getProduct());
+
+if (!$items) {
+    return '';
+}
+
+$limit = (int) $storeConfigViewModel->getStoreConfig('catalog/magento_targetrule/related_position_limit');
+if ($limit > 0) {
+    $items = array_slice($items, 0, $limit);
+}
+
+?>
+<section class="block related mt-12 py-8 px-2.5 rounded-md bg-primary-lighter/40">
+    <div class="block-title title relative text-center mb-6 px-1.5
+               before:content-[''] before:absolute before:left-0 before:top-1/2 before:h-px before:bg-secondary before:w-[calc(50%-230px)]
+               after:content-[''] after:absolute after:right-0 after:top-1/2 after:h-px after:bg-secondary after:w-[calc(50%-230px)]">
+        <strong id="block-related-heading" role="heading" aria-level="2"
+                class="text-xl md:text-2xl lg:text-3xl font-normal leading-tight text-secondary capitalize">
+            <?= $escaper->escapeHtml(__('All Products in this Category')) ?>
+        </strong>
+    </div>
+    <div class="block-content px-1.5">
+        <ul role="list" class="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <?php foreach ($items as $product): ?>
+                <li class="flex flex-col">
+                    <?= /* @noEscape */ $productListItemViewModel->getItemHtml(
+                        $product,
+                        $block,
+                        'grid',
+                        ReviewRendererInterface::SHORT_VIEW,
+                        'related_products_list',
+                        false
+                    ) ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</section>
+<?php $hyvaCsp->registerInlineScript() ?>

@@ -1,0 +1,39 @@
+<script>
+    require(['jquery'], function ($) {
+        $(document).ready(function () {
+            $('#product-addtocart-button').on('click', function (e) {
+                let allFieldsValid = true;
+
+                $('.swatch-attribute').each(function () {
+                    const $swatchOptionsContainer = $(this).find('.swatch-attribute-options'); // Adjusted to match your container
+                    const $selectedOption = $(this).find('.swatch-option.selected'); // Detect selected option
+                    const isRequired = $(this).find('input.swatch-input').attr('aria-required') === "true";
+
+                    if (isRequired && $selectedOption.length === 0) {
+                        allFieldsValid = false;
+
+                        if ($(this).find('.error-message').length === 0) {
+                            $('<div class="error-message" style="color: red; font-size: 12px;">This is a required field.</div>')
+                                .insertAfter($swatchOptionsContainer);
+                        }
+                    } else {
+                        $(this).find('.error-message').remove();
+                    }
+                });
+
+                if (!allFieldsValid) {
+                    console.log('Form submission prevented: Missing required fields.');
+                    e.preventDefault();
+                }
+            });
+
+            $('.swatch-option').on('click', function () {
+                const $parent = $(this).closest('.swatch-attribute');
+
+                $(this).addClass('selected').siblings().removeClass('selected');
+
+                $parent.find('.error-message').remove();
+            });
+        });
+    });
+</script>

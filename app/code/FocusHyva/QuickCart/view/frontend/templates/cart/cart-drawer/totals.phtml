@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+?>
+<div class="px-4 pt-3 pb-2 space-y-1.5 uppercase">
+    <!-- Subtotal -->
+    <div class="flex justify-between items-center text-sm font-medium text-secondary-darker">
+        <span><?= $escaper->escapeHtml(__('Subtotal')) ?></span>
+        <span x-html="cart.subtotal"></span>
+    </div>
+
+    <!-- Discount amount (shown when coupon applied) -->
+    <template x-if="cart.discount_amount">
+        <div class="flex justify-between items-center text-sm text-secondary-darker font-medium">
+            <span><?= $escaper->escapeHtml(__('Discount')) ?></span>
+            <span x-text="'- ' + cart.discount_amount"></span>
+        </div>
+    </template>
+
+    <!-- Grand total -->
+    <template x-if="cart.grand_total_amount">
+        <div class="flex justify-between items-center text-base font-bold text-secondary-900 pt-1">
+            <span><?= $escaper->escapeHtml(__('Grand Total')) ?></span>
+            <span x-text="cart.grand_total_amount"></span>
+        </div>
+    </template>
+
+</div>

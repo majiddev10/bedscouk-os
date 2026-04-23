@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+  * System Config File
+ * 
+ * @category    ZigzagGlobal
+ * @package     ZigzagGlobal_Zigzag
+ * @author      ZigzagGlobal Magento Team
+ */
+-->
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="zigzag" translate="label" sortOrder="10">
+            <label>ZigZag Global</label>
+        </tab>
+        <section id="zigzagglobal" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>ZigZag Configuration</label>
+            <tab>zigzag</tab>
+            <resource>ZigzagGlobal_Zigzag::zigzag_config</resource>
+            <group id="retailer_group" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Retailer Details</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Zigzag</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Select Yes to enable</comment>
+                </field>
+                <field id="name_input" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Retailer Name*:</label>
+                    <validate>required-entry</validate>
+                    <comment>Name of Retailer Here. *required field</comment>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="code_input" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Retailer Code:</label>
+                    <comment>Retailer Code Here</comment>
+                </field>
+                <field id="building_input" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Building Number:</label>
+                    <comment>Building Number Here</comment>
+                </field>
+                <field id="street_input1" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Street Address 1:</label>
+                    <comment>Address Here</comment>
+                </field>
+                <field id="street_input2" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Street Address 2:</label>
+                    <comment>Address Here</comment>
+                </field>
+                <field id="street_input3" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Street Address 3:</label>
+                    <comment>Address Here</comment>
+                </field>
+                <field id="city_input" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>City</label>
+                    <comment>Retailer City Here</comment>
+                </field>
+                <field id="state_input" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>State</label>
+                    <comment>Retailer State Here</comment>
+                </field>
+                <field id="zipcode_input" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Zipcode:</label>
+                    <comment>Zipcode Here</comment>
+                </field>
+                <field id="country_input" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Country:</label>
+                    <comment>Select Retailer Country</comment>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                </field>
+                <field id="phone_input" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Phone:</label>
+                    <comment>Contact Here</comment>
+                </field>
+                <field id="zigzagglobal_account_input" translate="label" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Account Name*:</label>
+                    <comment>Name of Account Here. *required field</comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="zigzagglobal_service_input" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Service Type:</label>
+                    <comment>Order Service Type Here</comment>
+                </field>
+                <field id="zigzagglobal_country_of_origin_input" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Country Of Origin Code*:</label>
+                    <comment>ISO Code for Country Of Origin. *required field</comment>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="zigzag_api_group" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>ZigZag Api Configuration</label>
+                <field id="zigzagglobal_api_username" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Api Username:</label>
+                    <comment>Api Username Here</comment>
+                </field>
+                <field id="zigzagglobal_api_password" translate="label" type="text" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Api Password:</label>
+                    <comment>Api Password Here</comment>
+                </field>
+                <field id="zigzagglobal_zigzag_token_url" translate="label" type="text" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Zigzag Access Token Url:</label>
+                    <comment>Access Token Url Here</comment>
+                </field>
+                <field id="sent" translate="label" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label></label>
+                        <button_label>Test API Connection</button_label>
+                        <button_url>zigzag/index/index</button_url>
+                        <frontend_model>ZigzagGlobal\Zigzag\Block\System\Config\Button</frontend_model>
+                </field>
+                <field id="zigzagglobal_zigzag_retailer_order_url" translate="label" type="text" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Zigzag RetailOrders Url:</label>
+                    <comment>RetailOrders Url Here</comment>
+                </field>
+                <field id="zigzagglobal_zigzag_check_first" translate="label" type="text" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>First Integration:</label>
+                    <frontend_model>ZigzagGlobal\Zigzag\Block\Disabled</frontend_model>
+                </field>
+            </group>
+            <group id="orders_feed_group" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Previous Orders Feed</label>
+                <field id="zigzagglobal_zigzag_retailer_return_days" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Return Limit: </label>
+                    <comment>No. of days for order return</comment>
+                </field>
+                <field id="zigzagglobal_send_order_feed_select" translate="label" type="select" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Order Feed: </label>
+                    <comment>Send previous order feed (Yes/No)</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="cron_job_group" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Cron Job Settings</label>
+                <field id="zigzagglobal_zigzag_cron_job_days" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cron Job Orders Limit: </label>
+                    <comment>No. of days for cron job to return orders</comment>
+                </field>
+            </group>
+            <group id="missing_orders_group" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Missing Orders Feed</label>
+                <field id="from_date" translate="label" type="text" sortOrder="220" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>From Date:</label>
+                    <comment>Set From Date For Orders</comment>
+                    <frontend_model>ZigzagGlobal\Zigzag\Block\DatePicker</frontend_model>
+                </field>
+                <field id="to_date" translate="label" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>To Date:</label>
+                    <comment>Set To Date For Orders</comment>
+                    <frontend_model>ZigzagGlobal\Zigzag\Block\DatePicker</frontend_model>
+                </field>
+                <field id="listbutton" translate="label" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <button_label>Send Missing Orders</button_label>     
+                        <button_url>zigzag/index/index</button_url>
+                    <frontend_model>ZigzagGlobal\Zigzag\Block\System\Config\Button</frontend_model>
+                </field>
+            </group>
+            <group id="debug_group" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Debugging</label>
+                <field id="enable_logs" translate="label" type="select" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Debug Mode: </label>
+                    <comment>Select Yes to enable logs</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

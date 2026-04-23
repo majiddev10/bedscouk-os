@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <custom_shipment_email_template>
+            <order_export>
+                <enabled>1</enabled>
+                <api_url>https://k3-stage.premierdeliveries.co.uk/api/new-sale/order</api_url>
+                <api_token backend_model="Magento\Config\Model\Config\Backend\Encrypted" />
+            </order_export>
+        </custom_shipment_email_template>
+    </default>
+</config>

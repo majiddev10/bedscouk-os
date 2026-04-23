@@ -1,0 +1,155 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+
+$lucideIcons = $viewModels->require(LucideIcons::class);
+?>
+<li class="relative flex gap-3 m-3 p-3 rounded-lg bg-primary-100/80 min-h-32 items-start overflow-hidden shadow-sm"
+    x-data="{ confirmDelete: false }"
+    @cart-drawer-closed.window="confirmDelete = false">
+
+    <template x-if="item.product_has_url && item.is_visible_in_site_visibility">
+        <a :href="item.product_url" :title="item.product_name"
+           class="shrink-0 w-20 h-20 sm:w-24 sm:h-25 rounded-md overflow-hidden block self-cover">
+            <img :src="item.product_image.src"
+                 :width="item.product_image.width"
+                 :height="item.product_image.height"
+                 :alt="item.product_name"
+                 loading="lazy"
+                 class="w-full h-full object-cover">
+        </a>
+    </template>
+    <template x-if="!(item.product_has_url && item.is_visible_in_site_visibility)">
+        <div class="shrink-0 w-20 h-20 sm:w-24 sm:h-25 rounded-md overflow-hidden self-cover">
+            <img :src="item.product_image.src"
+                 :width="item.product_image.width"
+                 :height="item.product_image.height"
+                 :alt="item.product_name"
+                 loading="lazy"
+                 class="w-full h-full object-cover">
+        </div>
+    </template>
+
+    <!-- Details -->
+    <div class="flex-1 min-w-0 relative pb-8">
+        <!-- Product name + X remove button on same row -->
+        <div class="flex items-start gap-1 mb-0.5">
+            <p class="flex-1 min-w-0 text-secondary-darker font-semibold text-sm uppercase leading-tight line-clamp-1" x-html="item.product_name"></p>
+            <button
+                type="button"
+                @click="confirmDelete = true"
+                class="shrink-0 w-4 h-4 -mt-2 rounded-full bg-gray-200 flex cursor-pointer items-center justify-center text-tiny text-gray-500 hover:bg-gray-300 transition-colors uppercase"
+                :aria-label="'<?= $escaper->escapeJs(__('Remove')) ?> ' + item.product_name"
+            >X</button>
+        </div>
+
+        <!-- Price: strikethrough regular + final, or just final, or fallback to product_price HTML -->
+        <div class="flex justify-between mb-1">
+            <template x-if="item.category_name">
+                <p class="text-xs text-secondary uppercase mb-1 leading-snug" x-text="item.category_name"></p>
+            </template>
+
+            <div class="text-right ml-auto">
+                <template x-if="item.has_special_price && item.regular_price_formatted">
+                    <span class="block text-sm text-secondary-darker/70 font-medium leading-tight line-through"
+                          x-text="item.regular_price_formatted"></span>
+                </template>
+                <template x-if="item.final_price_formatted">
+                    <span class="block text-sm font-semibold text-primary leading-tight"
+                          x-text="item.final_price_formatted"></span>
+                </template>
+                <template x-if="!item.final_price_formatted">
+                    <span class="text-sm font-semibold" x-html="item.product_price"></span>
+                </template>
+            </div>
+        </div>
+
+        <!-- Options: label: value inline pairs, very small font -->
+        <template x-if="item.options && item.options.length">
+            <div class="space-y-0.5">
+                <template x-for="option in item.options">
+                    <div class="flex gap-1 items-baseline uppercase leading-tight">
+                        <span class="hidden xs:block text-tiny font-bold text-secondary-darker whitespace-nowrap shrink-0"
+                              x-text="option.label"></span>
+                        <span class="text-tiny text-xs font-semibold xs:font-medium text-secondary"
+                              x-html="Array.isArray(option.value) ? option.value.join(', ') : option.value"></span>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- SKU row (optional) -->
+        <template x-if="showSku">
+            <div class="flex gap-1 items-baseline uppercase leading-tight mt-0.5">
+                <span class="text-[0.55rem] text-gray-400"><?= $escaper->escapeHtml(__('Sku')) ?>:</span>
+                <span class="text-[0.68rem] font-medium text-gray-700" x-html="item.product_sku"></span>
+            </div>
+        </template>
+
+        <!-- Item message (error) -->
+        <template x-if="item.message">
+            <p class="text-tiny text-white bg-secondary rounded-sm px-2 py-1 mt-1 uppercase" x-text="item.message"></p>
+        </template>
+
+        <!-- Qty +/- — absolute bottom right of card -->
+        <div class="absolute bottom-0 right-0 flex items-center h-6">
+            <button
+                type="button"
+                @click="item.qty <= 1 ? confirmDelete = true : decrementItemQty(item.item_id, item.qty)"
+                :disabled="loadingItemId === item.item_id"
+                class="w-6 h-6 flex items-center justify-center border border-secondary-300 font-bold text-secondary-400 text-base z-10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                :aria-label="'<?= $escaper->escapeJs(__('Decrease quantity')) ?>'"
+            >−</button>
+            <div class="w-10 h-6 flex items-center justify-center border-y border-secondary-300 text-sm font-medium uppercase text-secondary-400">
+                <template x-if="loadingItemId === item.item_id">
+                    <svg class="animate-spin w-3.5 h-3.5 text-secondary-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                </template>
+                <template x-if="loadingItemId !== item.item_id">
+                    <span x-text="item.qty"></span>
+                </template>
+            </div>
+            <button
+                type="button"
+                @click="incrementItemQty(item.item_id, item.qty)"
+                :disabled="loadingItemId === item.item_id"
+                class="w-6 h-6 flex items-center justify-center border border-secondary-300 font-bold text-secondary-400 text-base z-10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                :aria-label="'<?= $escaper->escapeJs(__('Increase quantity')) ?>'"
+            >+</button>
+        </div>
+    </div>
+
+    <!-- Remove confirmation overlay -->
+    <div
+        x-show="confirmDelete"
+        x-transition
+        class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-white/95 rounded-lg px-4 text-center"
+    >
+        <p class="text-sm text-secondary-darker uppercase font-medium leading-snug">
+            <?= $escaper->escapeHtml(__('Are you sure you would like to remove this item from the shopping cart?')) ?>
+        </p>
+        <div class="flex gap-3">
+            <button
+                type="button"
+                @click="confirmDelete = false"
+                class="px-5 py-1.5 border border-secondary-300 text-xs font-semibold uppercase tracking-wider text-secondary hover:bg-gray-100 transition-colors"
+            ><?= $escaper->escapeHtml(__('Cancel')) ?></button>
+            <button
+                type="button"
+                @click="confirmDelete = false; deleteItemFromCart(item.item_id)"
+                class="px-5 py-1.5 border border-secondary-300 text-xs font-semibold uppercase tracking-wider text-secondary hover:bg-gray-100 transition-colors"
+            ><?= $escaper->escapeHtml(__('Ok')) ?></button>
+        </div>
+    </div>
+</li>

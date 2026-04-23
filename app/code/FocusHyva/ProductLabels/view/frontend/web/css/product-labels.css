@@ -1,0 +1,64 @@
+/* Hyvä theme: #gallery-main replaces .product.media — selector is inert on Luma pages */
+#gallery-main::before {
+    position: absolute;
+    content: "60 NIGHT RISK FREE TRIAL";
+    left: 0;
+    top: 1.7rem;
+    z-index: 2;
+    padding: clamp(4px, 0.8vw, 6px) clamp(8px, 1.6vw, 12px);
+    border-radius: 0 3px 3px 0;
+    color: #fff;
+    font-family: "Gill Sans Nova", "Gill Sans", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    box-shadow: 0 0 3px #00000087;
+    max-width: calc(100% - 12px);
+    white-space: normal;
+    background: rgb(80, 80, 80);
+    border: 1px solid rgb(80, 80, 80);
+}
+
+.express-label {
+    left: unset !important;
+    right: 1rem !important;
+    top: 3.7rem !important;
+    display: none !important;
+}
+
+@media screen and (max-width: 1200px) {
+    #gallery-main::before {
+        top: 2rem;
+    }
+    .express-label {
+        top: 2rem !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    #gallery-main::before {
+        top: 15px;
+        font-size: 14px;
+        padding: 4px 8px;
+        max-width: calc(100% - 10px);
+
+    }
+
+    .express-label {
+        top: 15px !important;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    #gallery-main::before {
+        font-size: 12px;
+        padding: 3px 7px;
+    }
+}
+
+/* Hide label when fullscreen gallery is open — the wrapping div gets role="dialog" only in fullscreen */
+#gallery [role="dialog"] #gallery-main::before {
+    display: none;
+}

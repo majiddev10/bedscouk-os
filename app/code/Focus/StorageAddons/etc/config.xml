@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <storage_addons>
+            <general>
+                <attribute_set_list>35,50,53,56,59,62</attribute_set_list>
+                <special_case_skus>DS506,DS507,DS508,DS505</special_case_skus>
+            </general>
+            <storage_addons_cron>
+                <enable>0</enable>
+            </storage_addons_cron>
+        </storage_addons>
+    </default>
+</config>

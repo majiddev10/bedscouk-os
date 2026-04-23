@@ -1,0 +1,47 @@
+<?php
+/** @var \Focus\PdpMattressDesign\Block\Product\BestSellerList $block */
+$products = $block->getBestSellerProducts();
+?>
+
+<div class="bestseller-products">
+    <?php foreach ($products as $_product): ?>
+        <div class="product-card">
+            <div class="product-badge">
+                <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path 
+                    d="M26.88 3.35C39.52 3.35 49.76 13.59 49.76 26.23C49.76 38.86 39.52 49.1 26.88 49.1C14.24 49.1 4 38.86 4 26.23C4 13.59 14.24 3.35 26.88 3.35ZM28.21 16.48C27.72 15.27 26.04 15.27 25.55 16.48L23.26 22.1L17.32 22.59C16.04 22.69 15.52 24.32 16.49 25.18L21.02 29.14L19.64 35.06C19.34 36.34 20.7 37.34 21.79 36.66L26.88 33.49L31.97 36.66C33.06 37.35 34.42 36.34 34.12 35.06L32.74 29.14L37.27 25.18C38.24 24.32 37.72 22.69 36.44 22.59L30.5 22.1L28.21 16.48Z" 
+                    fill="#922F43"
+                  />
+                </svg>
+
+
+            </div>
+            <a href="<?= $_product->getProductUrl() ?>">
+                
+              <img class="product-image"
+     src="<?= $block->getImageUrl($_product) ?>"
+     alt="<?= $block->escapeHtml($_product->getName()) ?>" />
+
+
+
+            
+            <div class="product-info">
+                <h4 class="bestseller-label">Bestseller</h4>
+                <h3 class="product-name"><?= $_product->getName() ?></h3>
+                <div class="product-price">
+                    <?php
+                    $priceRender = $block->getLayout()->getBlock('product.price.render.default');
+                    if ($priceRender) {
+                        echo $priceRender->render(
+                            \Magento\Catalog\Pricing\Price\FinalPrice::PRICE_CODE,
+                            $_product,
+                            ['zone' => \Magento\Framework\Pricing\Render::ZONE_ITEM_LIST]
+                        );
+                    }
+                    ?>
+                </div>
+            </div>
+            </a>
+        </div>
+    <?php endforeach; ?>
+</div>

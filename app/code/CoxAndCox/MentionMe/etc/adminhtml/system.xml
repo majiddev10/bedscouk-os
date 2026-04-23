@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="coxandcox" translate="label" sortOrder="105">
+            <label>Cox and Cox</label>
+        </tab>
+        <section id="mentionme" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+            <tab>coxandcox</tab>
+            <label>Mention Me</label>
+            <resource>CoxAndCox_MentionMe::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable or disable Mention me]]></comment>
+                </field>
+                <field id="demo_mode" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Demo mode active</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[activate demo mode]]></comment>
+                </field>
+                <field id="partner_code" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Partner Code</label>
+                    <comment><![CDATA[Enter the Mention me partner code]]></comment>
+                </field>
+                <field id="demo_domain" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Demo Domain</label>
+                    <comment><![CDATA[Enter the Mention me demo domain]]></comment>
+                </field>
+                <field id="live_domain" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Live Domain</label>
+                    <comment><![CDATA[Enter the Mention me live domain]]></comment>
+                </field>
+            </group>
+            <group id="referrer_integration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Referrer Integration</label>
+                <field id="referrer_implementation_method" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Referrer implementation method</label>
+                    <comment><![CDATA[Implementation method]]></comment>
+                </field>
+                <field id="referrer_path" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Referrer path</label>
+                    <comment><![CDATA[Enter the api referrer path]]></comment>
+                </field>
+            </group>
+            <group id="referee_integration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Referee Integration</label>
+                <field id="referee_implementation_method" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Referee implementation method</label>
+                    <comment><![CDATA[Implementation method]]></comment>
+                </field>
+                <field id="referee_path" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Referee path</label>
+                    <comment><![CDATA[Enter the api referee path]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

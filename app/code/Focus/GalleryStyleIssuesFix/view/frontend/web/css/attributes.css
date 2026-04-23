@@ -1,0 +1,15 @@
+.product-info-main-wrapper {
+    padding: 30px 40px 0px 30px;
+}
+
+.gallery-placeholder__image {
+    display: none;
+}
+
+.fotorama {
+    padding: 30px;
+}
+
+.fotorama__stage__shaft.fotorama__grab {
+    left: 60px;
+}

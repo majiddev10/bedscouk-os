@@ -1,0 +1,281 @@
+<?php
+/**
+ * Copyright © 2016 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+use CoxAndCox\Tracking\Block\Success;
+
+// @codingStandardsIgnoreFile
+
+?>
+<?php /** @var $block Success */ ?>
+
+<?php $total = $block->getOrder()->getGrandTotal();
+$order = $block->getOrder();
+
+$shippingAddress = $order->getShippingAddress();
+$shippingPostcode = $shippingAddress->getPostcode();
+$shippingStreet = implode(', ', $shippingAddress->getStreet()); // In case street is an array
+$shippingCity = $shippingAddress->getCity();
+
+$billingAddress = $order->getBillingAddress();
+$billingPostcode = $billingAddress->getPostcode();
+$billingStreet = implode(', ', $billingAddress->getStreet()); // In case street is an array
+$billingCity = $billingAddress->getCity();
+
+$payment = $order->getPayment();
+$methodInstance = $payment->getMethodInstance();
+$methodTitle = $methodInstance->getTitle();
+
+$grandTotal = $order->getGrandTotal();
+
+$products = $order->getAllVisibleItems();
+
+$productSubTotal = $order->getSubtotal();
+?>
+
+<!--Custom success page-->
+<div class="custom-success-page">
+    <h1><i class="fa-regular fa-circle-check"></i> <br> Thank you for your Purchase</h1>
+    <p><?php echo __('Your order number is: <strong>%1</strong>.', sprintf($block->escapeHtml($block->getOrder()->getIncrementId()))) ?></p>
+    <p>We'll email you an order confirmation with details and tracking info</p>
+    <p>Payment method: <strong><?= $methodTitle; ?></strong></p>
+    <div class="select-delivery-options">
+        <?php
+        $premier_deliveries_url = $order->getData('premier_deliveries_url_code');
+        if ($premier_deliveries_url) : ?>
+            <a href="<?php echo $premier_deliveries_url; ?>" target="_blank">
+                <button class="select-delivery-options-btn">Select Delivery Options</button>
+            </a>
+        <?php else : ?>
+            <button class="select-delivery-options-btn" disabled>Select Delivery Options</button>
+        <?php endif; ?>
+    </div>
+
+    <div class="customer-info">
+        <h3>Customer Information</h3>
+        <table class="no-border">
+            <tr>
+                <th class="billing-address-th">Billing Address</th>
+                <th>Shipping Address</th>
+            </tr>
+            <tr>
+                <td class="billing-address-td" style="text-align: right;">
+                    <?php
+                    echo htmlspecialchars($billingPostcode) . "<br />";
+                    echo htmlspecialchars($billingStreet) . "<br />";
+                    echo htmlspecialchars($billingCity) . "<br />";
+                    ?>
+                </td>
+                <td>
+                    <?php
+                    echo htmlspecialchars($shippingPostcode) . "<br />";
+                    echo htmlspecialchars($shippingStreet) . "<br />";
+                    echo htmlspecialchars($shippingCity) . "<br />";
+                    ?>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <table>
+        <h3>Order Details</h3>
+        <tr>
+            <th>Product</th>
+            <th>Total</th>
+        </tr>
+        <?php foreach ($products as $item): ?>
+            <?php
+            // Skip simple products that are children of a configurable product
+            if ($item->getParentItem()) {
+                continue;
+            }
+            ?>
+            <tr>
+                <td>
+                    <?php
+                    // Display the product name
+                    echo htmlspecialchars($item->getName()) . ' <strong>X</strong> <strong>' . (int)$item->getQtyOrdered() . '</strong><br/>';
+
+                    // Check if it's a configurable product and display options
+                    if ($item->getProductType() == 'configurable') {
+                        $options = $item->getProductOptions();
+                        if (isset($options['attributes_info'])) {
+                            echo '<ul>';
+                            foreach ($options['attributes_info'] as $attribute) {
+                                echo '<li><strong>' . htmlspecialchars($attribute['label']) . ':</strong> ' . htmlspecialchars($attribute['value']) . '</li>';
+                            }
+                            echo '</ul>';
+                        }
+                    }
+
+                    $productOptions = $item->getProductOptions();
+                    $infoBuyRequest = $productOptions['info_buyRequest'];
+                    if (isset($infoBuyRequest['additional_options'])) {
+                        $additionalOptions = $infoBuyRequest['additional_options'];
+
+                        foreach ($additionalOptions as $option) {
+                            if (isset($option['mattress_addon_productId'])) {
+                                $mattressAddonProductId = $option['mattress_addon_productId'];
+                                $product = $block->getProduct($mattressAddonProductId);
+                                $productName = $product->getName();
+                                echo '<ul>';
+                                echo '<li><strong>' . "Addon Mattress" . ':</strong> ' . $productName . '</li>';
+                                echo '</ul>';
+                            }
+                        }
+                    }
+                    ?>
+
+                    <?php
+                    $productOptions = $item->getProductOptions();
+
+                    if (isset($productOptions['options']) && is_array($productOptions['options'])) {
+                        foreach ($productOptions['options'] as $option) {
+                            $label = isset($option['label']) ? $option['label'] : '';
+                            $value = isset($option['value']) ? $option['value'] : '';
+                            echo '<ul>';
+                            echo '<li><strong>' . $label . ':</strong> ' . $value . '</li>';
+                            echo '</ul>';
+                        }
+                    }
+                    ?>
+                </td>
+                <td>
+                    <?php
+                    // Display the product row total
+                    echo number_format($item->getRowTotal(), 2, '.', '');
+                    ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <tr>
+            <th>Subtotal:</th>
+            <td><?= number_format($productSubTotal, 2, '.', ''); ?></td>
+        </tr>
+        <tr>
+            <th>Shipping:</th>
+            <td><?= $order->getShippingDescription(); ?></td>
+        </tr>
+        <tr>
+            <th>Payment Method:</th>
+            <td><?= $methodTitle; ?></td>
+        </tr>
+        <tr>
+            <th>Total:</th>
+            <td><?= number_format($grandTotal, 2, '.', ''); ?></td>
+        </tr>
+    </table>
+</div>
+<style>
+    .select-delivery-options {
+        width: fit-content;
+        margin: auto;
+        text-align: center;
+        padding: 10px;
+    }
+
+    button.select-delivery-options-btn {
+        border-radius: 7px !important;
+        text-align: center;
+        color: white;
+        background-color: #bb2649 !important;
+        border: none !important;
+        padding: 10px 15px;
+    }
+
+    button.select-delivery-options-btn:hover {
+        padding: 10px 15px !important;
+        background: #af2a49 !important;
+    }
+
+    .custom-success-page {
+        margin: 20px;
+        color: #333;
+    }
+
+    .customer-info .no-border {
+        width: fit-content;
+        margin: auto;
+    }
+
+    table, th, td {
+        border: 1px solid #0000001c;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    h1 {
+        text-align: center;
+        color: black;
+        text-transform: uppercase;
+    }
+
+    h3 {
+        text-align: center;
+        margin: 20px 0 10px;
+        color: black;
+        text-transform: uppercase;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #F3E8E0;
+        color: black;
+        font-weight: bold !important;
+    }
+
+    p {
+        text-align: center;
+    }
+    .fa-regular, .far {
+        font-weight: 400;
+        font-size: xxx-large;
+        padding-bottom: 20px;
+    }
+    th.billing-address-th {
+        text-align: right;
+    }
+    th.billing-address-td {
+        text-align: right;
+    }
+    .customer-info table th {
+        background-color: transparent;
+    }
+    .no-border, .no-border th, .no-border td, .no-border tr {
+        border: none !important;
+        text-align: center;
+    }
+
+    @media screen and (max-width: 425px) {
+        .select-delivery-options-btn {
+            font-size: 15px;
+        }
+    }
+
+</style>
+<script>
+    require([
+        'Magento_Customer/js/customer-data'
+    ], function (customerData) {
+        var sections = ['cart'];
+        customerData.invalidate(sections);
+        customerData.reload(sections, true);
+    });
+</script>
+
+<script>
+    gtag('event', 'purchase', {
+        'allow_custom_scripts': true,
+        'value': '<?php echo number_format((float)$total ?? 0, 2);?>',
+        'transaction_id': '<?php echo $block->getOrder()->getIncrementId(); ?>',
+        'customer_email': '<?php echo $block->getOrder()->getCustomerEmail(); ?>',
+    });
+</script>

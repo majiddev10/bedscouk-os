@@ -1,0 +1,168 @@
+
+<?php if ($block->isGardanModa()): ?>
+
+
+    <style>
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 400px !important;
+    }
+        .fotorama__nav-wrap .fotorama_horizontal_ratio .fotorama__img {
+        width: 100% !important;
+    }
+
+.catalog-product-view .fotorama__stage__frame.fotorama__active.fotorama__loaded--img img {
+
+        width: 100% !important;
+          
+}
+
+.catalog-product-view .fotorama--fullscreen .fotorama__wrap {
+    max-width: 100% !important;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    align-items: center;
+}
+
+.catalog-product-view .fotorama--fullscreen .fotorama__wrap .fotorama__nav{
+    background: white;
+}
+    @media screen and (max-width: 1400px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 350px !important;
+    }
+
+    }
+
+    @media screen and (max-width: 1200px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 300px !important;
+    }
+
+    }
+
+
+    @media screen and (max-width: 1050px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 250px !important;
+    }
+
+    }
+
+    @media screen and (max-width: 850px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 220px !important;
+    }
+        .catalog-product-view .fotorama--fullscreen .fotorama__stage{
+         min-width: 100%;
+        height: 220px !important;
+    }
+
+    }
+    @media screen and (max-width: 768px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 300px !important;
+    }
+        .catalog-product-view .fotorama--fullscreen .fotorama__stage{
+         min-width: 100%;
+        height: 300px !important;
+    }
+    .catalog-product-view .fotorama__stage__frame.fotorama__active.fotorama__loaded--img img {
+
+     
+            object-fit: unset !important;
+}
+
+}
+
+    @media screen and (max-width: 600px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 250px !important;
+    }
+        .catalog-product-view .fotorama--fullscreen .fotorama__stage{
+         min-width: 100%;
+        height: 250px !important;
+    }
+
+    }
+
+    @media screen and (max-width: 450px) {
+
+    .catalog-product-view .fotorama__stage {
+        min-width: 100%;
+        height: 200px !important;
+    }
+    .catalog-product-view .fotorama--fullscreen .fotorama__stage{
+         min-width: 100%;
+        height: 200px !important;
+    }
+    }
+    </style>
+<script type="text/javascript">
+require(['jquery'], function ($) {
+    $(document).ready(function () {
+
+        function updateFotorama() {
+            var galleryElement = $('.fotorama');
+            var fotoramaInstance = galleryElement.data('fotorama');
+
+            if (fotoramaInstance) {
+                console.log("Fotorama instance found! Updating settings...");
+
+                var windowWidth = $(window).width();
+                var isFullscreen = $('html').hasClass('fotorama__fullscreen');
+
+                var navType = windowWidth < 768 ? 'dots' : 'thumbs'; // Dots for mobile, thumbnails for desktop
+                var thumbWidth = isFullscreen ? 160 : 135;
+                var thumbHeight = isFullscreen ? 80 : 70;
+
+                fotoramaInstance.setOptions({
+                    thumbmargin: 10,
+                    nav: navType,  // Switch between 'dots' and 'thumbs'
+                    thumbwidth: thumbWidth,
+                    thumbheight: thumbHeight,
+                    click: true,
+                    swipe: true
+                });
+
+             
+            } 
+        }
+
+        // Update when gallery is loaded
+        $(document).on('gallery:loaded', function () {
+            updateFotorama();
+        });
+
+        // Update settings on fullscreen enter/exit
+        $(document).on('fotorama:fullscreenenter fotorama:fullscreenexit', function () {
+           
+            updateFotorama();
+        });
+
+        // **Fix:** Apply settings when the window is resized
+        $(window).on('resize', function () {
+          
+            updateFotorama();
+        });
+
+    });
+});
+</script>
+
+
+<?php endif; ?>

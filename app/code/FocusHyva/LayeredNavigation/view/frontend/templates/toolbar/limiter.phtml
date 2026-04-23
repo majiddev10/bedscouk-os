@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\ProductList\Toolbar;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/** @var Toolbar $toolbar */
+$toolbar = $block->getParentBlock();
+$availableLimits = $toolbar->getAvailableLimit();
+?>
+<?php if (count($availableLimits) > 1): ?>
+    <label class="flex items-center gap-2 text-secondary tracking-wide uppercase whitespace-nowrap">
+        <?= $escaper->escapeHtml(__('View:')) ?>
+        <select class="form-select font-semibold border text-secondary-darker border-secondary bg-transparent focus:bg-transparent focus:border-secondary focus:ring-0 focus:outline-none"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Products per page')) ?>"
+                @change="changeUrl(
+                    'product_list_limit',
+                    $event.currentTarget.options[$event.currentTarget.selectedIndex].value,
+                    options.limitDefault
+                )">
+            <?php foreach ($availableLimits as $key => $limit): ?>
+                <option value="<?= $escaper->escapeHtmlAttr($key) ?>"
+                    <?php if ($toolbar->isLimitCurrent($key)): ?>selected="selected"<?php endif ?>>
+                    <?= $escaper->escapeHtml($limit) ?>
+                </option>
+            <?php endforeach ?>
+        </select>
+    </label>
+<?php endif ?>

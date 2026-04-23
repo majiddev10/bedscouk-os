@@ -1,0 +1,91 @@
+<?php
+
+use Focus\StorageAddons\Block\StorageAddons;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/**
+ * @var StorageAddons $block
+ * @var SecureHtmlRenderer $secureRenderer
+ */
+
+$optionId = $block->getDivanStorageAddonOptionId();
+?>
+
+<?php if ($block->canShowStorageAddons()): ?>
+    <div id="storage_addon_container">
+        <div id="storage_addons_slide_modal_trigger" class="addons-btn">
+            <div class="content-wrapper">
+                <div class="icon">
+                    <svg width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"
+                         stroke="#767476" stroke-width="1" stroke-linecap="round" stroke-linejoin="miter">
+                        <rect x="3" y="2" width="18" height="20" rx="0"></rect>
+                        <line x1="17" y1="7" x2="15" y2="7"></line>
+                        <line x1="17" y1="17" x2="15" y2="17"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                    </svg>
+                </div>
+                <p class="label">Choose Divan Storage</p>
+                <div class="navigation-arrow"><i class="fa fa-angle-right"></i></div>
+            </div>
+        </div>
+        <div class="selected-storage-item hidden">
+            <div class="selected-storage-icon">
+                <svg width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"
+                     stroke="#767476" stroke-width="1" stroke-linecap="round" stroke-linejoin="miter">
+                    <rect x="3" y="2" width="18" height="20" rx="0"></rect>
+                    <line x1="17" y1="7" x2="15" y2="7"></line>
+                    <line x1="17" y1="17" x2="15" y2="17"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                </svg>
+            </div>
+            <div class="selected-storage-info">
+                <p><strong>Storage Added</strong></p>
+                <p class="selected-option"></p>
+            </div>
+
+            <div class="selected-storage-actions">
+                <a class="remove-storage-btn">Remove</a>
+                <a class="change-storage-btn">Change</a>
+            </div>
+        </div>
+
+        <div id="storage_addons_slide_modal" class="tab-pane" data-bind="scope:'storage_addons_component'">
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        </div>
+    </div>
+    <script type="text/x-magento-init">
+        {
+            "#storage_addon_container": {
+                "Magento_Ui/js/core/app": {
+                    "components": {
+                        "storage_addons_component": {
+                            "component": "Focus_StorageAddons/js/storage-addons-component",
+                            "addonsOptions": <?= $block->getSerializedStorageAddonsOptions() ?>,
+                            "optionId": <?= $optionId ?>
+                        }
+                    }
+                }
+            },
+            "#storage_addons_slide_modal_trigger": {
+                "Focus_StorageAddons/js/storage-addons-modal": {
+                    "title": "Choose Divan Storage",
+                    "contentElemId": "#storage_addons_slide_modal"
+                }
+            }
+        }
+    </script>
+    <?php
+    $styles = <<<STYLE
+        .catalog-product-view .field .label[for="select_{$optionId}"] {
+            display: none !important;
+        }
+
+        .catalog-product-view .field .control .select-wrap:has(#select_{$optionId}) {
+            display: block !important;
+            visibility: hidden;
+            height: 0;
+        }
+STYLE;
+    ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag('style', [], $styles, false) ?>
+<?php endif; ?>

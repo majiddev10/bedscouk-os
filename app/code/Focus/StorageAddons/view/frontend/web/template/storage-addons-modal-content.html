@@ -1,0 +1,29 @@
+<div class="storage-addon-product-list">
+    <!-- ko foreach: { data: getAddons(), as: 'item' } -->
+    <div class="storage-addon-product-item">
+        <div class="addons-image-wrapper-with-label">
+            <div class="storage-addon-image-wrapper">
+                <img data-bind="attr: { src: item.image, title: item.title, alt: item.title }" class="storage-addon-product-image">
+            </div>
+            <!-- ko if: item.most_popular -->
+            <div class="storage-addon-most-popular" data-bind="text: item.most_popular"></div>
+            <!-- /ko -->
+        </div>
+        <div class="storage-addon-product-info">
+            <h3 class="title" data-bind="text: $parent.getTitleText(item.title)"></h3>
+            <!-- ko if: item.description -->
+            <p class="description" data-bind="text: item.description"></p>
+            <!-- /ko -->
+            <div class="price-section">
+                <span class="special-price" data-bind="text: item.option_price_formatted"></span>
+                <!-- ko if: item.option_price > 0 -->
+                    <span class="regular-price" data-bind="text: item.option_price_regular_formatted"></span>
+                <!-- /ko -->
+            </div>
+        </div>
+        <div class="storage-addon-product-actions">
+            <button class="action action-addon" data-bind="attr: { 'data-value': item.value_id, 'data-option': item.option_id }, click: function() { $parent.addItem(item.option_id , item.value_id) }">Add</button>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

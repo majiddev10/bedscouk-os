@@ -11,38 +11,32 @@ use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 use Hyva\Theme\Model\ViewModelRegistry;
 use Hyva\Theme\ViewModel\HyvaCsp;
-use Hyva\Theme\ViewModel\Media;
-
 /** @var Template $block */
 /** @var Escaper $escaper */
 /** @var ViewModelRegistry $viewModels */
 /** @var HyvaCsp $hyvaCsp */
 
-/** @var Media $mediaViewModel */
-$mediaViewModel = $viewModels->require(Media::class);
-$mediaUrl = $mediaViewModel->getMediaUrl();
-
 $uspItems = [
     [
-        'image'  => $mediaUrl . 'wysiwyg/Zero_Interest_Credit-01.png',
+        'image'  => $block->getViewFileUrl('images/usp/Zero_Interest_Credit-01.png'),
         'width'  => 34,
         'height' => 20,
         'text'   => '0% Interest Free Credit',
     ],
     [
-        'image'  => $mediaUrl . 'wysiwyg/Free_Shipping-01-01.png',
+        'image'  => $block->getViewFileUrl('images/usp/Free_Shipping-01-01.png'),
         'width'  => 40,
         'height' => 20,
         'text'   => 'Free Standard Delivery',
     ],
     [
-        'image'  => $mediaUrl . 'wysiwyg/Crafted_in_UK-01.png',
+        'image'  => $block->getViewFileUrl('images/usp/Crafted_in_UK-01.png'),
         'width'  => 30,
         'height' => 20,
         'text'   => 'Manufactured in the UK',
     ],
     [
-        'image'  => $mediaUrl . 'wysiwyg/5_Years_Manufacture_gurrenty-01.png',
+        'image'  => $block->getViewFileUrl('images/usp/5_Years_Manufacture_gurrenty-01.png'),
         'width'  => 17,
         'height' => 20,
         'text'   => '3 Years Warranty',

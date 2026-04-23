@@ -1,0 +1,354 @@
+<?php
+
+/**
+ * @var $block Template
+ */
+
+use Magento\Framework\View\Element\Template;
+
+$viewModel = $block->getData('viewModel');
+
+$productCollectionByCategory = $viewModel->getBestSellerProduct();
+$product = $viewModel->getCurrentProduct();
+$bestSellerCategoryIds = $product->getData('best_seller_products');
+
+if ($bestSellerCategoryIds) {
+
+    $count = count($productCollectionByCategory);
+
+    if ($productCollectionByCategory && $count >= 8) { ?>
+        <div class="best-sellers-section">
+            <div class="best-seller-title">
+                <strong>Similar Items</strong>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-nav prev-btn">
+                    <div class="prev-icon">&#10094;</div>
+                </div>
+                <div class="best-seller-products">
+                    <?php foreach ($productCollectionByCategory as $product):
+                        $productImage = $block->getBaseUrl() . 'media/catalog/product' . $product->getThumbnail();
+                        $configurableOptions = $product->getTypeInstance()->getConfigurableAttributes($product);
+                        $finalPrice = $product->getPriceInfo()->getPrice('final_price')->getMinimalPrice()->getValue();
+                        $orgPrice = $product->getPriceInfo()->getPrice('regular_price')->getAmount()->getValue();
+                        $savings = $orgPrice - $finalPrice;
+                        ?>
+                        <div class="product-item">
+                            <div class="product-img">
+                                <a href="<?= $block->getBaseUrl() . $product->getUrlKey(); ?>">
+                                    <img src="<?= $productImage ?>" alt="<?php echo $product->getName(); ?>"/>
+                                </a>
+                                <?php if ($savings > 0): ?>
+                                    <div class="save-tag">
+                                        <?= __('Save £') . number_format($savings, 2); ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="product-name"><a
+                                    href="<?= $block->getBaseUrl() . $product->getUrlKey(); ?>"><?php echo $product->getName(); ?></a>
+                            </div>
+
+                            <div class="custom-price-options">
+                                <div class="more-options-btn">
+                                    <?php
+                                    $relevantOptions = [];
+
+                                    foreach ($configurableOptions as $item) {
+                                        $optionLabel = $item->getLabel();
+                                        $labelWords = explode(' ', $optionLabel);
+                                        $lastWord = strtolower(array_pop($labelWords));
+
+                                        if ($lastWord === 'size' || $lastWord === 'colour') {
+                                            $relevantOptions[] = $lastWord . 's';
+                                        }
+                                    }
+
+                                    if (!empty($relevantOptions)) { ?>
+                                        <a href="<?php /* @escapeNotVerified */
+                                        echo $block->getBaseUrl() . $product->getUrlKey(); ?>">More
+                                            <?php
+                                            if (count($relevantOptions) > 1) {
+                                                $output = implode(', ', array_slice($relevantOptions, 0, -1)) . ' and ' . end($relevantOptions);
+                                            } else {
+                                                $output = $relevantOptions[0] ?? '';
+                                            }
+
+                                            echo $output;
+                                            ?>
+                                        </a>
+                                    <?php } ?>
+                                </div>
+                                <div class="product-price">
+                                    <?php if ($finalPrice !== $orgPrice) { ?>
+                                        <p class="product-final-price-best-seller">
+                                            <?php
+                                            if ($finalPrice !== null) {
+                                                echo ' £' . number_format((float)$finalPrice, 2, '.', ',');
+                                            }
+                                            ?>
+                                        </p>
+                                        <p class="product-original-price">
+                                            <?php
+                                            if ($orgPrice !== null) {
+                                                echo ' £' . number_format((float)$orgPrice, 2, '.', ',');
+                                            }
+                                            ?>
+                                        </p>
+                                    <?php } ?>
+                                </div>
+
+                                <div class="product-price">
+                                    <?php if ($finalPrice == $orgPrice) { ?>
+                                        <p class="product-final-price-with-from">
+                                            <?php
+                                            if ($finalPrice !== 0 && $orgPrice !== 0) {
+                                                echo ' £' . number_format((float)$finalPrice, 2, '.', ',');
+                                            }
+                                            ?>
+                                        </p>
+                                    <?php } ?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+                <div class="carousel-nav next-btn">
+                    <div class="next-icon">&#10095;</div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .best-seller-title {
+                display: flex;
+                align-items: center;
+                text-align: center;
+                font-size: 35px;
+                font-weight: 400;
+                line-height: 1.2;
+                text-transform: capitalize;
+                margin: auto;
+                margin-block: 3rem 1.5rem;
+                font-family: 'Gill Sans Nova';
+                max-width: unset;
+            }
+
+            .best-seller-title::before,
+            .best-seller-title::after {
+                content: "";
+                flex: 1;
+                border-bottom: 1px solid #ddd;
+                margin: 0 20px;
+            }
+
+            .best-seller-title strong {
+                color: #56636c;
+                font-weight: unset !important;
+
+            }
+
+            .carousel-container {
+                position: relative;
+                width: 100%;
+                margin: 0 auto;
+                overflow: hidden;
+                max-width: unset;
+            }
+
+            .best-seller-products {
+                display: flex;
+                transition: transform 0.3s ease-in-out;
+                width: 100%; /* Set to 100% to fill the container */
+                gap: 0.35em;
+            }
+
+            .product-item {
+                box-sizing: border-box;
+                text-align: center;
+                background: #fff;
+                overflow: hidden;
+                border: 1px solid #00000020;
+                display: flex;
+                flex-direction: column;
+                padding: 0 !important;
+                margin: 1rem 00.001rem;
+                flex: 0 0 calc(25% - 0.35rem);
+                box-shadow: unset;
+                border-radius: 5px;
+            }
+
+            .product-item img {
+                max-width: 100%;
+                display: block;
+                margin: 0 auto 10px;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .catalog-product-view .carousel-container .product-name a {
+                text-align: start;
+                padding: 10px 1rem;
+                font-size: 18px;
+                height: 40px;
+                overflow: hidden;
+                margin-bottom: 1rem;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                font-family: 'Gill Sans Nova';
+                font-weight: 600;
+            }
+
+            .product-item p {
+                font-size: 14px;
+                color: #000;
+            }
+
+            .carousel-nav {
+                position: absolute;
+                top: 50% !important;
+                transform: translateY(-50%);
+                background-color: rgba(255, 255, 255, 0.8);
+                border: none;
+                padding: 10px;
+                cursor: pointer;
+                z-index: 10;
+            }
+
+            .prev-btn {
+                left: 20px;
+                margin-bottom: 15%;
+            }
+
+            .next-btn {
+                margin-right: 10px;
+                margin-bottom: 15%;
+                right: 6px;
+            }
+
+            .carousel-nav:hover {
+                border: none !important;
+            }
+
+            .carousel-nav:focus {
+                border: none;
+            }
+
+            .product-name {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-family: "Gill Sans Nova", "Gill Sans Nova", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            }
+
+            .product-price {
+                display: flex;
+                justify-content: center;
+                font-family: "Gill Sans Nova", "Gill Sans Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            }
+
+            .price-from-tag {
+                font-family: 'Gill Sans Nova' !important;
+                font-size: 12px;
+                color: #a7acb0;
+                text-transform: uppercase;
+                padding: 8px 3px;
+            }
+
+            .best-seller-products .product-final-price-best-seller {
+                font-size: 1.2rem !important;
+                font-family: 'Gill Sans Nova' !important;
+                color: #c92222  !important;
+            }
+
+            .product-original-price {
+                text-decoration: line-through;
+            }
+
+            .best-sellers-section {
+                background: #faf6f3;
+                padding-block: 1rem;
+                border-radius: 10px;
+                padding: 1rem;
+                max-width: 1920px;
+                margin: 0 auto;
+            }
+        </style>
+        <script>
+            require([
+                'jquery'
+            ], function ($) {
+                let currentIndex = 0;
+                const itemsPerPage = 4;
+                const maxDisplayedItems = 12;
+                const $bestSellerProducts = $('.best-seller-products');
+                const $productItems = $('.product-item');
+                const totalItems = $productItems.length;
+
+                function moveCarousel(direction) {
+                    currentIndex += direction;
+
+                    if (currentIndex < 0) {
+                        currentIndex = 0;
+                    } else if (currentIndex * itemsPerPage >= totalItems) {
+                        currentIndex = Math.floor((totalItems - 1) / itemsPerPage);
+                    }
+
+                    const offset = -(currentIndex * 100);
+
+                    $bestSellerProducts.css('transform', `translateX(${offset}%)`);
+
+                    updateNavButtons();
+                }
+
+                function updateNavButtons() {
+                    // Hide 'Prev' button if on the first index
+                    if (currentIndex === 0) {
+                        $('.prev-btn').hide();
+                    } else {
+                        $('.prev-btn').show();
+                    }
+
+                    // Hide 'Next' button if displaying the maximum number of products
+                    const displayedItems = (currentIndex + 1) * itemsPerPage;
+                    if (displayedItems >= Math.min(maxDisplayedItems, totalItems)) {
+                        $('.next-btn').hide();
+                    } else {
+                        $('.next-btn').show();
+                    }
+                }
+
+                $('.prev-btn').on('click', function () {
+                    moveCarousel(-1);
+                });
+
+                $('.next-btn').on('click', function () {
+                    moveCarousel(1);
+                });
+
+                updateNavButtons();
+            });
+        </script>
+    <?php } ?>
+<?php } ?>
+
+<script>
+    require(['jquery'], function ($) {
+    $(document).ready(function () {
+        var $catalogProductView = $('.catalog-product-view');
+        var $productInfoMain = $catalogProductView.find('.product-info-main');
+        var $squarePlacement = $productInfoMain.find('#clearpay-cta-pdp');
+        var $klarnaPlacement = $squarePlacement.siblings('klarna-placement');
+        $productInfoMain.find('.product-add-form .payment-logo').before($squarePlacement).before($klarnaPlacement);
+        $klarnaPlacement.find('span').remove();
+        var shadowRoot = $klarnaPlacement[0].shadowRoot;
+        if (shadowRoot) {
+            $(shadowRoot).find('.container').css('background', 'transparent');
+            $(shadowRoot).find('p').css('text-align', 'left');
+        }
+      });
+    });
+</script>

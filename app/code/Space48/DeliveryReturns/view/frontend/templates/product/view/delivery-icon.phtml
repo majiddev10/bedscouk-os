@@ -1,0 +1,14 @@
+<?php
+/**
+ * @var Space48\DeliveryReturns\Block\Catalog\Product\View\Delivery $block
+ */
+?>
+<?php if ($block->isOneManDelivery()): ?>
+    <span class="pdp-delivery-one-man" title="<?php /* @escapeNotVerified */ echo __('One Man Delivery') ?>"><?php /* @escapeNotVerified */ echo __('One Man Delivery') ?></span>
+<?php elseif ($block->isTwoManDelivery()): ?>
+    <span class="pdp-delivery-two-man" title="<?php /* @escapeNotVerified */ echo __('Two Man Delivery') ?>"><?php /* @escapeNotVerified */ echo __('Two Man Delivery') ?></span>
+<?php elseif ($block->isOneManDeliveryPlus()): ?>
+    <span class="pdp-delivery-one-man-plus" title="<?php /* @escapeNotVerified */ echo __('One Man Delivery Plus') ?>"><?php /* @escapeNotVerified */ echo __('One Man Delivery Plus') ?></span>
+<?php elseif ($block->isTwoManDeliveryPlus()): ?>
+    <span class="pdp-delivery-two-man-plus" title="<?php /* @escapeNotVerified */ echo __('Two Man Delivery Plus') ?>"><?php /* @escapeNotVerified */ echo __('Two Man Delivery Plus') ?></span>
+<?php endif; ?>

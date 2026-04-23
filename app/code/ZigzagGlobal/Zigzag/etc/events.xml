@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- <event name="sales_order_save_after">
+        <observer name="zigzag" instance="ZigzagGlobal\Zigzag\Observer\StatusUpdate" />
+    </event> -->
+    <event name="sales_order_shipment_save_commit_after">
+        <observer name="zigzag" instance="ZigzagGlobal\Zigzag\Observer\StatusUpdate" />
+    </event>
+    <event name="sales_order_invoice_save_commit_after">
+        <observer name="zigzag" instance="ZigzagGlobal\Zigzag\Observer\StatusUpdate" />
+    </event>
+    <event name="admin_system_config_changed_section_zigzagglobal">
+        <observer name="zigzag" instance="ZigzagGlobal\Zigzag\Observer\SendFirstTimeOrderFeed" />
+    </event>
+</config>

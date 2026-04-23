@@ -1,0 +1,27 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+
+<div class="opc-estimated-wrapper"
+     data-bind="afterRender: initCollapse">
+    <div class="accordion estimated-with-summary">
+        <div data-role="title" class="collapsible-title">
+            <div class="mobile-summary">
+                <span class="estimated-label" data-bind="i18n: 'Order Summary'"></span>
+                <span class="arrow-icon"></span>
+            </div>
+            <div class="estimated-price-wrapper">
+                <span class="estimated-price" data-bind="text: getValue()"></span>
+            </div>
+        </div>
+
+        <div data-role="content" class="opc-sidebar opc-summary-wrapper">
+            <!-- ko foreach: getRegion('estimate-summary') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+    </div>
+</div>

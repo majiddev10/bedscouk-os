@@ -1,0 +1,116 @@
+<!--
+/**
+ * Button Template file
+ * @author      ZigzagGlobal Magento Team
+ */
+-->
+<?php
+$controller_path = '';
+if ($block->getHtmlId() == "zigzagglobal_zigzag_api_group_sent") {
+    $controller_path = 'zigzag/index/apiconnection';
+} else {
+    $controller_path = 'zigzag/index/index';
+
+}
+?>
+<div class="actions actions-test-email">
+    <?php
+    if ($block->getHtmlId() == "zigzagglobal_missing_orders_group_listbutton") {
+        ?>
+        <button class="actions-test-email"
+                onclick="return sendOrdersByDate('<?php echo $this->getBaseUrl() . $controller_path; ?>');"
+                value=<?php /* @escapeNotVerified */
+                echo $block->getButtonUrl() ?> type="button" id="<?php echo $block->getHtmlId() ?>">
+            <span><?php echo $block->escapeHtml($block->getButtonLabel()) ?></span>
+        </button>
+    <?php } else { ?>
+        <button class="actions-test-email"
+                onclick="return checkApiConnection('<?php echo $this->getBaseUrl() . $controller_path; ?>');"
+                value=<?php /* @escapeNotVerified */
+                echo $block->getButtonUrl() ?> type="button" id="<?php echo $block->getHtmlId() ?>">
+            <span><?php echo $block->escapeHtml($block->getButtonLabel()) ?></span>
+        </button>
+    <?php } ?>
+</div>
+
+<script type='text/javascript'>
+    /**
+     * Return request to sendOrdersByDateAction
+     * to put missing orders in zigzag portal
+     *
+     * @param  url  sendOrdersByDateAction url
+     * @return null
+     */
+    function sendOrdersByDate(url) {
+        var from_date = document.getElementById('zigzagglobal_missing_orders_group_from_date').value;
+        var to_date = document.getElementById('zigzagglobal_missing_orders_group_to_date').value;
+
+        if (from_date != "" && to_date != "") {
+            var fromDate = new Date(from_date);
+            var toDate = new Date(to_date);
+
+            if (fromDate > toDate) {
+                alert('From Date must be less than To Date');
+            } else {
+                var params = 'from=' + from_date + '&to=' + to_date;
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", url, true);
+                xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+                jQuery('body').loader('show');
+                xhr.loading = true;
+                xhr.send(params);
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        jQuery('body').loader('hide');
+                        var response = xhr.responseText;
+                        if (xhr.status != 200) {
+                            alert('Something went wrong!! Orders not sent');
+                        }
+                    }
+                }
+            }
+        } else {
+            alert("Provide Valid Date Range")
+        }
+    }
+
+    function checkApiConnection(url) {
+        var api_username = document.getElementById('zigzagglobal_zigzag_api_group_zigzagglobal_api_username').value;
+        var api_password = document.getElementById('zigzagglobal_zigzag_api_group_zigzagglobal_api_password').value;
+        var token_url = document.getElementById('zigzagglobal_zigzag_api_group_zigzagglobal_zigzag_token_url').value;
+
+        if (api_username != "" && api_password != "" && token_url != "") {
+            var params = 'api_username=' + api_username + '&api_password=' + api_password + '&token_url=' + token_url;
+            var xhr = new XMLHttpRequest();
+            xhr.responseType = 'text';
+            xhr.open("POST", url, true);
+            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+            jQuery('body').loader('show');
+            xhr.loading = true;
+            xhr.send(params);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    jQuery('body').loader('hide');
+                    var response = xhr.responseText;
+                    if (response == 'success') {
+                        alert('API Connection Successful')
+                    } else if (response == 'disabled') {
+                        alert('ZigZag Global Extension is disabled');
+                    } else {
+                        alert(response);
+                    }
+                    if (xhr.status != 200) {
+                        alert('Something went wrong!!');
+                    }
+                }
+            }
+        } else {
+            if (api_username == "")
+                alert('Api Username is required to test connection');
+            else if (api_password == "")
+                alert('Api Password is required to test connection');
+            else if (token_url == "")
+                alert('Access Token Url is required to test connection');
+        }
+    }
+</script>

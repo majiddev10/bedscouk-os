@@ -1,0 +1,89 @@
+<?php
+/**
+ * Bestseller product cards — Hyvä compatible.
+ * Same RRP/from/Save price logic as price.phtml but static (no Alpine reactivity needed).
+ *
+ * @var \Focus\PdpMattressDesign\Block\Product\BestSellerList $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductPrice;
+use Magento\Catalog\Pricing\Price\FinalPrice;
+use Magento\Catalog\Pricing\Price\RegularPrice;
+
+/** @var ViewModelRegistry $viewModels */
+$productPriceViewModel = $viewModels->require(ProductPrice::class);
+
+$products = $block->getBestSellerProducts();
+
+if (!$products || !count($products)) {
+    return;
+}
+?>
+<div class="bestseller-products">
+    <?php foreach ($products as $_product): ?>
+        <?php
+        $regularPrice    = $productPriceViewModel->getPriceValue(RegularPrice::PRICE_CODE, $_product);
+        $finalPrice      = $productPriceViewModel->getPriceValue(FinalPrice::PRICE_CODE, $_product);
+        $hasSpecialPrice = $finalPrice < $regularPrice;
+        $saving          = $hasSpecialPrice ? ($regularPrice - $finalPrice) : 0;
+        ?>
+        <div class="product-card">
+            <div class="product-badge">
+                <svg width="53" height="53" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M26.88 3.35C39.52 3.35 49.76 13.59 49.76 26.23C49.76 38.86 39.52 49.1 26.88 49.1C14.24 49.1 4 38.86 4 26.23C4 13.59 14.24 3.35 26.88 3.35ZM28.21 16.48C27.72 15.27 26.04 15.27 25.55 16.48L23.26 22.1L17.32 22.59C16.04 22.69 15.52 24.32 16.49 25.18L21.02 29.14L19.64 35.06C19.34 36.34 20.7 37.34 21.79 36.66L26.88 33.49L31.97 36.66C33.06 37.35 34.42 36.34 34.12 35.06L32.74 29.14L37.27 25.18C38.24 24.32 37.72 22.69 36.44 22.59L30.5 22.1L28.21 16.48Z" fill="#922F43"/>
+                </svg>
+            </div>
+
+            <a href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>">
+                <img class="product-image"
+                     src="<?= $escaper->escapeUrl($block->getImageUrl($_product)) ?>"
+                     alt="<?= $escaper->escapeHtmlAttr($_product->getName()) ?>"
+                     loading="lazy"
+                />
+
+                <div class="product-info">
+                    <h4 class="bestseller-label"><?= $escaper->escapeHtml(__('Bestseller')) ?></h4>
+                    <h3 class="product-name"><?= $escaper->escapeHtml($_product->getName()) ?></h3>
+
+                    <div class="price-box price-final_price product-price" data-product-id="<?= (int)$_product->getId() ?>">
+                        <?php if ($hasSpecialPrice): ?>
+                            <span class="old-price sly-old-price rrp-orig-price flex items-baseline gap-1 mt-2">
+                                <span class="in-store font-semibold">RRP</span>
+                                <span class="price-container">
+                                    <span class="price"><?= /** @noEscape */ $productPriceViewModel->format($regularPrice) ?></span>
+                                </span>
+                            </span>
+
+                            <span class="normal-price configurable-products-plp special-price flex flex-wrap items-baseline gap-1">
+                                <span class="font-bold">from</span>
+                                <span class="price-container price-final_price">
+                                    <span class="price"><?= /** @noEscape */ $productPriceViewModel->format($finalPrice) ?></span>
+                                </span>
+                                <?php if ($saving > 0): ?>
+                                    <div class="save">
+                                        <div class="amount-saved">
+                                            <?= $escaper->escapeHtml(__('Save')) ?> <?= /** @noEscape */ $productPriceViewModel->format($saving) ?>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            </span>
+
+                        <?php else: ?>
+                            <span class="normal-price configurable-products-plp flex items-baseline gap-1">
+                                <span class="font-bold">RRP</span>
+                                <span class="price-container price-final_price">
+                                    <span class="price"><?= /** @noEscape */ $productPriceViewModel->format($finalPrice) ?></span>
+                                </span>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </a>
+        </div>
+    <?php endforeach; ?>
+</div>

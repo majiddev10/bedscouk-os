@@ -1,0 +1,78 @@
+<?php
+/**
+ * @var Template $block
+ * @var Magento\Framework\Escaper $escaper
+ */
+
+use Magento\Framework\View\Element\Template;
+use Magento\Catalog\Helper\Output as CatalogOutputHelper;
+
+$viewModel = $block->getData('viewModel');
+
+/** @var CatalogOutputHelper $_helper */
+$_helper = $this->helper(CatalogOutputHelper::class);
+
+$product = $viewModel->getCurrentProduct();
+$productDetailsDimensions = $_helper->productAttribute(
+    $product,
+    $product->getData('product_details_dimensions'),
+    'product_details_dimensions'
+);
+$productDescription = $_helper->productAttribute(
+    $product,
+    $product->getData('product_description'),
+    'product_description'
+);
+
+$defaultTab = $productDescription ? 'new-description' : ($productDetailsDimensions ? 'details-dimensions' : 'delivery');
+?>
+<div class="font-gillsansnova" x-data="{ activeTab: '<?= $escaper->escapeHtmlAttr($defaultTab) ?>' }">
+    <div class="grid grid-cols-1 gap-0 md:flex justify-start md:gap-2.5 border-none p-0 rounded-2.5 m-auto flex-wrap mt-7 max-w-screen-3xl">
+        <?php if ($productDescription): ?>
+            <button
+                class="uppercase text-gray-700 font-semibold font-gillsansnova text-sm cursor-pointer px-6 py-3 rounded-t-lg-plus -mb-px border border-secondary-200 border-b-secondary-100 min-w-36"
+                :class="{ 'bg-white !text-black': activeTab === 'new-description' }"
+                @click="activeTab = 'new-description'">
+                Description
+            </button>
+        <?php endif; ?>
+        <?php if ($productDetailsDimensions): ?>
+            <button
+                class="uppercase text-gray-700 font-semibold font-gillsansnova text-sm cursor-pointer px-6 py-3 md:rounded-t-lg-plus -mb-px border border-secondary-200 border-b-secondary-100 min-w-36"
+                :class="{ 'bg-white !text-black': activeTab === 'details-dimensions' }"
+                @click="activeTab = 'details-dimensions'">
+                Details & Dimensions
+            </button>
+        <?php endif; ?>
+        <button
+            class="uppercase text-gray-700 font-semibold font-gillsansnova text-sm cursor-pointer px-6 py-3 md:rounded-t-lg-plus -mb-px border border-secondary-200 border-b-secondary-100 min-w-36"
+            :class="{ 'bg-white !text-black': activeTab === 'delivery' }"
+            @click="activeTab = 'delivery'">
+            Delivery
+        </button>
+    </div>
+    <div class="p-12 max-sm:px-10 max-sm:py-7 bg-white w-full mt-0 mx-auto mb-7 max-w-screen-3xl rounded-b-lg md:rounded-b-2xl md:rounded-tr-2xl box-border border border-secondary-200 text-secondary-darker
+    [&_p]:font-gillsansnova [&_p]:leading-7 [&_li]:list-disc [&_li]:text-base  [&_li]:font-medium">
+        <?php if ($productDescription): ?>
+            <div id="new-description"
+                 class="tab-content [&_p:first-of-type]:text-lg [&_p:first-of-type]:font-semibold [&_p:first-of-type]:pb-2.5"
+                 x-show="activeTab === 'new-description'">
+                <?= $productDescription ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($productDetailsDimensions): ?>
+            <div id="details-dimensions" class="tab-content" x-show="activeTab === 'details-dimensions'">
+                <?= $productDetailsDimensions ?>
+            </div>
+        <?php endif; ?>
+
+        <div id="delivery"
+             class="tab-content [&_p:first-of-type]:text-lg [&_p:first-of-type]:font-semibold [&_p:first-of-type]:pb-2.5"
+             x-show="activeTab === 'delivery'">
+            <div id="product_delivery_section">
+                <?= $block->getChildHtml('product.delivery.section.hyva') ?>
+            </div>
+        </div>
+    </div>
+</div>

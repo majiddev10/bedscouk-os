@@ -1,0 +1,33 @@
+<?php
+
+/**
+ * @var $block CurrentProduct
+ */
+
+use \Focus\DeliveryBlock\Block\CurrentProduct;
+
+$product = $block->getCurrentProduct();
+$divanCategoryIds = [1058,1061,1067,1070];
+$currentProductCategoryIds = $product->getCategoryIds();
+
+$result = array_map('intval', $currentProductCategoryIds);
+
+if (count(array_intersect($result, $divanCategoryIds)) > 0) { ?>
+    <div class="divan-delivery">
+        <?=
+        $this->getLayout()
+            ->createBlock('Magento\Cms\Block\Block')
+            ->setBlockId('divan_pdp_delivery')
+            ->toHtml();
+        ?>
+    </div>
+<?php } else { ?>
+<div class="delivery">
+    <?=
+    $this->getLayout()
+        ->createBlock('Magento\Cms\Block\Block')
+        ->setBlockId('pdp_delivery')
+        ->toHtml();
+    ?>
+</div>
+<?php } ?>

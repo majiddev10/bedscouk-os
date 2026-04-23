@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * sales_order_grid file, adding column to sales_order_grid
+ * @author      ZigzagGlobal Magento Team
+ */
+-->
+<listing
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="sales_order_columns">
+        <column name="zigzag_return_id" class="ZigzagGlobal\Zigzag\Ui\Component\Columns\OrderGrid">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Zigzag Id</item>
+                    <item name="filter" xsi:type="string">text</item>
+                    <!-- <item name="bodyTmpl" xsi:type="string">ui/grid/cells/html</item> -->
+                </item>
+            </argument>
+            <settings>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+    </columns>
+</listing>

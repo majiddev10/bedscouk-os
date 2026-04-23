@@ -1,0 +1,54 @@
+.catalog-product-view .product.media::before {
+    position: absolute;
+    content: "60 NIGHT RISK FREE TRIAL";
+    left: 30px;
+    top: 3.7rem;
+    z-index: 2;
+    padding: clamp(4px, 0.8vw, 6px) clamp(8px, 1.6vw, 12px);
+    border-radius: 0 3px 3px 0;
+    color: #fff;
+    font-family: "Gill Sans Nova", "Gill Sans", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    box-shadow: 0 0 3px #00000087;
+    max-width: calc(100% - 12px);
+    white-space: normal;
+    background: rgb(80, 80, 80);
+    border: 1px solid rgb(80, 80, 80);
+}
+
+/*for mattres lable*/
+
+.product-express-label-wrapper .express-label{
+    left: unset;
+    right: 0px;
+    top: 30px;
+    display: none;
+}
+
+@media screen and (max-width: 1200px) {
+    .catalog-product-view .product.media::before {
+        left: 0;
+        top: 2rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .catalog-product-view .product.media::before {
+        top: 15px;
+        left: 0;
+        font-size: 14px;
+        padding: 4px 8px;
+        max-width: calc(100% - 10px);
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .catalog-product-view .product.media::before {
+        font-size: 12px;
+        padding: 3px 7px;
+    }
+}

@@ -1,0 +1,10 @@
+<?php
+/** @var \Focus\PdpMattressDesign\Block\Product\Highlights $block */
+$highlights = $block->getProcessedHighlights();
+?>
+
+<?php if ($highlights): ?>
+    <div class="highlights-content">
+         <?= /* @noEscape */ $highlights ?>
+    </div>
+<?php endif; ?>

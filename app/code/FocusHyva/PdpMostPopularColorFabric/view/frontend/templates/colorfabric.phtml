@@ -1,0 +1,54 @@
+<?php
+/**
+ * Hyvä-compatible template for Focus_PdpMostPopularColorFabric.
+ * Registers an Alpine.store consumed by swatch-item.phtml via Alpine.js x-if.
+ *
+ * @var \Magento\Catalog\Block\Product\View $block
+ * @var \Focus\PdpMostPopularColorFabric\ViewModel\GetAttributeSet $viewModel
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Focus\PdpMostPopularColorFabric\ViewModel\GetAttributeSet;
+use Hyva\Theme\ViewModel\HyvaCsp;
+
+$viewModel = $block->getData('viewModel');
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+
+$product = $block->getProduct();
+$moduleStatus = $viewModel->getMostPopularModuleStatus();
+$attributeSetId = $product->getAttributeSetId();
+$selectedAttributeSetIdsFromConfig = $viewModel->getSelectedAttributeSetIdsFromConfig();
+$mostPopular = $viewModel->mostPopularColorFabricText();
+
+$extensionAttributes = $product->getExtensionAttributes();
+$configurableProductOptions = $extensionAttributes->getConfigurableProductOptions();
+
+$assignedProductColorIds = [];
+
+if ($configurableProductOptions) {
+    foreach ($configurableProductOptions as $option) {
+        if ($option->getProductAttribute('attribute_code') === 'divan_colour') {
+            foreach ($option->getOptions() as $productColor) {
+                $assignedProductColorIds[] = $productColor['value_index'] ?? null;
+            }
+        }
+    }
+}
+
+$selectedMostPopularColor = $product->getData('most_popular_colours');
+$selectedMostPopularColorIds = array_filter(explode(',', (string)$selectedMostPopularColor));
+$matchingColors = array_intersect($selectedMostPopularColorIds, $assignedProductColorIds);
+$hasMatchingColors = !empty($matchingColors);
+
+if ($moduleStatus && in_array($attributeSetId, $selectedAttributeSetIdsFromConfig) && $hasMatchingColors): ?>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('divanMostPopular', {
+                ids: <?= /* @noEscape */ json_encode(array_values($selectedMostPopularColorIds)) ?>,
+                text: <?= /* @noEscape */ json_encode($mostPopular) ?>
+            });
+        }, { once: true });
+    </script>
+    <?php $hyvaCsp->registerInlineScript() ?>
+<?php endif; ?>

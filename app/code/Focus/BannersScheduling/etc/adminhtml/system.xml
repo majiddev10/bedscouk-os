@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="banners_scheduling" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1"
+                 showInStore="1" canRestore="1">
+            <label>Banners Scheduling</label>
+            <tab>focus</tab>
+            <resource>Focus_BannersScheduling::scheduling_config</resource>
+            <group id="banners_scheduler_config" translate="label" sortOrder="10" showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>Cron Configuration</label>
+                <field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="frequency" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Frequency</label>
+                    <source_model>Magento\Cron\Model\Config\Source\Frequency</source_model>
+                    <backend_model>Focus\BannersScheduling\Model\Config\CronConfig</backend_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="time" translate="label comment" sortOrder="30" type="time" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Start Time</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="monday" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Monday</label>
+                <field id="monday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Monday</comment>
+                </field>
+                <field id="monday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Monday</comment>
+                </field>
+                <field id="monday_text" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Monday</comment>
+                </field>
+            </group>
+            <group id="tuesday" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Tuesday</label>
+                <field id="tuesday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Tuesday</comment>
+                </field>
+                <field id="tuesday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Tuesday</comment>
+                </field>
+                <field id="tuesday_text" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Tuesday</comment>
+                </field>
+            </group>
+            <group id="wednesday" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Wednesday</label>
+                <field id="wednesday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Wednesday</comment>
+                </field>
+                <field id="wednesday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Wednesday</comment>
+                </field>
+                <field id="wednesday_text" translate="label" type="text" sortOrder="3" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Wednesday</comment>
+                </field>
+            </group>
+            <group id="thursday" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Thursday</label>
+                <field id="thursday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Thursday</comment>
+                </field>
+                <field id="thursday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Thursday</comment>
+                </field>
+                <field id="thursday_text" translate="label" type="text" sortOrder="3" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Thursday</comment>
+                </field>
+            </group>
+            <group id="friday" translate="label" sortOrder="60" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Friday</label>
+                <field id="friday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Friday</comment>
+                </field>
+                <field id="friday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Friday</comment>
+                </field>
+                <field id="friday_text" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Friday</comment>
+                </field>
+            </group>
+            <group id="saturday" translate="label" sortOrder="70" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Saturday</label>
+                <field id="saturday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Saturday</comment>
+                </field>
+                <field id="saturday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Saturday</comment>
+                </field>
+                <field id="saturday_text" translate="label" type="text" sortOrder="3" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Saturday</comment>
+                </field>
+            </group>
+            <group id="sunday" translate="label" sortOrder="80" showInDefault="1" showInWebsite="1"
+                   showInStore="0">
+                <label>Configuration for Sunday</label>
+                <field id="sunday_coupon_code" translate="label" type="text" sortOrder="1" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Coupon Code</label>
+                    <comment>Enter the coupon code for Sunday</comment>
+                </field>
+                <field id="sunday_coupon_percentage" translate="label" type="text" sortOrder="2" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Percentage</label>
+                    <comment>Enter the discount percentage for Sunday</comment>
+                </field>
+                <field id="sunday_text" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Text to Display</label>
+                    <comment>Enter the text to display on Sunday</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

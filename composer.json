@@ -18,9 +18,20 @@
     },
     "version": "2.4.8-p4",
     "require": {
-        "magento/product-community-edition": "2.4.8-p4",
+        "clearpay/module-clearpay": "^5.4",
+        "feedoptimise/magento2-catalog-export": "^1.2",
+        "hyva-themes/magento2-cms-tailwind-jit": "^1.2",
+        "hyva-themes/magento2-default-theme": "^1.4",
+        "hyva-themes/magento2-theme-fallback": "^1.0",
+        "hyva-themes/magento2-wysiwyg-svg": "^1.0",
+        "klarna/m2-klarna": "^4.7",
+        "league/oauth2-client": "*",
+        "loqate-integration/api-connector": "^1.1",
+        "magento/composer-dependency-version-audit-plugin": "~0.1",
         "magento/composer-root-update-plugin": "^2.0.4",
-        "magento/composer-dependency-version-audit-plugin": "~0.1"
+        "magento/product-community-edition": "2.4.8-p4",
+        "stripe/stripe-payments": "^4.4",
+        "trustpilot/module-reviews": "^2.6"
     },
     "autoload": {
         "exclude-from-classmap": [
@@ -71,14 +82,25 @@
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
-    "repositories": [
-        {
+    "repositories": {
+        "0": {
             "type": "composer",
             "url": "https://repo.magento.com/"
+        },
+        "ometria": {
+            "type": "vcs",
+            "url": "https://github.com/Ometria/magento2-extension"
+        },
+        "ebizmarts": {
+            "type": "composer",
+            "url": "https://packages.ebizmarts.com"
+        },
+        "hyva-private": {
+            "type": "composer",
+            "url": "https://hyva-themes.repo.packagist.com/beds-co-uk-65bgkfj1w/"
         }
-    ],
+    },
     "extra": {
         "magento-force": "override"
     }
 }
-

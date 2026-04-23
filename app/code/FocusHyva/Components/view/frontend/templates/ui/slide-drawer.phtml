@@ -1,0 +1,97 @@
+<?php
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/**
+ * Generic slide-in drawer shell.
+ *
+ * Requires in parent Alpine scope:
+ *   - isOpen (boolean) — controls open/close state
+ *
+ * Block data:
+ *   - title (string)       — drawer heading
+ *   - max_width (string)   — optional Tailwind max-w class, default 'max-w-xl'
+ *                            Applied on desktop only; mobile always renders as a full-width bottom sheet.
+ *
+ * Child blocks:
+ *   - content              — rendered inside the scrollable body
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var SecureHtmlRenderer $secureRenderer
+ */
+
+$title       = (string) $block->getData('title');
+// Ensure the max-width only applies on desktop (lg+).
+// Mobile/tablet is always a full-width bottom sheet regardless of the passed value.
+// The literal default 'lg:max-w-xl' must stay as a string here so Tailwind's scanner generates the class.
+$desktopMaxWidth = $block->getData('max_width') ?: 'lg:max-w-xl';
+if (!str_starts_with($desktopMaxWidth, 'lg:')) {
+    $desktopMaxWidth = 'lg:' . $desktopMaxWidth;
+}
+
+$styles = <<<CSS
+.drawer-off-screen { transform: translateY(100%); }
+@media (min-width: 1024px) { .drawer-off-screen { transform: translateX(100%); } }
+CSS;
+?>
+
+<!-- Backdrop -->
+<div x-show="isOpen"
+     x-cloak
+     @click="isOpen = false"
+     class="fixed inset-0 bg-black/40 z-40"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     aria-hidden="true">
+</div>
+
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $styles, false) ?>
+
+<!-- Drawer
+     < lg  : bottom sheet — slides up from bottom, full width, max 90 vh, rounded top corners
+     lg+   : side sheet   — slides in from right, constrained width, full height
+-->
+<div x-show="isOpen"
+     x-cloak
+     x-effect="document.body.classList.toggle('overflow-hidden', isOpen)"
+     role="dialog"
+     aria-modal="true"
+     aria-label="<?= $escaper->escapeHtmlAttr($title) ?>"
+     class="fixed z-50 bg-white flex flex-col shadow-xl
+            bottom-0 left-0 right-0 w-full max-h-[90vh] rounded-t-2xl
+            lg:top-0 lg:right-0 lg:bottom-auto lg:left-auto lg:h-full lg:max-h-none lg:w-full lg:rounded-none <?= $escaper->escapeHtmlAttr($desktopMaxWidth) ?>"
+     x-transition:enter="transition ease-in-out duration-300"
+     x-transition:enter-start="drawer-off-screen"
+     x-transition:enter-end=""
+     x-transition:leave="transition ease-in-out duration-300"
+     x-transition:leave-start=""
+     x-transition:leave-end="drawer-off-screen">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 shrink-0">
+        <h2 class="text-lg font-semibold uppercase">
+            <?= $escaper->escapeHtml(__($title)) ?>
+        </h2>
+        <button @click="isOpen = false"
+                type="button"
+                class="p-1 text-gray-400 hover:text-gray-700 transition-colors"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 min-h-0 overflow-y-auto">
+        <?= $block->getChildHtml('content') ?>
+    </div>
+
+</div>

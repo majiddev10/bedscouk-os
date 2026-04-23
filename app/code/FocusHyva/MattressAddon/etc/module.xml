@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="FocusHyva_MattressAddon">
+        <sequence>
+            <module name="Focus_MattressAddon"/>
+            <module name="FocusHyva_StorageAddons"/>
+            <module name="Hyva_Theme"/>
+            <module name="FocusHyva_Components"/>
+        </sequence>
+    </module>
+</config>

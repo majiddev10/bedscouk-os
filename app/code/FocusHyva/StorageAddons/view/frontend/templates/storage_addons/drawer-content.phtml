@@ -1,0 +1,51 @@
+<?php
+/**
+ * Storage addon product list — rendered inside FocusHyva_Components::ui/slide-drawer.phtml.
+ *
+ * Alpine state (from parent initStorageAddons() scope):
+ *   - filteredAddons, getTitleText(), addItem()
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+?>
+<div class="p-4 space-y-4">
+    <template x-for="addon in filteredAddons" :key="addon.value_id">
+        <div class="flex flex-wrap lg:flex-nowrap gap-4 border border-secondary-200 rounded p-3">
+            <div class="w-1/3 max-w-40 shrink flex flex-col">
+                <div class="border-2 border-secondary-600" :class="addon.most_popular ? 'border-b-0' : ''">
+                    <img :src="addon.image || ''"
+                         :alt="addon.title"
+                         width="160" height="160"
+                         class="w-full h-auto object-cover block"
+                         loading="lazy">
+                </div>
+                <div x-show="addon.most_popular"
+                     x-text="addon.most_popular"
+                     class="bg-primary border-x-2 border-b-2 border-primary rounded-b-2xl text-white font-bold text-center text-xs py-2 uppercase">
+                </div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-sm leading-snug"
+                    x-text="getTitleText(addon.title)"></h3>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-primary text-xl font-bold"
+                          x-text="addon.option_price_formatted"></span>
+                    <span x-show="addon.option_price > 0"
+                          class="line-through text-secondary-500"
+                          x-text="addon.option_price_regular_formatted"></span>
+                </div>
+            </div>
+            <button @click="addItem(addon)"
+                    type="button"
+                    class="btn btn-secondary w-full lg:w-auto lg:px-6 lg:py-2 self-start">
+                <?= $escaper->escapeHtml(__('Add')) ?>
+            </button>
+        </div>
+    </template>
+
+    <div x-show="filteredAddons.length === 0" class="text-center text-gray-500 py-8">
+        <?= $escaper->escapeHtml(__('No storage options available for this size.')) ?>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="weltpixel" translate="label" sortOrder="115">
+            <label>Weltpixel</label>
+        </tab>
+        <section id="weltpixel_quick_cart" translate="label" type="text" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Quick Cart</label>
+            <tab>weltpixel</tab>
+            <resource>WeltPixel_QuickCart::QuickCartSettings</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings for QuickCart</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <comment>Enable/Disable QuickCart.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="open_minicart" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Open minicart after item is added or removed</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>
+                        <![CDATA[
+                        If set to Yes, the Quick Cart opens each time an item is added to the cart or removed.<br/>
+                        <b>Note:</b> The option is ignored if the core magento setting Stores -> Configuration -> Sales
+                        -> Checkout -> Shopping Cart -> After Adding a Product Redirect to Shopping Cart is set to Yes.
+                        ]]>
+                    </comment>
+                    <depends>
+                        <field id="weltpixel_quick_cart/general/enable">1</field>
+                    </depends>
+                </field>
+                <field id="open_minicart_display_options" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Open minicart on Mobile/Desktop </label>
+                    <source_model>WeltPixel\QuickCart\Model\Config\Source\MiniCartDisplayOptions</source_model>
+                    <depends>
+                        <field id="weltpixel_quick_cart/general/enable">1</field>
+                        <field id="weltpixel_quick_cart/general/open_minicart">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="shopping_cart_content" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Shopping Cart Content Design</label>
+                <field id="discount_display_mode_enable" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Display Discounted Price</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>
+                        Enable to display discounted item prices in the Quick Cart.
+                    </comment>
+                    <depends>
+                        <field id="weltpixel_quick_cart/general/enable">1</field>
+                    </depends>
+                </field>
+                <field id="enable_coupon_codes" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Coupon Codes</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>
+                        Enable this option to be able to display Coupon Codes in the Quick Cart
+                    </comment>
+                    <depends>
+                        <field id="weltpixel_quick_cart/general/enable">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

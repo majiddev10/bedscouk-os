@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="mostpopularconfig" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>PDP Most Popular Colour Fabric</label>
+            <tab>focus</tab>
+            <resource>Focus_PdpMostPopularColorFabric::most_popular_color_config</resource>
+            <group id="mostpopular" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0"
+                   showInStore="0">
+                <label>Most Popular Colour Fabric Configuration</label>
+                <field id="enable" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="attributeSets" translate="label" type="multiselect" sortOrder="20" showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Select Attribute Sets to Display Most Popular Colour</label>
+                    <source_model>Focus\PdpMostPopularColorFabric\Model\Config\AttributeSets</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="popularText" translate="label" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Most Popular Text</label>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <focushyva_quickcart>
+            <general>
+                <enable>1</enable>
+            </general>
+            <shopping_cart_content>
+                <enable_coupon_codes>1</enable_coupon_codes>
+                <enable_discounted_price>1</enable_discounted_price>
+                <enable_category_name>1</enable_category_name>
+                <enable_grand_total>1</enable_grand_total>
+            </shopping_cart_content>
+            <open_cart>
+                <open_on_add>1</open_on_add>
+                <open_on_add_device>all</open_on_add_device>
+            </open_cart>
+        </focushyva_quickcart>
+    </default>
+</config>

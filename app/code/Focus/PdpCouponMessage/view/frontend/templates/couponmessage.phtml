@@ -1,0 +1,17 @@
+<?php
+/**
+ * @var $block CouponMessage
+ */
+
+use Focus\PdpCouponMessage\Block\CouponMessage;
+
+$couponStatus = $block->getModuleStatus();
+?>
+<?php if ($couponStatus) { ?>
+    <?=
+    $this->getLayout()
+        ->createBlock('Magento\Cms\Block\Block')
+        ->setBlockId('pdp_coupon_message')
+        ->toHtml();
+    ?>
+<?php } ?>

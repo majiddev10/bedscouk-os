@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="\Magento\Catalog\Pricing\Render\FinalPriceBox">
+        <plugin name="Focus_PdpMattressDesign_change_template" type="Focus\PdpMattressDesign\Plugin\FinalPricePlugin" />
+   </type>
+       <type name="Magento\Catalog\Block\Product\View\Gallery">
+        <plugin name="focus_pdpmattressdesign_pdp_gallery_thumb"
+                type="Focus\PdpMattressDesign\Plugin\PdpGalleryThumb"/>
+    </type>
+</config>

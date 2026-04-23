@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Focus_CategorySorting::css/category-sorting.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Focus\CategorySorting\Block\Adminhtml\CategorySorting" name="category_sort_form"
+                   template="Focus_CategorySorting::category_sorting.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

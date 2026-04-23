@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <!-- Remove original Luma CSS, serve Hyvä-compatible replacement -->
+        <remove src="Focus_PdpMattressDesign::css/mattress.css"/>
+        <css src="FocusHyva_PdpMattressDesign::css/mattress.css"/>
+    </head>
+
+    <body>
+        <!--
+            Override the product detail page template.
+            Wraps gallery column in <div class="relative"> for label positioning.
+            Omits custom-usp (not needed for mattress PDPs).
+        -->
+        <referenceBlock name="product.detail.page">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/product-detail-page.phtml</argument>
+            </action>
+            <!-- New child block — labels are positioned absolute over the gallery -->
+            <block class="Focus\PdpMattressDesign\Block\Product\MattressCustomLabels"
+                   name="product.gallery.labels"
+                   template="FocusHyva_PdpMattressDesign::product/labels.phtml"
+                   before="-"/>
+        </referenceBlock>
+
+        <!--
+            Move the mattress features+collapsible container into product.detail.page so it can be
+            rendered inside the gallery grid column. This makes it appear directly under the gallery
+            on desktop (col 1 row 2) and after all product info on mobile (HTML source order).
+        -->
+        <move element="product.mattress.container" destination="product.detail.page" after="product.info"/>
+
+        <!-- Override the Hyvä gallery with the mattress-specific 2-up thumbnail layout -->
+        <referenceBlock name="product.media">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/view/gallery.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!--
+            Override product info column template for mattress-specific ordering.
+            product.highlights and mattress.best_seller.products are moved here via <move> below.
+        -->
+        <referenceBlock name="product.info">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/view/product-info.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!-- Override price block with mattress-specific RRP/from/Save template -->
+        <referenceBlock name="product.info.price">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/price/price.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!-- Override collapsible block template with Alpine.js version -->
+        <referenceBlock name="product.collapsible">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/collapsible.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!-- Remove Luma-only blocks not applicable to Hyvä PDP -->
+        <referenceBlock name="pdp_custom_delivery" remove="true"/>
+        <referenceBlock name="custom.block.descriptions" remove="true"/>
+        <referenceBlock name="product.attributes" remove="true"/>
+
+        <!--
+            Re-parent blocks from Luma's product.info.main → Hyvä's product.info.
+            The original layout adds these to product.info.main which doesn't exist in Hyvä.
+        -->
+        <move element="product.highlights" destination="product.info" after="trust_pilot"/>
+        <!-- Override bestseller template with Hyva-compatible version (no FinalPriceBox, uses ProductPrice ViewModel) -->
+        <referenceBlock name="mattress.best_seller.products">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">FocusHyva_PdpMattressDesign::product/bestseller-list.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <move element="mattress.best_seller.products" destination="product.info" after="klarna.osm.product"/>
+        <move element="trust_pilot" destination="product.info" after="product.info.price"/>
+        <move element="klarna.osm.product" destination="product.info" after="product.info.form"/>
+
+        <!--
+            Move coupon message to product.info so it renders after ATC inside the sidebar column.
+            Rendered explicitly in product-info.phtml after the qty/ATC row.
+        -->
+        <move element="coupon_message" destination="product.info" after="product.info.addtocart"/>
+
+        <!-- Payment logos block — rendered after coupon message in product-info.phtml -->
+        <referenceBlock name="product.info">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="mattress.payment.logos"
+                   template="FocusHyva_ProductDescriptions::payment_logos.phtml"
+                   after="coupon_message"/>
+        </referenceBlock>
+    </body>
+</page>

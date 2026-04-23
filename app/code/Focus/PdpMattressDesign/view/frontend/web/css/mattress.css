@@ -1,0 +1,1241 @@
+.catalog-product-view .page-main .columns {
+    padding: 20px;
+    padding-inline: 30px !important;
+}
+
+.catalog-product-view .fotorama {
+    padding: 0px;
+}
+
+.catalog-product-view  .fotorama-item:not(.fotorama--fullscreen) .fotorama__stage  .fotorama__stage__frame.fotorama__active.fotorama__loaded--img img {
+    width: 100% !important;
+}
+
+.catalog-product-view .fotorama__caption {
+
+    display: none;
+}
+
+.catalog-product-view .fotorama__nav__frame.fotorama__nav__frame--thumb {
+    width: 410px !important;
+    height: 220px !important;
+}
+
+.catalog-product-view .fotorama__nav {
+
+    height: 220px !important;
+
+}
+
+.catalog-product-view .fotorama__thumb-border {
+    width: 410px !important;
+    height: 220px !important;
+}
+
+.fotorama__nav-wrap--horizontal.fotorama__nav-wrap > div {
+    background: #faf6f300;
+}
+
+.catalog-product-view .fotorama__stage__frame.magnify-wheel-loaded.fotorama__active.fotorama_vertical_ratio.fotorama__loaded.fotorama__loaded--img {
+
+    height: 100%;
+
+}
+
+.product-info-main .page-title-wrapper, .product-info-main .product-info-price, .product-info-main .product-add-form, .product-info-main .breadcrumbs {
+    order: unset;
+}
+
+.catalog-product-view .product-info-main-wrapper {
+    padding: 5px 20px 0px 30px;
+}
+
+.breadcrumbs .item:not(:last-child):after {
+    content: '–';
+    display: block;
+    background-image: none;
+    height: 100% !important;
+    font-weight: 500;
+}
+
+.breadcrumbs .item:nth-last-child(2):after {
+    display: none;
+}
+
+.catalog-product-view .product-info-main .page-title-wrapper .page-title {
+
+    font-size: 26.075px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 28.08px;
+    letter-spacing: 0.501px;
+}
+
+.product-info-main .product-info-stock-sku {
+    font-size: 12.034px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    font-family: "Gill Sans Nova";
+    text-transform: capitalize;
+}
+
+.product-info-main .stock {
+    font-size: inherit;
+}
+
+.product-info-main .stock.available .stock-text, .product-info-main .stock.unavailable .stock-text {
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.product-info-main .product.attribute.sku > .value {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.product-info-main .trust-pilot {
+
+    margin-top: 3px;
+
+}
+
+.catalog-product-view .product-info-main square-placement#clearpay-cta-pdp {
+    order: 1;
+    text-align: center;
+}
+
+.product-info-main .trust-pilot img {
+
+    margin-left: -3px;
+}
+
+.product-info-main .trust-pilot p {
+    font-family: "Gill Sans Nova";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    margin: 0px;
+}
+
+.product-add-form .fieldset > .field.configurable {
+    margin-top: 0px;
+}
+
+.product-info-main .product-info-price {
+    margin-bottom: 0px;
+    padding-bottom: 10px;
+    padding: 20px;
+    background: white;
+}
+
+.product-options-wrapper {
+    background: white;
+}
+
+.product-options-bottom {
+    margin-top: 30px;
+}
+
+.catalog-product-view .product-info-main .quantity-selector__minus.js-qty-minus {
+
+    border: 0px;
+}
+
+.catalog-product-view .product-info-main .quantity-selector__plus.js-qty-plus {
+
+    border: 0px;
+}
+
+.catalog-product-view .product-info-main .box-tocart .quantity-selector, .product-options-bottom .box-tocart .quantity-selector {
+    border-radius: 3px !important;
+    border: 1.018px solid #E9E7E2;
+}
+
+.catalog-product-view .product-info-main .fieldset .actions button {
+    border-radius: 3px;
+}
+
+.catalog-product-view .coupon-message {
+    border-radius: 3px;
+    width: 100%;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px;
+    font-style: normal;
+    font-weight: 700;
+    margin: 25px 0px;
+}
+
+.catalog-product-view .product-info-main .product-add-form .payment-logo {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.catalog-product-view .product-options-wrapper {
+    padding: 0px 20px 20px !important;
+
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required {
+
+    display: flex;
+    border: 0px;
+    padding: 0px !important;
+    padding-bottom: 10px !important;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .label {
+    width: unset;
+    display: flex;
+    margin: 0px;
+    margin-right: 10px;
+    align-items: center;
+    display: none;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .label span {
+    width: max-content;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .control {
+    width: 100%;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .control select {
+    border: 0px;
+    padding: 0px;
+    color: #bb2649;
+    font-size: 16.046px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .control select:hover,
+.catalog-product-view .product-options-wrapper .field.configurable.required .control select:focus {
+    background: white;
+}
+
+.catalog-product-view .product-options-wrapper .field.configurable.required .control select option {
+    padding: 10px;
+    background-color: #fff;
+    color: yellow;
+}
+
+.catalog-product-view .product-info-main .price-box .old-price {
+    color: #000;
+    font-family: "Gill Sans Nova";
+    font-size: 14.04px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .old-price::before {
+    display: none;
+}
+
+.catalog-product-view .product-info-price .old-price p {
+    color: #000 !important;
+    opacity: 1;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .product-info-main .price-box .old-price .price {
+    font-weight: 600 !important;
+    color: #000 !important;
+    opacity: 1;
+    font-size: 14px !important;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .product-info-main .product-info-price .special-price {
+
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px !important;
+    font-style: normal;
+    font-weight: 700 !important;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    align-items: baseline;
+    margin-top: 5px;
+    color: #bb2649 !important;
+}
+
+.catalog-product-view .product-info-main .product-info-price .special-price .price-container .price {
+    font-family: "Gill Sans Nova";
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+
+}
+
+.catalog-product-view .product-info-main .product-info-price .save {
+
+    left: 210px;
+}
+
+.catalog-product-view .product-info-main .product-info-price .save .amount-saved {
+
+    padding: 0px 0rem;
+    color: #bb2649;
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    background: none;
+}
+
+.catalog-product-view .product-info-main .highlights-content {
+    margin-right: 15px;
+}
+
+.catalog-product-view .product-info-main .highlights-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.catalog-product-view .product-info-main .highlights-content ul li {
+    position: relative;
+    padding-left: 35px;
+    margin-top: 5px;
+    margin-bottom: 0px;
+
+    color: #444;
+
+    font-family: "Gill Sans Nova";
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30.086px; /* 214.9% */
+    letter-spacing: 0.501px;
+    margin-bottom: 10px;
+}
+
+.catalog-product-view .product-info-main .highlights-content ul li span {
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    display: block;
+}
+
+.catalog-product-view .product-info-main .highlights-content .highlight-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 30px;
+    height: 30px;
+    display: block;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M2.97839 12.0344C2.97839 6.63399 7.35591 2.25647 12.7564 2.25647C18.1568 2.25647 22.5343 6.63399 22.5343 12.0344C22.5343 17.4349 18.1568 21.8124 12.7564 21.8124C7.35591 21.8124 2.97839 17.4349 2.97839 12.0344ZM16.3767 10.2152C16.4369 10.1351 16.4804 10.0437 16.5048 9.94641C16.5291 9.84917 16.5338 9.74804 16.5185 9.64897C16.5032 9.54989 16.4682 9.45488 16.4157 9.36951C16.3631 9.28414 16.2941 9.21013 16.2125 9.15184C16.1309 9.09355 16.0386 9.05215 15.9408 9.03007C15.843 9.00799 15.7418 9.00569 15.6431 9.02328C15.5444 9.04088 15.4502 9.07803 15.3661 9.13255C15.282 9.18706 15.2096 9.25784 15.1532 9.34073L11.9079 13.8837L10.2793 12.2551C10.1367 12.1222 9.9481 12.0499 9.75325 12.0533C9.55839 12.0568 9.37247 12.1357 9.23466 12.2735C9.09686 12.4113 9.01792 12.5972 9.01448 12.7921C9.01104 12.9869 9.08337 13.1755 9.21623 13.3181L11.4727 15.5746C11.5499 15.6517 11.643 15.7111 11.7455 15.7487C11.8479 15.7863 11.9574 15.8011 12.0661 15.7921C12.1749 15.7831 12.2805 15.7506 12.3754 15.6968C12.4703 15.6429 12.5524 15.569 12.616 15.4803L16.3767 10.2152Z' fill='%23444444'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    image-rendering: crisp-edges;
+}
+
+.catalog-product-view .product-info-main .highlights-content figure .pagebuilder-mobile-only {
+    display: none;
+}
+
+.catalog-product-view .product-info-main .highlights-content {
+    margin-bottom: 15px;
+}
+
+.catalog-product-view .product-add-form .swatch-attribute.mattress_size {
+
+    margin-bottom: 0px !important;
+}
+
+.catalog-product-view .product-add-form .swatch-attribute.mattress_size .swatch-attribute-label {
+
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+
+    padding: 10px 0px;
+    position: relative;
+    text-transform: capitalize;
+}
+
+/*
+.swatch-attribute.mattress_size .swatch-attribute-label::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 25px;
+    height: 25px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    transform: translateY(-50%);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25' fill='none'><path d='M20.2786 8.29382L12.7571 15.8153L5.2356 8.29382' stroke='%23444444' stroke-width='1.5043' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+*/
+.catalog-product-view .product-add-form .swatch-attribute.mattress_size .swatch-attribute-options:not(.petbed_colour > div):not(.divan_colour > div):not(.colour > div):not(.headboard_color > div) {
+
+
+    margin-top: 0px;
+    /* height: 0px;
+     overflow: hidden;*/
+
+
+}
+
+.catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-options .swatch-option {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: "Gill Sans Nova";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.product-info-main klarna-placement:not(:empty) {
+    margin-bottom: 30px;
+}
+
+.catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-selected-option:empty {
+    display: none;
+}
+
+.catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-selected-option {
+
+    margin-left: 0px;
+    display: none;
+}
+
+.catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-options .swatch-option:not(.disabled):hover {
+    outline: unset;
+    border: 1px solid #dadada;
+
+}
+
+.catalog-product-view .product-add-form .swatch-attribute .swatch-attribute-options .swatch-option:hover {
+    background-color: #ffd5b76e !important;
+}
+
+.catalog-product-view .product-add-form .swatch-opt {
+
+    margin-top: 0px;
+
+}
+
+.swatch-attribute.active .swatch-attribute-options {
+
+    height: auto !important;
+}
+
+.gallery-placeholder__image {
+    display: block !important
+}
+
+.gallery-placeholder:not(._block-content-loading) .gallery-placeholder__image {
+    display: none !important;
+}
+
+.mattress-custom-container {
+    float: left;
+    width: 58%;
+    margin-top: 15px;
+}
+
+.mattress-features {
+    display: block;
+    float: left;
+    width: 100%;
+}
+
+
+#additional {
+    display: none;
+}
+
+.catalog-product-view .page-main.page-main-details {
+    background: #FAF6F3 !important;
+
+}
+
+.mattress-trustpilot-container {
+    width: 100%;
+    float: left;
+    display: block;
+}
+
+/****** mattress-collapsible-section-css-start *****/
+
+
+.mattress-collapsible {
+    display: block;
+    float: left;
+    width: 100%;
+}
+
+.mattress-collapsible .custom-collapsible-wrapper {
+    margin-top: 30px;
+}
+
+.mattress-collapsible .collapsible-btn {
+    cursor: pointer;
+    padding: 14px 0px 20px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    position: relative;
+    background-color: unset;
+
+    color: #444;
+
+    font-family: "Gill Sans Nova";
+    font-size: 26.075px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 28.08px; /* 107.692% */
+    letter-spacing: 0.501px;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+}
+
+.mattress-collapsible .collapsible-btn:hover,
+.mattress-collapsible .collapsible-btn:focus {
+    background-color: unset !important;
+    border: unset;
+    padding: 14px 0px 20px;
+}
+
+.mattress-collapsible .collapsible-btn:before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M26 4.875C14.3325 4.875 4.875 14.3325 4.875 26C4.875 37.6675 14.3325 47.125 26 47.125C37.6675 47.125 47.125 37.6675 47.125 26C47.125 14.3325 37.6675 4.875 26 4.875ZM27.625 19.5C27.625 19.069 27.4538 18.6557 27.149 18.351C26.8443 18.0462 26.431 17.875 26 17.875C25.569 17.875 25.1557 18.0462 24.851 18.351C24.5462 18.6557 24.375 19.069 24.375 19.5V24.375H19.5C19.069 24.375 18.6557 24.5462 18.351 24.851C18.0462 25.1557 17.875 25.569 17.875 26C17.875 26.431 18.0462 26.8443 18.351 27.149C18.6557 27.4538 19.069 27.625 19.5 27.625H24.375V32.5C24.375 32.931 24.5462 33.3443 24.851 33.649C25.1557 33.9538 25.569 34.125 26 34.125C26.431 34.125 26.8443 33.9538 27.149 33.649C27.4538 33.3443 27.625 32.931 27.625 32.5V27.625H32.5C32.931 27.625 33.3443 27.4538 33.649 27.149C33.9538 26.8443 34.125 26.431 34.125 26C34.125 25.569 33.9538 25.1557 33.649 24.851C33.3443 24.5462 32.931 24.375 32.5 24.375H27.625V19.5Z' fill='%23444444'/%3E%3C/svg%3E") no-repeat center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+}
+
+.mattress-collapsible .collapsible-content {
+    padding: 0 50px 0px;
+    margin-top: 10px;
+    display: none;
+    overflow: hidden;
+    background-color: unset;
+    border-left: 0px solid #ccc;
+    margin-bottom: 15px;
+}
+
+
+.mattress-collapsible .des-feature-list,
+.mattress-collapsible .benefits-section {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+.mattress-collapsible .des-feature-list .feature-item,
+.mattress-collapsible .benefits-section .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+.mattress-collapsible .des-feature-list .feature-item img,
+.mattress-collapsible .benefits-section .benefit-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.mattress-collapsible .des-feature-list .feature-item p,
+.mattress-collapsible .benefits-section .benefit-item p {
+    margin: 0;
+    color: #000;
+    font-family: "Gill Sans Nova";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5; /* 361.111% */
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .swatch-option.selected:not(.product-options-wrapper .headboard_color .swatch-option.selected,
+    .product-options-wrapper .divan_colour .swatch-option.selected, .product-options-wrapper .colour .swatch-option.selected,
+    .catalog-product-view .product-options-wrapper .petbed_colour .swatch-option.selected) {
+
+    color: #bb2649 ! Important;
+}
+
+/****** mattress-collapsible-section-css-end *****/
+
+/****** mattress-Features-section-css-start *****/
+
+.mattress-features .mattress-features-row .tittle h2 {
+    color: #444;
+    font-family: "Gill Sans Nova";
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 28.08px; /* 80.229% */
+    letter-spacing: 0.501px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    text-transform: capitalize;
+}
+
+.mattress-features .mattress-features-row .tittle h2::before {
+    content: "";
+    display: inline-block;
+    width: 40px; /* adjust size as needed */
+    height: 40px;
+    margin-right: 8px;
+    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2251%22%20height%3D%2251%22%20viewBox%3D%220%200%2051%2051%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M4.78125%2025.5C4.78125%2014.0569%2014.0569%204.78125%2025.5%204.78125C36.9431%204.78125%2046.2188%2014.0569%2046.2188%2025.5C46.2188%2036.9431%2036.9431%2046.2188%2025.5%2046.2188C14.0569%2046.2188%204.78125%2036.9431%204.78125%2025.5ZM33.1712%2021.6453C33.2987%2021.4754%2033.391%2021.2817%2033.4426%2021.0756C33.4942%2020.8696%2033.504%2020.6553%2033.4716%2020.4454C33.4392%2020.2355%2033.3652%2020.0341%2033.2538%2019.8532C33.1425%2019.6723%2032.9961%2019.5155%2032.8233%2019.392C32.6505%2019.2685%2032.4547%2019.1808%2032.2475%2019.134C32.0403%2019.0872%2031.8259%2019.0823%2031.6168%2019.1196C31.4076%2019.1569%2031.2081%2019.2356%2031.0298%2019.3511C30.8516%2019.4666%2030.6982%2019.6166%2030.5788%2019.7923L23.7023%2029.4185L20.2512%2025.9675C19.9491%2025.686%2019.5495%2025.5327%2019.1366%2025.54C18.7238%2025.5473%2018.3298%2025.7146%2018.0378%2026.0066C17.7458%2026.2986%2017.5785%2026.6925%2017.5713%2027.1054C17.564%2027.5183%2017.7172%2027.9179%2017.9988%2028.22L22.78%2033.0012C22.9436%2033.1647%2023.1408%2033.2906%2023.358%2033.3702C23.5751%2033.4499%2023.807%2033.4812%2024.0375%2033.4622C24.268%2033.4432%2024.4916%2033.3743%2024.6928%2033.2602C24.894%2033.1461%2025.0679%2032.9896%2025.2025%2032.8015L33.1712%2021.6453Z%22%20fill%3D%22%23444444%22/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+}
+
+
+.mattress-features .mattress-features-row .content figure .pagebuilder-mobile-only {
+
+    display: none;
+}
+
+.mattress-features .mattress-features-row .content .content-box {
+    align-items: center;
+}
+
+.mattress-features .mattress-features-row .content .content-box figure {
+    width: 110px;
+
+}
+
+.mattress-features .mattress-features-row .content .content-box > [data-content-type="heading"] {
+    color: #444;
+
+    text-align: center;
+    font-family: "Gill Sans Nova";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30.086px;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+}
+
+.mattress-features .mattress-features-row .content .content-box [data-content-type="text"] p {
+    color: #444;
+    font-family: "Gill Sans Nova";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    max-width: 240px;
+    line-height: 30.086px;
+    margin: auto;
+}
+
+
+@media screen and (max-width: 767px) {
+    .mattress-features .mattress-features-row .tittle h2 {
+
+        font-size: 20px;
+        line-height: 28.08px;
+    }
+
+    .mattress-features .mattress-features-row .tittle h2::before {
+
+        width: 30px;
+        height: 30px;
+    }
+
+    .mattress-features .mattress-features-row .content .pagebuilder-column-line {
+        flex-wrap: wrap;
+    }
+
+    .mattress-features .mattress-features-row .content .content-box {
+        align-items: center;
+        display: flex;
+        width: 100% !important;
+        margin-bottom: 39px;
+    }
+
+    .mattress-features .mattress-features-row .content .content-box:last-child {
+        margin-bottom: 27px;
+    }
+}
+
+/****** mattress-Features-section-css-end *****/
+
+
+/****** mattress-Description-section-css-start *****/
+
+.mattress-collapsible .benefits-section .benefit-item img.pagebuilder-mobile-only {
+
+    display: none
+
+}
+
+.mattress-collapsible .benefits-section .benefit-item .pagebuilder-column-line {
+    gap: 15px;
+    align-items: center;
+}
+
+
+.mattress-collapsible .benefits-section .benefit-item img {
+    width: 55px;
+    height: 55px !important;
+    object-fit: contain;
+}
+
+.mattress-collapsible .benefits-section .benefit-item {
+    margin-bottom: 5px;
+}
+
+.mattress-collapsible .benefits-section .benefit-item .image-section {
+
+    line-height: 0;
+    align-self: unset !important;
+
+}
+
+
+.mattress-collapsible .benefits-section .benefit-item .text-section {
+    align-self: unset !important;
+}
+
+@media screen and (max-width: 767px) {
+    .mattress-collapsible .benefits-section .benefit-item .image-section {
+        width: 12% !important;
+
+    }
+
+}
+
+/****** mattress-labels-css-start *****/
+.express-label {
+    position: absolute;
+    top: 20px;
+    left: 6%;
+    background-color: #A02341; /* Dark red */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    font-family: "Gill Sans Nova";
+    font-size: 13.821px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    z-index: 1;
+}
+
+.express-label span {
+    line-height: 0;
+}
+
+.product-hundred-hight-label {
+    position: absolute;
+    bottom: 10%;
+    right: 30px;
+    z-index: 1;
+}
+
+.product-hundred-hight-label.gallery-have-nav {
+
+    bottom: 33%;
+
+}
+
+.product-hundred-hight-label img {
+    width: 90px;
+}
+
+.label-hidden {
+    display: none;
+}
+
+/****** mattress-labels-css-end *****/
+
+/****** mattress-stickey-css-start*****/
+.mattress-sticky-active {
+    /* position: fixed;
+       top: 100px;
+       right: 10px;
+       z-index: 1000;
+       height: 700px;
+       overflow-y: scroll;
+       scrollbar-width: thin;
+       scrollbar-color: #888 #f1f1f1;     */
+}
+
+/* WebKit (Chrome, Safari) */
+.mattress-sticky-active::-webkit-scrollbar {
+    width: 8px;
+}
+
+.mattress-sticky-active::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.mattress-sticky-active::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 4px;
+    border: 2px solid transparent; /* gives spacing around thumb */
+    background-clip: content-box;
+}
+
+.mattress-sticky-active::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/****** mattress-stickey-css-end*****/
+
+/****** mattress-best-seller-css-start*****/
+
+
+.bestseller-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    order: 2;
+}
+
+
+@keyframes rotate_border {
+    100% {
+        transform: rotate(1turn);
+    }
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-card {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+
+
+}
+
+
+.catalog-product-view .product-info-main .bestseller-products .product-card a:hover,
+.catalog-product-view .product-info-main .bestseller-products .product-card .alink:hover {
+
+    text-decoration: none;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-card::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background-color: #bb2649;
+    background-repeat: no-repeat;
+    background-size: 50% 50%, 50% 50%;
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-image: linear-gradient(#bb2649, #bb2649), linear-gradient(#ffeadb, #ffeadb), linear-gradient(#bb2649, #bb2649), linear-gradient(#ffeadb, #ffeadb);
+    animation: rotate_border 7s linear infinite;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-card::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 4px;
+    top: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    background: white;
+    border-radius: 5px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-badge {
+    position: absolute;
+    top: 20px;
+    left: 15px;
+    color: white;
+    border-radius: 50%;
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-image {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    border-radius: 0px;
+    margin-top: 0px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    object-position: right top;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-info {
+    text-align: left;
+
+    padding: 5px 20px 35px;
+
+}
+
+.catalog-product-view .product-info-main .bestseller-products .bestseller-label {
+    position: absolute;
+    top: 46%;
+    left: 20px;
+    color: #bb2649;
+    font-family: "Gill Sans Nova";
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.069px;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .product-name {
+    color: #444;
+    font-family: "Gill Sans Nova";
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.683px;
+    letter-spacing: 0.441px;
+    text-transform: capitalize;
+    margin-top: 0px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .price-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .price-box .old-price {
+    color: #000;
+    font-family: "Gill Sans Nova";
+    font-size: 14.04px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    flex: 1 0 100%;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .old-price::before {
+    display: none;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .old-price p {
+    color: #000 !important;
+    opacity: 1;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .price-box .old-price .price {
+    font-weight: 600 !important;
+    color: #000 !important;
+    opacity: 1;
+    font-size: 14px !important;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .special-price {
+
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px !important;
+    font-style: normal;
+    font-weight: 700 !important;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    align-items: baseline;
+    margin-top: 5px;
+    color: #bb2649 !important;
+    order: unset;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .special-price .price-container .price {
+    font-family: "Gill Sans Nova";
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+
+}
+
+.catalog-product-view .product-info-main .bestseller-products .save {
+
+    left: 210px;
+}
+
+.catalog-product-view .product-info-main .bestseller-products .save .amount-saved {
+
+    padding: 0px 0rem;
+    color: #bb2649;
+    font-family: "Gill Sans Nova";
+    font-size: 16.046px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24.069px;
+    letter-spacing: 0.501px;
+    background: none;
+    margin-left: 12px !important;
+}
+
+.catalog-product-view .product-social-links {
+    display: none;
+}
+
+/****** mattress-best-seller-css-end*****/
+
+.catalog-product-view .page-main.page-main-details .block.related {
+    margin-top: 0rem;
+    padding-block: 1rem;
+
+}
+@media only screen and (min-width: 768px) {
+    .catalog-product-view  .fotorama-item:not(.fotorama--fullscreen) .fotorama__stage {
+        height: 450px !important;
+    }
+
+
+}
+
+@media screen and (min-width: 1025px) {
+
+   .catalog-product-view  .fotorama-item:not(.fotorama--fullscreen) .fotorama__stage {
+        height: 550px !important;
+    }
+
+}
+
+
+@media screen and (max-width: 1199px) {
+    .mattress-sticky-active {
+        position: unset;
+        height: auto;
+        overflow: hidden;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+
+
+    /*.catalog-product-view .fotorama__nav__frame.fotorama__nav__frame--thumb {
+        width: 200px !important;
+        height: 120px !important;
+    }
+    .catalog-product-view .fotorama__nav {
+
+        height: 120px !important;
+
+    }
+    .catalog-product-view .fotorama__thumb-border {
+        width: 200px !important;
+        height: 120px !important;
+    }*/
+
+}
+
+@media screen and (max-width: 767px) {
+    .catalog-product-view .fotorama__nav {
+        height: auto !important;
+    }
+
+    .catalog-product-view .page-main .columns {
+        padding: 10px;
+        padding-inline: 15px !important;
+    }
+
+    .catalog-product-view .product-info-main .page-title-wrapper .page-title {
+        font-size: 20px;
+
+        line-height: 25.08px;
+
+    }
+
+    .mattress-custom-container {
+
+        width: 100%;
+        margin-top: 0px;
+    }
+
+    .mattress-features .mattress-features-row .content .content-box p {
+
+        max-width: max-content !important;
+
+    }
+
+    .mattress-collapsible .collapsible-content {
+        padding: 0 15px 0px;
+
+    }
+
+    .mattress-collapsible .collapsible-btn {
+
+        font-size: 20.075px;
+
+    }
+
+    .mattress-collapsible .collapsible-btn:before {
+
+        width: 30px;
+        height: 30px;
+
+    }
+
+    .product-hundred-hight-label {
+
+        bottom: 45px;
+
+    }
+
+    .product-hundred-hight-label.gallery-have-nav {
+        bottom: 45px;
+    }
+
+    .product-hundred-hight-label img {
+        width: 50px;
+    }
+
+    .express-label {
+
+        font-size: 10.821px;
+
+        font-weight: 600;
+
+    }
+
+    .mattress-collapsible .custom-collapsible-wrapper {
+
+        margin-top: 0px;
+
+    }
+
+    .catalog-product-view .product-info-main square-placement#clearpay-cta-pdp {
+        margin-block: 0 10px;
+    }
+
+    .catalog-product-view .product-info-main .bestseller-products .product-name {
+
+        font-size: 15px;
+
+    }
+
+    .catalog-product-view .product-info-main .bestseller-products .special-price .price-container .price {
+
+        font-size: 35px;
+
+    }
+
+    .catalog-product-view .product-info-main .bestseller-products .product-badge {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .catalog-product-view .product-info-main .bestseller-products .bestseller-label {
+
+        font-size: 20px;
+        top: 48%;
+        left: 23px;
+
+    }
+
+    .catalog-product-view .product-info-main .bestseller-products .product-image {
+
+        height: 200px;
+
+    }
+
+    .bestseller-products {
+        margin-bottom: 15px;
+
+    }
+
+    .catalog-product-view .product-info-main .highlights-row .pagebuilder-column-line {
+        flex-direction: column;
+    }
+
+    .catalog-product-view .product-info-main .highlights-row .pagebuilder-column-line .highlight-list {
+        width: 100% !important;
+    }
+
+    .catalog-product-view .product-info-main .highlights-row .pagebuilder-column-line .highlight-image {
+        width: 100% !important;
+        margin-top: 10px;
+    }
+
+    .mattress-collapsible .des-feature-list .feature-item, .mattress-collapsible .benefits-section .benefit-item {
+        padding: 5px;
+    }
+        .page-layout-1column .column.main {
+        margin-top: 0rem;
+    }
+    .express-label {
+        position: unset;
+        width: max-content;
+        margin-bottom: 10px;
+    }
+
+}
+
+@media screen and (max-width: 400px) {
+
+    .mattress-collapsible .benefits-section .benefit-item .image-section {
+        width: 17% !important;
+    }
+
+    .mattress-collapsible .benefits-section .benefit-item .pagebuilder-column-line {
+
+        align-items: start;
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Focus_CategorySorting::category_sorting_form"
+             title="Category Sorting"
+             module="Focus_CategorySorting"
+             sortOrder="50"
+             parent="Magento_Catalog::catalog_categories"
+             action="sort/index/categorysorting"
+             resource="Focus_CategorySorting::items_return_form"/>
+    </menu>
+</config>

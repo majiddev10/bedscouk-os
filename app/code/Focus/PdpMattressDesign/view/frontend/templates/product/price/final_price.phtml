@@ -1,0 +1,224 @@
+<?php
+/** @var FinalPriceBox $block */
+
+/** @var PriceInterface $priceModel */
+
+use Magento\ConfigurableProduct\Pricing\Render\FinalPriceBox;
+use Magento\Framework\Pricing\Price\PriceInterface;
+
+$priceModel = $block->getPriceType('regular_price');
+/** @var PriceInterface $finalPriceModel */
+$finalPriceModel = $block->getPriceType('final_price');
+$idSuffix = $block->getIdSuffix() ? $block->getIdSuffix() : '';
+$schema = ($block->getZone() == 'item_view') ? true : false;
+$actionName = $block->getRequest()->getFullActionName();
+
+$product = $block->getSaleableItem();
+$extensionAttributes = $product->getExtensionAttributes();
+$configurableOptions = $extensionAttributes->getConfigurableProductOptions();
+$children = $product->getTypeInstance()->getUsedProducts($product);
+
+$childId = '';
+$savingsArray = [];
+$defaultSaving = 0;
+
+if (!empty($configurableOptions)) {
+    foreach ($children as $childProduct) {
+        $childId = $childProduct->getId();
+        $childPrices = $childProduct->getPrice();
+        $childSpecialPrices = $childProduct->getSpecialPrice();
+        $totalSaving = $childPrices - $childSpecialPrices;
+
+        if (empty($savingsArray)) {
+            $defaultSaving = $totalSaving;
+        }
+
+        $savingsArray[] = [
+            'child_id' => $childId,
+            'total_saving' => $totalSaving
+        ];
+    }
+}
+
+$regularPriceAmount = $priceModel->getAmount()->getValue();
+$specialPriceAmount = $finalPriceModel->getAmount()->getValue();
+$savings = $regularPriceAmount - $specialPriceAmount;
+
+$regularPrice = /* @noEscape */
+    $block->renderAmount($finalPriceModel->getAmount(), [
+        'display_label' => __('From'),
+        'price_id' => $block->getPriceId('product-price-' . $idSuffix),
+        'price_type' => 'finalPrice',
+        'include_container' => true,
+        'schema' => $schema,
+    ]);
+$specialPrice = /* @noEscape */
+    $block->renderAmount($priceModel->getAmount(), [
+        'display_label' => __('Regular Price'),
+        'price_id' => $block->getPriceId('old-price-' . $idSuffix),
+        'price_type' => 'oldPrice',
+        'include_container' => true,
+        'skip_adjustments' => true
+    ]);
+?>
+<?php if ($actionName == 'catalog_product_view') { ?>
+    <?php if (!$block->hasSpecialPrice()) : ?>
+        <span
+            class="normal-price configurable-products-plp <?php echo (!$block->isProductList() && $block->hasSpecialPrice()) ? 'special-price' : '' ?>">
+        <?php
+        echo 'RRP' . $regularPrice;
+        ?>
+        </span>
+    <?php endif; ?>
+    <?php if (!$block->isProductList() && $block->hasSpecialPrice()) : ?>
+        <span class="old-price sly-old-price no-display rrp-orig-price">
+            <div class="in-store" style="text-decoration: line-through; padding-top: 10px; font-weight: bold;">
+                <p>RRP</p>
+            </div>
+        <?php
+        echo $specialPrice;
+        ?>
+        </span>
+        <span
+            class="normal-price configurable-products-plp <?php echo (!$block->isProductList() && $block->hasSpecialPrice()) ? 'special-price' : '' ?>">
+        <?php
+        echo 'from' . $regularPrice;
+        ?>
+        </span>
+        <div class="save">
+            <div class="product-option" data-child-id="<?= $childId ?>">
+                <div class="amount-saved" id="amount-saved">
+                    <?php echo __('Save £' . number_format($savings, 2)); ?>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            require(['jquery', 'domReady!'], function ($) {
+                $(document).on('click', '.swatch-option', function () {
+                    setTimeout(() => {
+                        const priceBox = $('[data-role="priceBox"]');
+
+                        if (priceBox.length) {
+                            const oldPriceElement = priceBox.find('[data-price-type="oldPrice"] .price');
+                            const finalPriceElement = priceBox.find('[data-price-type="finalPrice"] .price');
+
+                            const oldPriceText = oldPriceElement.length ? oldPriceElement.text() : null;
+                            const finalPriceText = finalPriceElement.length ? finalPriceElement.text() : null;
+
+                            const oldPrice = oldPriceText ? parseFloat(oldPriceText.replace(/[£,]/g, '').trim()) : 0;
+                            const finalPrice = finalPriceText ? parseFloat(finalPriceText.replace(/[£,]/g, '').trim()) : 0;
+
+                            const difference = oldPrice - finalPrice;
+
+                            const amountSavedElement = $('#amount-saved');
+                            if (amountSavedElement.length) {
+                                amountSavedElement.text(`Save £${difference.toFixed(2)}`);
+                            }
+                        } else {
+                            console.error("Price box not found.");
+                        }
+                    }, 100);
+                });
+            });
+        </script>
+    <?php endif; ?>
+<?php } ?>
+<?php if ($actionName == 'cms_index_index') { ?>
+        <?php if (!$block->isProductList() && $block->hasSpecialPrice()) : ?>
+            <span class="old-price sly-old-price no-display" style="display:block !important;">
+        <?php
+        echo $specialPrice;
+        ?>
+        </span>
+        <?php endif; ?>
+        <span
+            class="normal-price configurable-products-plp <?php echo (!$block->isProductList() && $block->hasSpecialPrice()) ? 'special-price' : '' ?>">
+        <?php
+        echo $regularPrice;
+        ?>
+        </span>
+        <div class="custom-price-options">
+            <div class="more-options-btn">
+                <?php
+                $product = $block->getSaleableItem();
+                if ($product->getTypeId() == 'configurable') {
+                    $configurableOptions = $product->getTypeInstance()->getConfigurableAttributes($product);
+
+                    $relevantOptions = [];
+
+                    foreach ($configurableOptions as $item) {
+                        $optionLabel = $item->getLabel();
+                        $labelWords = explode(' ', $optionLabel);
+                        $lastWord = strtolower(array_pop($labelWords));
+
+                        if ($lastWord === 'size' || $lastWord === 'colour') {
+                            $relevantOptions[] = $lastWord . 's';
+                        }
+                    }
+
+                    if (!empty($relevantOptions)) { ?>
+                        <a href="<?= $block->escapeUrl($block->getSaleableItem()->getProductUrl()) ?>">More
+                            <?php
+                            if (count($relevantOptions) > 1) {
+                                $output = implode(', ', array_slice($relevantOptions, 0, -1)) . ' and ' . end($relevantOptions);
+                            } else {
+                                $output = $relevantOptions[0] ?? '';
+                            }
+
+                            echo $output;
+                            ?>
+                        </a>
+                    <?php }
+                } ?>
+            </div>
+        </div>
+        <?php if ((!$block->isProductList() && $block->hasSpecialPrice()) ? 'special-price' : '') { ?>
+            <div class="save">
+                <div class="product-option">
+                    <div class="amount-saved" id="amount-saved">
+                        <?php echo __('Save £' . number_format($savings, 2)); ?>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+
+<?php } ?>
+
+<?php if ($block->showMinimalPrice()) : ?>
+    <?php if ($block->getUseLinkForAsLowAs()) : ?>
+        <a href="<?= $block->escapeUrl($block->getSaleableItem()->getProductUrl()) ?>" class="minimal-price-link">
+            <?= /* @noEscape */
+            $block->renderAmountMinimal() ?>
+        </a>
+    <?php else : ?>
+        <span class="minimal-price-link">
+            <?= /* @noEscape */
+            $block->renderAmountMinimal() ?>
+        </span>
+    <?php endif ?>
+<?php endif; ?>
+
+<style>
+    span.old-price.sly-old-price.no-display {
+        display: block !important;
+    }
+
+    .amount-saved {
+        color: red;
+        background-color: #f4e1d2;
+        height: 26px;
+        padding: 6px;
+        margin-left: 122px;
+        position: absolute;
+        margin-top: 10px;
+    }
+
+    span.old-price.sly-old-price.no-display {
+        display: flex !important;
+    }
+
+    .product-info-main .old-price .in-store {
+        padding: 0 !important;
+        margin-top: 2px;
+    }
+</style>

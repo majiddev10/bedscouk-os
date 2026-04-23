@@ -1,0 +1,13 @@
+<?php /** @var $block \CoxAndCox\BusinessMessaging\Block\Message */ ?>
+<?php if ($block->isEnabled()): ?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "CoxAndCox_MentionMe/js/mentionme-url": {
+                "url": "<?= $block->getMentionMeRefereeUrl() ?>"
+            }
+        }
+    }
+</script>
+<?php endif; ?>
+

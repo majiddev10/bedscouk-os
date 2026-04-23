@@ -1,0 +1,288 @@
+<?php
+
+declare(strict_types=1);
+
+use Focus\MattressAddon\ViewModel\ProductCollection;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\SvgIcons;
+use Magento\Catalog\Block\Product\View;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/**
+ * @var View                $block
+ * @var ViewModelRegistry   $viewModels
+ *
+ * Tailwind safelist — literal required so the scanner compiles the class used
+ * dynamically by FocusHyva_Components::ui/slide-drawer.phtml via max_width argument:
+ *   lg:max-w-2xl
+ * @var Escaper             $escaper
+ * @var SecureHtmlRenderer  $secureRenderer
+ */
+
+$hyvaCsp  = $viewModels->require(HyvaCsp::class);
+$svgIcons = $viewModels->require(SvgIcons::class);
+
+/** @var ProductCollection $viewModel */
+$viewModel = $block->getData('viewModel');
+$product   = $block->getProduct();
+
+$isApplicable     = false;
+$addonOptionId    = '';
+$addonSaveText    = '';
+$addonDescription = '';
+$addonProducts    = [];
+
+foreach ($product->getOptions() as $option) {
+    if (strtolower($option->getTitle()) === 'mattress addon') {
+        $attributeSetId          = $product->getAttributeSetId();
+        $selectedAttributeSetIds = array_unique(array_merge(
+            (array) $viewModel->getDivanSelectedAttributeSets(),
+            (array) $viewModel->getFabricBedsSelectedAttributeSets()
+        ));
+
+        if (in_array($attributeSetId, $selectedAttributeSetIds)) {
+            $isApplicable     = true;
+            $addonOptionId    = $viewModel->getMattressAddonOptionId($product);
+            $attributeSetName = $viewModel->getAttributeSetName($attributeSetId);
+            $addonSaveText    = $viewModel->getAddonSaveText($attributeSetName);
+            $addonDescription = $viewModel->getAddonDescription($attributeSetName);
+            $addonProducts    = $viewModel->getAddonProducts($product);
+        }
+        break;
+    }
+}
+?>
+<?php if ($isApplicable): ?>
+<div x-data="initMattressAddon()">
+
+    <!-- ── Trigger button (no addon selected) ─────────────────────────────── -->
+    <div x-show="!selectedAddon && hasProductsForSize"
+         @click="handleTriggerClick()"
+         role="button"
+         tabindex="0"
+         @keydown.enter="handleTriggerClick()"
+         @keydown.space.prevent="handleTriggerClick()"
+         class="flex items-center gap-4 cursor-pointer py-2.5 px-4 rounded-lg bg-white mb-4 border border-secondary-200 hover:border-secondary-400">
+        <?= $svgIcons->renderHtml('mattress', 'text-secondary-400', 30, 30) ?>
+        <span class="flex-1 font-medium uppercase">
+            <?= $escaper->escapeHtml(__('Choose Your Mattress')) ?>
+        </span>
+        <?= $svgIcons->renderHtml('chevron-right', '', 20, 20) ?>
+    </div>
+
+    <!-- ── Selected state ─────────────────────────────────────────────────── -->
+    <div x-show="selectedAddon"
+         x-cloak
+         class="flex items-center gap-4 border mb-4 border-secondary-200 rounded px-4 py-3">
+        <?= $svgIcons->renderHtml('mattress', '', 30, 30) ?>
+        <div class="flex-1 min-w-0">
+            <p class="font-bold text-secondary-darker">
+                <?= $escaper->escapeHtml(__('Mattress Added')) ?>
+            </p>
+            <p class="text-sm text-secondary-darker [&>strong]:text-base [&>strong]:text-secondary-darker"
+               x-html="selectedLabel"></p>
+        </div>
+        <div class="flex flex-col items-center gap-2 shrink-0 text-sm">
+            <!-- Change button — btn-secondary gives secondary-darker bg ≈ dark navy, white text -->
+            <button @click="isOpen = true"
+                    type="button"
+                    class="btn btn-secondary ">
+                <?= $escaper->escapeHtml(__('Change')) ?>
+            </button>
+            <!-- Remove link — plain underline, neutral per original .remove-mattress-btn -->
+            <a @click.prevent="removeSelection()"
+               role="button"
+               tabindex="0"
+               @keydown.enter="removeSelection()"
+               class="font-medium cursor-pointer border-b text-secondary-darker hover:text-secondary">
+                <?= $escaper->escapeHtml(__('Remove')) ?>
+            </a>
+        </div>
+    </div>
+
+    <!-- ── Slide Drawer (FocusHyva_Components::ui/slide-drawer.phtml) ──────── -->
+    <?= $block->getChildHtml('mattress_addon.drawer') ?>
+
+    <!-- ── Info popup (mattress_addon/info-popup.phtml) ─────────────────────── -->
+    <?= $block->getChildHtml('mattress_addon.info_popup') ?>
+
+</div>
+
+<script>
+function initMattressAddon() {
+    const addonProducts   = <?= /* @noEscape */ json_encode($addonProducts) ?>;
+    const optionId        = <?= (int) $addonOptionId ?>;
+    const saveText        = <?= /* @noEscape */ json_encode($addonSaveText) ?>;
+    const addonDescription = <?= /* @noEscape */ json_encode($addonDescription) ?>;
+    const optionSelector  = `select.product-custom-option[name="options[${optionId}]"]`;
+
+    return {
+        isOpen: false,
+        isInfoOpen: false,
+        selectedAddon: null,
+        selectedLabel: '',
+        selectedSize: '',
+        preselectApplied: false,
+        filteredProducts: [],
+        activeInfoProduct: null,
+        hasProductsForSize: true,
+        saveText,
+        addonDescription,
+
+        init() {
+            this.addChangeListeners();
+            this.$nextTick(() => this.processPreselection());
+        },
+
+        addChangeListeners() {
+            // configurable-selection-changed fires for ALL swatch changes including
+            // deselection. Use this instead of plain radio `change` events.
+            window.addEventListener('configurable-selection-changed', (e) => {
+                const { optionId: attrId } = e.detail;
+
+                // Only react to divan_size / size attribute changes.
+                const isSizeAttr = document.querySelector(
+                    `.swatch-attribute.divan_size input[name="super_attribute[${attrId}]"], ` +
+                    `.swatch-attribute.size input[name="super_attribute[${attrId}]"]`
+                );
+                if (!isSizeAttr) return;
+
+                this.preselectApplied = true;
+
+                // Defer one tick — the event fires synchronously inside changeOption(),
+                // before Alpine flushes the x-model update that unchecks the radio.
+                setTimeout(() => {
+                    const checked = document.querySelector(
+                        '.swatch-attribute.divan_size input[type=radio]:checked, ' +
+                        '.swatch-attribute.size input[type=radio]:checked'
+                    );
+                    const newSize = checked ? this.normaliseSize(checked.ariaLabel || '') : '';
+
+                    if (newSize === this.selectedSize) return;
+
+                    // Size changed or cleared — deselect addon and dispatch change on the
+                    // hidden select so Magento recalculates prices.
+                    this.clearAddonSelection(true);
+                    this.selectedSize = newSize;
+
+                    if (newSize) {
+                        this.filterBySize(newSize);
+                    } else {
+                        this.filteredProducts = [];
+                        this.hasProductsForSize = true;
+                    }
+                }, 0);
+            });
+        },
+
+        processPreselection() {
+            this.preselectApplied = true;
+            const selected = document.querySelector(
+                '.swatch-attribute.divan_size input[type=radio]:checked, ' +
+                '.swatch-attribute.size input[type=radio]:checked'
+            );
+            if (selected) {
+                const label = this.normaliseSize(selected.ariaLabel || '');
+                this.selectedSize = label;
+                this.filterBySize(label);
+            }
+        },
+
+        normaliseSize(label) {
+            return label.replace(/Kingsize/gi, 'King Size').trim();
+        },
+
+        filterBySize(size) {
+            const raw = addonProducts[size] || [];
+            this.filteredProducts = Array.isArray(raw) ? raw : Object.values(raw);
+            this.hasProductsForSize = this.filteredProducts.length > 0;
+        },
+
+        handleTriggerClick() {
+            if (this.selectedSize) {
+                this.isOpen = true;
+            } else if (!this.preselectApplied) {
+                this.processPreselection();
+                this.$nextTick(() => {
+                    if (this.selectedSize) {
+                        this.isOpen = true;
+                    } else {
+                        alert('<?= $escaper->escapeJs(__('Please select a Size before adding a mattress.')) ?>');
+                    }
+                });
+            } else {
+                alert('<?= $escaper->escapeJs(__('Please select a Size before adding a mattress.')) ?>');
+            }
+        },
+
+        selectAddon(product) {
+            const sel = this.getOptionSelect();
+            if (!sel) return;
+            sel.value = product.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            this.selectedAddon = product;
+            this.formatSelectedLabel(product);
+            this.isOpen     = false;
+            this.isInfoOpen = false;
+        },
+
+        formatSelectedLabel(product) {
+            const price = product.special_price
+                ? `+£${Number(product.special_price).toFixed(2)}`
+                : (product.regular_price ? `+£${Number(product.regular_price).toFixed(2)}` : '');
+            this.selectedLabel = (product.name || '') + (price ? `<br><strong>${price}</strong>` : '');
+        },
+
+        removeSelection() {
+            this.clearAddonSelection(true);
+        },
+
+        clearAddonSelection(dispatchChange = true) {
+            const sel = this.getOptionSelect();
+            if (sel) {
+                sel.value = '';
+                if (dispatchChange) sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            this.selectedAddon = null;
+            this.selectedLabel = '';
+        },
+
+        getOptionSelect() {
+            return document.querySelector(optionSelector);
+        },
+
+        viewInfo(product) {
+            this.activeInfoProduct = product;
+            this.isInfoOpen        = true;
+        },
+
+        closeInfo() {
+            this.isInfoOpen        = false;
+            this.activeInfoProduct = null;
+        }
+    };
+}
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+
+<?php
+$styles = <<<STYLE
+    .catalog-product-view #customizable_options > div:has(#options_{$addonOptionId}) {
+        border: none;
+        padding: 0;
+    }
+    .catalog-product-view #customizable_options .label[for="options_{$addonOptionId}"] {
+        display: none !important;
+    }
+    .catalog-product-view #customizable_options .options-list:has(#options_{$addonOptionId}) {
+        display: block !important;
+        visibility: hidden;
+        height: 0;
+    }
+STYLE;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $styles, false) ?>
+
+<?php endif; ?>

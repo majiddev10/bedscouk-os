@@ -1,0 +1,302 @@
+<?php
+/**
+ * @var $block Focus\SalesOrderReport\Block\Adminhtml\ReportLink
+ */
+
+use Magento\Framework\Exception\LocalizedException;
+
+?>
+
+<?php $reportData = []; ?>
+<?php try {
+    $reportData = $block->getReports();
+} catch (LocalizedException $e) {
+    // Handle exception or log error
+}
+?>
+
+<div class="admin__page-section">
+    <div class="sales-order-report-form">
+        <h2 class="admin__page-title">Export Sales Order Report</h2>
+        <div class="export-sales-order-container">
+            <div class="export-sales-order-wrapper">
+                <div class="admin__field-section" style="display: flex; align-items:center; gap:5rem;">
+                    <div class="date-fields">
+                        <div class="admin__field">
+                            <label for="start_date" class="admin__field-label"><strong>Start Date:</strong></label>
+                            <input type="date" id="start_date" name="start_date" class="admin__control-input" required>
+                            <div id="start-date-validation-message" class="validation-message"></div>
+                        </div>
+
+                        <div class="admin__field" style="margin-left: 15px; margin-top: 0px;">
+                            <label for="end_date" class="admin__field-label"><strong>End Date:</strong></label>
+                            <input type="date" id="end_date" name="end_date" class="admin__control-input" required>
+                            <div id="end-date-validation-message" class="validation-message"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-button">
+                    <div class="admin__field-control" style="margin-top: 24px;">
+                        <button title="<?= $block->escapeHtml(__('Export')) ?>" onclick="exportReport()" type="button"
+                                class="action-default scalable save primary">
+                            <span><?= $block->escapeHtml(__('Export')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2 class="admin__page-title" style="margin-top: 40px;">Generated Reports</h2>
+    <div id="report-data-container">
+        <?php if (!empty($reportData)): ?>
+            <div class="admin__data-section">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th><?php echo __('Entity ID'); ?></th>
+                        <th><?php echo __('File Path'); ?></th>
+                        <th><?php echo __('Report From-To Date'); ?></th>
+                        <th><?php echo __('Creation Time'); ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($reportData as $report): ?>
+                        <tr>
+                            <td style="text-align: center;"><?= htmlspecialchars($report['entity_id']); ?></td>
+                            <td style="text-align: center;">
+                                <a href="<?= $block->getUrl('salesorderreport/report/download', ['file' => basename($report['file_path'])]); ?>">Download
+                                    CSV</a>
+                            </td>
+                            <td style="text-align: center;"><?= htmlspecialchars($report['report_from_to_date']); ?></td>
+                            <td style="text-align: center;"><?= htmlspecialchars($report['created_at']); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php else: ?>
+            <div class="admin__data-section">
+                <p style="text-align: center;">No reports found.</p>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
+
+<style>
+    .export-sales-order-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .export-sales-order-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+
+    .date-fields {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .admin__page-section {
+        padding: 4rem 20px;
+        background-color: #ffffff !important;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .admin__page-title {
+        font-size: 24px;
+        color: #BB2649;
+        margin-bottom: 16px;
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    .admin__field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .admin__field-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .admin__field-label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .admin__control-input {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .admin__field-control button {
+        background-color: #BB2649;
+        color: #fff;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-align: center;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .admin__field-control button:hover {
+        background-color: #005bb5;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .data-table th, .data-table td {
+        border: 1px solid #ccc;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .data-table th {
+        background-color: #f9f9f9;
+        font-weight: bold;
+    }
+
+    .data-table a {
+        color: #BB2649;
+        text-decoration: none;
+    }
+
+    .data-table a:hover {
+        text-decoration: underline;
+    }
+
+    .validation-message {
+        color: red;
+        font-size: 12px;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    .export-button {
+        margin-left: auto;
+    }
+
+    .sales-order-report-form {
+        background: #f8f8f8;
+        border-bottom: 1px solid #e3e3e3;
+        border-top: 1px solid #e3e3e3;
+        padding: 2.5rem;
+    }
+</style>
+
+<script type="text/javascript">
+    function exportReport() {
+        var startDate = document.getElementById('start_date').value;
+        var endDate = document.getElementById('end_date').value;
+        var startDateValidationMessage = document.getElementById('start-date-validation-message');
+        var endDateValidationMessage = document.getElementById('end-date-validation-message');
+        var isValid = true;
+
+        startDateValidationMessage.innerText = '';
+        endDateValidationMessage.innerText = '';
+
+        if (!startDate) {
+            startDateValidationMessage.innerText = 'Please select a start date.';
+            isValid = false;
+        }
+
+        if (!endDate) {
+            endDateValidationMessage.innerText = 'Please select an end date.';
+            isValid = false;
+        }
+
+        if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+            endDateValidationMessage.innerText = 'The start date cannot be later than the end date.';
+            isValid = false;
+        }
+
+        if (isValid) {
+            jQuery('body').trigger('processStart'); // Show loader
+
+            var url = '<?= $block->getUrl('salesorderreport/report/export') ?>?start_date=' + startDate + '&end_date=' + endDate;
+
+            jQuery.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    jQuery('body').trigger('processStop'); // Hide loader
+                    if (response.success) {
+                        updateReportData();
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function () {
+                    jQuery('body').trigger('processStop'); // Hide loader
+                    alert('An error occurred. Please try again.');
+                }
+            });
+        }
+    }
+
+    function updateReportData() {
+        var reportDataContainer = document.getElementById('report-data-container');
+        var url = '<?= $block->getUrl('salesorderreport/report/fetch') ?>' + '?isAjax=true';
+
+        jQuery.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    var data = response.data;
+                    var html = '<div class="admin__data-section"><table class="data-table"><thead><tr><th>Entity ID</th><th>Report Download Path</th><th>Downloaded By</th><th>Report From-To Date</th><th>Created Time</th></tr></thead><tbody>';
+
+                    data.forEach(function (report) {
+                        html += `<tr>
+                                    <td>${report.entity_id}</td>
+                                    <td><a href="${report.url}">Download CSV</a></td>
+                                    <td>${report.user_name}</td>
+                                    <td>${report.report_from_to_date}</td>
+                                    <td>${report.created_at}</td>
+                                </tr>`;
+                    });
+
+                    html += '</tbody></table></div>';
+                    reportDataContainer.innerHTML = html;
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('start_date').setAttribute('max', today);
+        document.getElementById('end_date').setAttribute('max', today);
+    });
+</script>

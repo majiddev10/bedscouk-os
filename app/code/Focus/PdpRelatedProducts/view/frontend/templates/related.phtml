@@ -1,0 +1,695 @@
+<?php
+
+use Magento\Catalog\Block\Product\AbstractProduct;
+use Magento\Catalog\Block\Product\ProductList\Crosssell;
+use Magento\Catalog\Block\Product\ProductList\Related;
+use Magento\Catalog\Block\Product\ProductList\Upsell;
+use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Catalog\ViewModel\Product\Listing\PreparePostData;
+use Magento\Framework\App\ActionInterface;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/* @var $block AbstractProduct */
+/** @var SecureHtmlRenderer $secureRenderer */
+$viewModel = $block->getData('viewModel');
+$productId = $block->getProduct()->getId();
+$categoryName = $viewModel->getCategoriesName($productId);
+
+/** @var \Magento\Catalog\Block\Product\ProductList\Related $relatedBlock */
+$relatedBlock = $block->getLayout()->createBlock(\Magento\Catalog\Block\Product\ProductList\Related::class);
+$relatedProducts = $relatedBlock->getItems();
+
+$helper = $this->helper(Focus\PdpRelatedProducts\Helper\Data::class);
+$maxRelatedProductsLimit = $helper->getMaxRelatedProducts();
+?>
+
+<?php
+switch ($type = $block->getType()) {
+
+    case 'related-rule':
+        if ($exist = $block->hasItems()) {
+            $type = 'related';
+            $class = $type;
+
+            $image = 'related_products_list';
+            $title = __('All Products in this Category');
+            $items = $relatedProducts;
+            $limit = $maxRelatedProductsLimit;
+            $shuffle = (int)$block->isShuffled();
+            $isWeightedRandom = (int)$block->getRotation()->isWeightedRandom($block->getProductListType());
+            $canItemsAddToCart = $block->canItemsAddToCart();
+
+            $showAddTo = true;
+            $showCart = false;
+            $templateType = null;
+            $description = false;
+        }
+        break;
+
+    case 'related':
+        /** @var Related $block */
+        if ($exist = $block->getItems()->getSize()) {
+            $type = 'related';
+            $class = $type;
+
+            $image = 'related_products_list';
+            $title = __('All Products in this Category');
+            $items = $block->getItems();
+            $limit = 0;
+            $shuffle = 0;
+            $isWeightedRandom = 0;
+            $canItemsAddToCart = $block->canItemsAddToCart();
+
+            $showAddTo = true;
+            $showCart = false;
+            $templateType = null;
+            $description = false;
+        }
+        break;
+
+    case 'upsell-rule':
+        if ($exist = $block->hasItems()) {
+            $type = 'upsell';
+            $class = $type;
+
+            $image = 'upsell_products_list';
+            $title = __('We found other products you might like!');
+            $items = $block->getAllItems();
+            $limit = $block->getPositionLimit();
+            $shuffle = (int)$block->isShuffled();
+            $isWeightedRandom = (int)$block->getRotation()->isWeightedRandom($block->getProductListType());
+
+            $showAddTo = false;
+            $showCart = false;
+            $templateType = null;
+            $description = false;
+            $canItemsAddToCart = false;
+        }
+        break;
+
+    case 'upsell':
+        /** @var Upsell $block */
+        if ($exist = count($block->getItemCollection()->getItems())) {
+            $type = 'upsell';
+            $class = $type;
+
+            $image = 'upsell_products_list';
+            $title = __('We found other products you might like!');
+            $items = $block->getItemCollection()->getItems();
+            $limit = $block->getItemLimit('upsell');
+            $shuffle = 0;
+            $isWeightedRandom = 0;
+
+            $showAddTo = false;
+            $showCart = false;
+            $templateType = null;
+            $description = false;
+            $canItemsAddToCart = false;
+        }
+        break;
+
+    case 'crosssell-rule':
+        /** @var Crosssell $block */
+        if ($exist = $block->hasItems()) {
+            $type = 'crosssell';
+            $class = $type;
+
+            $image = 'cart_cross_sell_products';
+            $title = __('More Choices:');
+            $items = $block->getItemCollection();
+
+            $showAddTo = true;
+            $showCart = true;
+            $templateType = ReviewRendererInterface::SHORT_VIEW;
+            $description = false;
+            $canItemsAddToCart = false;
+        }
+        break;
+
+    case 'crosssell':
+        /** @var Crosssell $block */
+        if ($exist = count($block->getItems())) {
+            $type = 'crosssell';
+            $class = $type;
+
+            $image = 'cart_cross_sell_products';
+            $title = __('More Choices:');
+            $items = $block->getItems();
+
+            $showAddTo = true;
+            $showCart = true;
+            $templateType = ReviewRendererInterface::SHORT_VIEW;
+            $description = false;
+            $canItemsAddToCart = false;
+        }
+        break;
+
+    case 'new':
+        if ($exist = $block->getProductCollection()) {
+            $type = 'new';
+            $mode = 'grid';
+            $type = $type . ' ' . $mode;
+
+            $class = 'widget' . ' ' . $type;
+
+            $image = 'new_products_content_widget_grid';
+            $title = __('New Products');
+            $items = $exist;
+
+            $showAddTo = true;
+            $showCart = true;
+            $templateType = ReviewRendererInterface::SHORT_VIEW;
+            $description = ($mode == 'list') ? true : false;
+            $canItemsAddToCart = false;
+        }
+        break;
+
+    default:
+        $exist = null;
+}
+$_item = null;
+?>
+
+<?php if ($exist): ?>
+
+<?php if ($type == 'related' || $type == 'upsell'): ?>
+<?php if ($type == 'related'): ?>
+<style>
+    .column.main .block .title strong {
+        font-size: 35px;
+        font-weight: 400;
+        line-height: 1.2;
+        font-family: "Gill Sans Nova";
+        color: #56636c;
+        text-transform: capitalize;
+    }
+
+    .custom-special-price-summer {
+        display: none;
+    }
+
+    .custom-regular-price-instore {
+        display: none;
+    }
+
+    .custom-special-price-config {
+        font-weight: unset !important;
+    }
+
+    .custom-regular-price-config {
+        display: none;
+    }
+
+    .temp-price-container {
+        display: flex; /* Aligns items in a row */
+        align-items: center; /* Vertically aligns "From" and the price */
+    }
+
+    .temp {
+        font-family: "Baskerville URW", "Baskerville URW", Georgia, "Times New Roman", Times, serif;
+        font-size: 12px;
+        color: #a7acb0;
+        text-transform: uppercase;
+        position: relative;
+        top: 10px;
+        padding: 0 3px;
+    }
+
+    .field.choice.related {
+        display: none;
+    }
+
+    .block-actions {
+        display: none;
+    }
+
+    /*.product-item .price-box {*/
+    /*    margin: -18px 0 -20px !important;*/
+    /*}*/
+    .product-item a {
+        font-size: 20px;
+        display: block;
+        margin: 0;
+        height: 100%;
+    }
+
+    /*all products category start*/
+
+    .catalog-product-view .block.related {
+        padding-inline: 10px;
+        margin-top: 3rem;
+        padding-block: 2rem;
+        border-radius: 10px;
+        background: #faf6f3;
+    }
+
+    .catalog-product-view .product-img,
+    .catalog-product-view .product-img > a {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        margin: 0;
+        flex: 1;
+    }
+
+    .catalog-product-view .block.related .product-item .price-box {
+        margin: 0;
+    }
+
+    .catalog-product-view .block.related .product-item-link {
+        margin-bottom: 5px;
+    }
+
+    .catalog-product-view .block.related .block-content .product-item-details {
+        padding-top: 0;
+        text-align: start !important;
+        padding-inline: 15px;
+        display: flex !important;
+        flex-direction: column !important;
+        padding-bottom: 10px !important;
+    }
+
+    .catalog-product-view .block.related .block-content.content li .product-item-info > a {
+        margin-top: 0;
+    }
+
+    .catalog-product-view .block.related .block-content .product-item-details .temp {
+        font-family: 'Gill Sans Nova';
+    }
+
+    .catalog-product-view .products.wrapper.grid.products-grid .product-item-name a {
+        font-family: 'Gill Sans Nova';
+        letter-spacing: unset;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-top: 0.75rem;
+        min-height: 60px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    .catalog-product-view .products.wrapper.grid.products-grid .product-item-name a,
+    .temp-price-container .custom-price-options .more-options-btn a,
+    .temp-price-container .custom-price-options .product-price p,
+    .catalog-product-view .save-tag {
+        font-family: "Gill Sans Nova", "Gill Sans Nova", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    }
+
+    .catalog-product-view .block.related .block-content.content .products.list.items.product-items {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        row-gap: 25px;
+        margin-left: 0;
+        column-gap: 1%;
+        justify-content: start;
+    }
+
+    .catalog-product-view .block.related .block-content.content li {
+        box-sizing: border-box;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 19.19%;
+        flex-basis: calc(24.25%)
+    }
+
+    .catalog-product-view .block.related .block-content.content li .product-item-info,
+    .catalog-product-view .block.related .block-content.content li .product-item-info .product-image-container {
+        min-width: 100%;
+    }
+
+    .catalog-product-view .block.related .block-content.content li .product-item-info .product-image-wrapper {
+        padding: 0 !important;
+        height: 100%;
+    }
+
+    .catalog-product-view .block.related .block-content.content li .product-item-info .product-image-wrapper img {
+        position: unset !important;
+        width: 100%;
+        margin-bottom: 0;
+        height: 100%;
+    }
+
+    .products.wrapper.grid .products.list.items.product-items .item.product.product.item {
+        background: white;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 0 10px #00000040;
+        box-sizing: border-box;
+    }
+
+    #block-related-heading::before,
+    #block-related-heading::after {
+        content: "";
+        position: absolute;
+        width: calc(50% - 230px);
+        height: 1px;
+        background: #DDE0E2;
+        top: 50%;
+    }
+
+    #block-related-heading::before {
+        left: 0;
+    }
+
+    #block-related-heading::after {
+        right: 0;
+    }
+
+    .block-title.title {
+        position: relative;
+        text-align: center;
+    }
+
+    .catalog-product-view .block.related .block-title, .catalog-product-view .block.related .block-content {
+        max-width: 1920px;
+        padding-inline: 6px;
+    }
+
+
+    /*all products category end*/
+
+    @media screen and (max-width: 767px) {
+
+        /* all page category start */
+        .catalog-product-view .block.related .block-content.content .products.list.items.product-items {
+            column-gap: 2%;
+            row-gap: 30px;
+        }
+
+        .catalog-product-view .block.related .block-content.content li {
+            flex-basis: 32%;
+            width: calc(33% - 30px);
+        }
+
+        /* all page category end*/
+
+    }
+
+    @media only screen and (max-width: 425px) {
+
+        /* all page category start */
+        .catalog-product-view .block.related .block-content.content .products.list.items.product-items {
+            column-gap: 3% !important;
+        }
+
+        .catalog-product-view .block.related .block-content.content li {
+            flex-basis: 48.5% !important;
+            width: 25% !important;
+        }
+
+        /* all page category start */
+
+    }
+</style>
+<div class="block <?= $block->escapeHtmlAttr($class) ?>"
+     data-mage-init='{"relatedProducts":{"relatedCheckbox":".related.checkbox"}}'
+     data-limit="<?= $block->escapeHtmlAttr($limit) ?>"
+     data-shuffle="<?= /* @noEscape */
+     $shuffle ?>"
+     data-shuffle-weighted="<?= /* @noEscape */
+     $isWeightedRandom ?>">
+    <?php else: ?>
+    <div class="block <?= $block->escapeHtmlAttr($class) ?>"
+         data-mage-init='{"upsellProducts":{}}'
+         data-limit="<?= $block->escapeHtmlAttr($limit) ?>"
+         data-shuffle="<?= /* @noEscape */
+         $shuffle ?>"
+         data-shuffle-weighted="<?= /* @noEscape */
+         $isWeightedRandom ?>">
+        <?php endif; ?>
+        <?php else: ?>
+        <div class="block <?= $block->escapeHtmlAttr($class) ?>">
+            <?php endif; ?>
+            <div class="block-title title">
+                <strong id="block-<?= $block->escapeHtmlAttr($class) ?>-heading" role="heading"
+                        aria-level="2"><?= $block->escapeHtml($title) ?></strong>
+            </div>
+            <div class="block-content content" aria-labelledby="block-<?= $block->escapeHtmlAttr($class) ?>-heading">
+                <?php if ($type == 'related' && $canItemsAddToCart): ?>
+                    <div class="block-actions">
+                        <?= $block->escapeHtml(__('Check items to add to the cart or')) ?>
+                        <button type="button" class="action select"
+                                data-role="select-all"><span><?= $block->escapeHtml(__('select all')) ?></span></button>
+                    </div>
+                <?php endif; ?>
+                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                    <ol class="products list items product-items">
+                        <?php foreach ($items as $_item): ?>
+                            <?php $configurableOptions = $_item->getTypeInstance()->getConfigurableAttributes($_item); ?>
+                            <?php $available = ''; ?>
+                            <?php if (!$_item->isComposite() && $_item->isSaleable() && $type == 'related'): ?>
+                                <?php if (!$_item->getRequiredOptions()): ?>
+                                    <?php $available = 'related-available'; ?>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                            <?php if ($type == 'related' || $type == 'upsell'): ?>
+                                <li class="item product product-item"
+                                id="product-item_<?= /* @noEscape */
+                                $_item->getId() ?>"
+                                data-shuffle-group="<?= $block->escapeHtmlAttr($_item->getPriority()) ?>" >
+                                <?= /* @noEscape */
+                                $secureRenderer->renderStyleAsTag(
+                                    'display:none;',
+                                    'li#product-item_' . $_item->getId()
+                                ) ?>
+                            <?php else: ?>
+                                <li class="item product product-item">
+                            <?php endif; ?>
+                            <div class="product-item-info <?= /* @noEscape */
+                            $available ?>">
+                                <?= /* @noEscape */
+                                '<!-- ' . $image . '-->' ?>
+                                <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
+                                   class="product photo product-item-photo">
+                                    <?= $block->getImage($_item, $image)->toHtml() ?>
+                                </a>
+                                <?php
+                                $finalPrice = $_item->getPriceInfo()->getPrice('final_price')->getMinimalPrice()->getValue();
+                                $orgPrice = $_item->getPriceInfo()->getPrice('regular_price')->getAmount()->getValue();
+                                $savings = $orgPrice - $finalPrice;
+                                ?>
+                                <?php if ($savings > 0): ?>
+                                    <div class="save-tag">
+                                        <?= __('Save £') . number_format($savings, 2); ?>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="product details product-item-details">
+                                    <strong class="product name product-item-name"><a
+                                            class="product-item-link"
+                                            title="<?= $block->escapeHtmlAttr($_item->getName()) ?>"
+                                            href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>">
+                                            <?= $block->escapeHtml($_item->getName()) ?></a>
+                                    </strong>
+                                    <div class="temp-price-container">
+                                        <div class="custom-price-options">
+
+                                            <div class="more-options-btn">
+                                                <?php
+                                                $relevantOptions = [];
+
+                                                foreach ($configurableOptions as $item) {
+                                                    $optionLabel = $item->getLabel();
+                                                    $labelWords = explode(' ', $optionLabel);
+                                                    $lastWord = strtolower(array_pop($labelWords));
+
+                                                    if ($lastWord === 'size' || $lastWord === 'colour') {
+                                                        $relevantOptions[] = $lastWord . 's';
+                                                    }
+                                                }
+
+                                                if (!empty($relevantOptions)) { ?>
+                                                    <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>">More
+                                                        <?php
+                                                        if (count($relevantOptions) > 1) {
+                                                            $output = implode(', ', array_slice($relevantOptions, 0, -1)) . ' and ' . end($relevantOptions);
+                                                        } else {
+                                                            $output = $relevantOptions[0] ?? '';
+                                                        }
+
+                                                        echo $output;
+                                                        ?>
+                                                    </a>
+                                                <?php } ?>
+                                            </div>
+
+                                            <div class="product-price">
+                                                <?php if ($finalPrice !== $orgPrice) { ?>
+                                                    <p class="product-final-price">
+                                                        <?php
+                                                        if ($finalPrice !== null) {
+                                                            echo ' £' . number_format((float)$finalPrice, 2, '.', ',');
+                                                        }
+                                                        ?>
+                                                    </p>
+                                                    <p class="product-original-price">
+                                                        <?php
+                                                        if ($orgPrice !== null) {
+                                                            echo ' £' . number_format((float)$orgPrice, 2, '.', ',');
+                                                        }
+                                                        ?>
+                                                    </p>
+                                                <?php } ?>
+                                            </div>
+
+                                            <div class="product-price">
+                                                <?php if ($finalPrice == $orgPrice) { ?>
+                                                    <p class="product-final-price-with-from">
+                                                        <?php
+                                                        if ($finalPrice !== 0 && $orgPrice !== 0) {
+                                                            echo ' £' . number_format((float)$finalPrice, 2, '.', ',');
+                                                        }
+                                                        ?>
+                                                    </p>
+                                                <?php } ?>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <?php if ($templateType): ?>
+                                        <?= $block->getReviewsSummaryHtml($_item, $templateType) ?>
+                                    <?php endif; ?>
+
+                                    <?php if ($canItemsAddToCart && !$_item->isComposite() && $_item->isSaleable()
+                                        && $type == 'related'): ?>
+                                        <?php if (!$_item->getRequiredOptions()): ?>
+                                            <div class="field choice related">
+                                                <input
+                                                    type="checkbox"
+                                                    class="checkbox related"
+                                                    id="related-checkbox<?= $block->escapeHtmlAttr($_item->getId()) ?>"
+                                                    name="related_products[]"
+                                                    value="<?= $block->escapeHtmlAttr($_item->getId()) ?>"/>
+                                                <label class="label"
+                                                       for="related-checkbox<?= $block->escapeHtmlAttr($_item->getId())
+                                                       ?>"><span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                                </label>
+                                            </div>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+
+                                    <?php if ($showAddTo || $showCart): ?>
+                                        <?php // phpcs:disable ?>
+                                        <div class="product actions product-item-actions">
+                                            <?php if ($showCart): ?>
+                                                <div class="actions-primary">
+                                                    <?php if ($_item->isSaleable()): ?>
+                                                        <?php if (!$_item->getTypeInstance()->isPossibleBuyFromList($_item)): ?>
+                                                            <button
+                                                                class="action tocart primary"
+                                                                data-mage-init='{"redirectUrl": {"url": "<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"}}'
+                                                                type="button"
+                                                                title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>">
+                                                                <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                                            </button>
+                                                        <?php else : ?>
+                                                            <?php
+                                                            /** @var $viewModel PreparePostData */
+                                                            $viewModel = $block->getViewModel();
+                                                            $postArray = $viewModel->getPostData(
+                                                                $block->escapeUrl($block->getAddToCartUrl($_item)),
+                                                                ['product' => $_item->getEntityId()]
+                                                            );
+                                                            $value = $postArray['data'][ActionInterface::PARAM_NAME_URL_ENCODED];
+                                                            ?>
+                                                            <form data-role="tocart-form"
+                                                                  data-product-sku="<?= $block->escapeHtmlAttr($_item->getSku()) ?>"
+                                                                  action="<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"
+                                                                  method="post">
+                                                                <input type="hidden" name="product"
+                                                                       value="<?= /* @noEscape */
+                                                                       (int)$_item->getEntityId() ?>">
+                                                                <input type="hidden"
+                                                                       name="<?= /* @noEscape */
+                                                                       ActionInterface::PARAM_NAME_URL_ENCODED ?>"
+                                                                       value="<?= /* @noEscape */
+                                                                       $value ?>">
+                                                                <?= $block->getBlockHtml('formkey') ?>
+                                                                <button type="submit"
+                                                                        title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>"
+                                                                        class="action tocart primary">
+                                                                    <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                                                </button>
+                                                            </form>
+                                                        <?php endif; ?>
+                                                    <?php else: ?>
+                                                        <?php if ($_item->isAvailable()): ?>
+                                                            <div class="stock available">
+                                                                <span><?= $block->escapeHtml(__('In stock')) ?></span>
+                                                            </div>
+                                                        <?php else: ?>
+                                                            <div class="stock unavailable">
+                                                                <span><?= $block->escapeHtml(__('Out of stock')) ?></span>
+                                                            </div>
+                                                        <?php endif; ?>
+                                                    <?php endif; ?>
+                                                </div>
+                                            <?php endif; ?>
+
+                                            <?php if ($showAddTo): ?>
+                                                <div class="secondary-addto-links actions-secondary"
+                                                     data-role="add-to-links">
+                                                    <?php if ($addToBlock = $block->getChildBlock('addto')): ?>
+                                                        <?= $addToBlock->setProduct($_item)->getChildHtml() ?>
+                                                    <?php endif; ?>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                        <?php // phpcs:enable ?>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            </li>
+                        <?php endforeach ?>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <?php if (!$block->isRedirectToCartEnabled() && $_item): ?>
+            <script type="text/x-magento-init">
+                {
+                    "[data-role=tocart-form], .form.map.checkout": {
+                        "catalogAddToCart": {
+                            "product_sku": "<?= $block->escapeJs($_item->getSku()) ?>"
+                    }
+                }
+            }
+
+            </script>
+        <?php endif; ?>
+        <?php endif; ?>
+
+        <!--Custom All Products in this Update starts here-->
+        <style>
+            .page-main-description.product-full-width-section, .page-main.page-main-details {
+                display: block !important;
+            }
+
+            .product-full-width-section {
+                display: none;
+            }
+
+            .product-item-name {
+                display: -webkit-box !important;
+                -webkit-line-clamp: 2 !important;
+                -webkit-box-orient: vertical !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            .custom-special-price-config .price {
+                font-weight: unset !important;
+            }
+
+            .product-final-price {
+                font-size: 16px !important;
+                font-family: 'Gill Sans Nova' !important;
+                color: red !important;
+            }
+        </style>
+        <?php ?>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\ProductAlert\Model\Observer" type="Space48\GuestProductAlert\Model\ProductAlert\Observer"/>
+    <type name="Space48\PreSell\Block\ProductAlert\Product\View\Stock">
+        <plugin name="Space48_GuestProductAlert" type="Space48\GuestProductAlert\Plugin\PreSell\Block\ProductAlert\Product\View\StockPlugin"/>
+    </type>
+    <type name="Magento\ProductAlert\Model\ProductSalability">
+        <plugin name="Space48_GuestProductAlert" type="Space48\GuestProductAlert\Plugin\ProductAlert\Model\ProductSalabilityPlugin"/>
+    </type>
+</config>

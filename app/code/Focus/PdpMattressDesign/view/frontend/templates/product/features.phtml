@@ -1,0 +1,9 @@
+<?php
+/** @var \Focus\PdpMattressDesign\Block\Product\Features $block */
+?>
+
+<?php if ($block->hasContent()): ?>
+    <div class="mattress-products-feature-warrraper">
+        <?= /* @noEscape */ $block->getFilteredFeaturesHtml() ?>
+    </div>
+<?php endif; ?>

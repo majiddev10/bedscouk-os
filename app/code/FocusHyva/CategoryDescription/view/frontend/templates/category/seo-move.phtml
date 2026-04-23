@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+$hyvaCsp = $viewModels->require(HyvaCsp::class);
+?>
+<script>
+    (function () {
+        let seoSelectors = [
+            '.divan-beds-details',
+            '.mattresses-details',
+            '.pet-beds-details'
+        ];
+
+        function moveSeoBlocks() {
+            let productsWrapper = document.querySelector('.products.wrapper');
+            if (!productsWrapper) return;
+
+            seoSelectors.forEach(function (selector) {
+                let seoBlock = document.querySelector(selector);
+                if (!seoBlock) return;
+                productsWrapper.parentNode.insertBefore(seoBlock, productsWrapper.nextSibling);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', moveSeoBlocks);
+        } else {
+            moveSeoBlocks();
+        }
+    })();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
