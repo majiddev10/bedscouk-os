@@ -521,7 +521,6 @@ return [
         'Focus_CustomerPasswordResetFix' => 1,
         'Focus_DeliveryBlock' => 1,
         'Focus_DisableGiftCard' => 1,
-        'Focus_FilterProductsInCategory' => 1,
         'Focus_GalleryStyleIssuesFix' => 1,
         'Focus_GardenModa' => 1,
         'FocusHyva_StorageAddons' => 1,
